@@ -1,601 +1,1020 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050912">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Кира — сладких снов</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Кира и Витя — 7 частей</title>
 <style>
-  :root{
-    --night:#050912;
-    --ink:#eaf4ff;
-    --ice:#8fd4ff;
-    --rose:#ff8fae;
-    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
-    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
-  body{
-    margin:0;
-    min-height:100svh;
-    background:#050912;
-    color:var(--ink);
-    font-family:var(--sans);
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-    position:relative;
-  }
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    background:radial-gradient(120% 85% at 50% -15%, #17305a 0%, #0a1730 38%, #050912 74%);
-    z-index:0;
-    pointer-events:none;
-  }
-  #bg{
-    position:fixed; inset:0; width:100%; height:100%; z-index:1; pointer-events:none;
-  }
-  .nebula{
-    position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:1;
-  }
-  .n1{ width:72vmax;height:72vmax; left:-30vmax;top:-26vmax; background:radial-gradient(circle,#1d4278 0%,transparent 62%); opacity:.55; }
-  .n2{ width:64vmax;height:64vmax; right:-26vmax;bottom:-22vmax; background:radial-gradient(circle,#3d1c56 0%,transparent 62%); opacity:.4; }
+:root{
+  box-sizing:border-box;
+  --bg:#0b0816;
+  --accent:#ffd23f;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:#fff;
+  font-family:system-ui,-apple-system,sans-serif;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#stage{
+  width:100%;
+  height:100%;
+  max-width:430px;
+  max-height:932px;
+  aspect-ratio:9/16;
+  position:relative;
+  overflow:hidden;
+  background:#141022;
+  box-shadow:0 0 30px rgba(0,0,0,.8);
+}
+#in{position:absolute;inset:0}
+#in.sh{animation:sh .3s}
+@keyframes sh{25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-1px,1px)}}
+svg{width:100%;height:100%;display:block}
 
-  .sound-btn{
-    position:fixed; top:calc(12px + env(safe-area-inset-top)); right:calc(12px + env(safe-area-inset-right));
-    z-index:30; width:44px;height:44px; border-radius:50%;
-    border:1px solid rgba(150,215,255,.35); background:rgba(10,22,42,.55);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-    color:#cfeaff; font-size:17px; line-height:1; cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    transition:transform .25s ease, background .25s ease, opacity .25s ease;
-    font-family:var(--sans);
-  }
-  .sound-btn:hover{background:rgba(30,60,105,.7);transform:scale(1.06)}
-  .sound-btn:active{transform:scale(.94)}
-  .sound-btn.muted{opacity:.45}
+.b{animation:bb 1.4s ease-in-out infinite}
+.wk{animation:bb .55s ease-in-out infinite}
+.rn{animation:rn .26s ease-in-out infinite alternate}
+@keyframes bb{50%{transform:translateY(-2.5px)}}
+@keyframes rn{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7px) rotate(2deg)}}
 
-  main{
-    position:relative; z-index:2; width:100%; max-width:780px; margin:0 auto;
-    min-height:100svh; padding:calc(30px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
-    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
-  }
-  .screen{ width:100%; display:none; flex-direction:column; align-items:center; }
-  .screen.active{ display:flex; animation:fadeUp .7s cubic-bezier(.2,.8,.3,1) both; }
-  .screen.fading{ animation:fadeOut .5s ease forwards; }
-  @keyframes fadeUp{ from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
-  @keyframes fadeOut{ to{opacity:0;transform:scale(1.06);filter:blur(7px)} }
+.tk{transform-origin:0 -150px;animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(1)}to{transform:scaleY(1.35)}}
 
-  .kicker{ font-size:10px; letter-spacing:.38em; text-transform:uppercase; color:#7d97bb; margin:0 0 14px; padding-left:.38em; }
-  h1{
-    font-family:var(--serif); font-weight:400; font-size:clamp(38px,10vw,66px);
-    line-height:1.02; margin:0 0 14px; color:#f0f8ff; letter-spacing:.01em;
-    text-shadow:0 0 40px rgba(130,207,255,.35),0 0 90px rgba(90,160,255,.18);
-  }
-  h1 em{ font-style:italic; color:#cfe9ff; }
-  .lead{ margin:0 0 26px; font-size:14.5px; color:#a8bed6; letter-spacing:.02em; }
-  .question{
-    font-family:var(--serif); font-style:italic; font-size:clamp(20px,5.2vw,28px);
-    line-height:1.25; margin:0 0 6px; color:#e8f4ff; text-shadow:0 0 26px rgba(130,207,255,.25);
-  }
-  .hint{ margin:4px 0 0; font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:#6d87a8; opacity:.9; }
+.bl{animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.3}}
 
-  .stage{ width:100%; max-width:720px; margin:0 auto; position:relative; }
-  .stage svg{ display:block; width:100%; height:auto; overflow:visible; }
-  .hand{ filter:drop-shadow(0 22px 28px rgba(0,0,0,.62)); }
-  .pill{ cursor:pointer; outline:none; }
-  .pill-body{ transform-box:fill-box; transform-origin:center; transition:transform .45s cubic-bezier(.2,.9,.3,1.5); }
-  .pill .glow{ opacity:.7; transform-box:fill-box; transform-origin:center; transition:opacity .4s ease, transform .45s cubic-bezier(.2,.9,.3,1.4); pointer-events:none; }
-  .pill:hover .pill-body, .pill:focus-visible .pill-body{transform:scale(1.07)}
-  .pill:hover .glow, .pill:focus-visible .glow{opacity:1;transform:scale(1.08)}
-  .pill:active .pill-body{transform:scale(.94)}
-  .pill.chosen .pill-body{transform:scale(1.2)}
-  .pill.chosen .glow{opacity:1;transform:scale(1.35)}
-  .pill.chosen .pill-body{ filter:brightness(1.25); }
+.cam{transform-origin:180px 330px;animation-fill-mode:both;will-change:transform}
+.cam.pu{animation:pu 9s ease-out both}
+.cam.zo{animation:zo 8s ease-out both}
+.cam.pl{animation:pl 11s linear both}
+.cam.pr{animation:pr 11s linear both}
+.cam.qk{animation:qk 4s ease-out both}
+.cam.hld{animation:pu 11s ease-out both}
+@keyframes pu{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes zo{from{transform:scale(1.1)}to{transform:scale(1.02)}}
+@keyframes pl{from{transform:scale(1.08) translateX(15px)}to{transform:scale(1.08) translateX(-15px)}}
+@keyframes pr{from{transform:scale(1.08) translateX(-15px)}to{transform:scale(1.08) translateX(15px)}}
+@keyframes qk{0%{transform:scale(1)}18%{transform:scale(1.14)}100%{transform:scale(1.05)}}
 
-  .art-wrap{
-    width:100%; max-width:560px; margin:0 auto 22px; border-radius:22px; overflow:hidden;
-    position:relative; border:1px solid rgba(150,215,255,.22);
-    box-shadow:0 30px 90px rgba(0,0,0,.75), 0 0 70px rgba(70,150,255,.13), inset 0 1px 0 rgba(255,255,255,.07);
-    background:#070d1a;
-  }
-  #art{ display:block; width:100%; height:auto; aspect-ratio: 1 / 1; }
-  
-  #resultTitle{
-    font-family:var(--serif); font-weight:400; font-style:italic; font-size:clamp(26px,7vw,40px);
-    margin:0 0 12px; color:#f2f9ff; text-shadow:0 0 34px rgba(130,207,255,.4);
-  }
-  #resultCopy{ max-width:520px; margin:0 auto 26px; font-size:15px; line-height:1.65; color:#b7c9de; }
-  #backBtn{
-    font-family:var(--sans); font-size:14px; letter-spacing:.04em; color:#e8f6ff;
-    background:rgba(140,215,255,.08); border:1px solid rgba(150,215,255,.42);
-    border-radius:999px; padding:13px 26px; cursor:pointer;
-    transition:background .25s ease, transform .2s ease, box-shadow .25s ease;
-  }
-  #backBtn:hover{ background:rgba(140,215,255,.18); box-shadow:0 0 34px rgba(120,200,255,.28); }
-  #backBtn:active{transform:scale(.96)}
+.hud{
+  position:absolute;top:12px;z-index:4;
+  font:800 11px system-ui;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(4px);
+  border:1.5px solid var(--accent);
+  color:var(--accent);
+  border-radius:8px;
+  padding:5px 10px;
+  letter-spacing:.03em;
+  pointer-events:none;
+}
+#h1{left:12px}
+#h2{right:12px;border-color:#ff4d4d;color:#ff4d4d;display:flex;gap:5px;align-items:center}
+#h2 i{width:10px;height:10px;border:1.5px solid #ff4d4d;border-radius:3px;display:inline-block}
+#h2 i.on{background:#ff4d4d;box-shadow:0 0 6px #ff4d4d}
 
-  .note{ margin:34px 0 0; font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:#5f7899; }
+#ti{
+  position:absolute;left:4%;right:4%;top:22%;z-index:4;
+  text-align:center;font:900 36px "Arial Black",sans-serif;
+  text-shadow:0 4px 0 #000,0 0 12px rgba(0,0,0,.95);
+  line-height:1.05;pointer-events:none;
+}
+#ti small{display:block;font-size:13px;color:var(--accent);margin-top:8px;font-weight:800;letter-spacing:.1em}
+#ti .epn{display:block;font-size:12px;color:#b9b0d8;letter-spacing:.45em;margin-bottom:6px;font-weight:700}
 
-  .error-msg {
-    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-    background: rgba(10, 20, 40, 0.9); color: #fff; font-size: 14px; text-align: center;
-    padding: 20px; line-height: 1.5; z-index: 10; border-radius: 22px;
-  }
+#cap{
+  position:absolute;left:4%;right:4%;bottom:24px;z-index:5;
+  text-align:center;font:900 21px/1.18 "Arial Black",system-ui,sans-serif;
+  -webkit-text-stroke:3px #000;paint-order:stroke fill;
+  text-shadow:0 3px 0 #000,0 0 10px rgba(0,0,0,.85);
+  pointer-events:none;
+}
+#cap b{
+  display:inline-block;font:800 12px system-ui;
+  -webkit-text-stroke:0;text-shadow:none;color:#111;
+  border-radius:6px;padding:3px 10px;margin-bottom:6px;letter-spacing:.03em;
+}
+#cap span{visibility:hidden}
+#cap span.v{visibility:visible}
+#cap span.c{color:var(--accent)}
 
-  @media (max-width:560px){
-    main{padding-left:14px;padding-right:14px}
-    .lead{margin-bottom:20px} .question{font-size:20px}
-    .art-wrap{border-radius:18px} #resultCopy{font-size:14px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-  }
+#fx{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,#000d 100%)}
+#lt{position:absolute;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
+#lt.go{animation:lt .6s}
+@keyframes lt{0%{opacity:.95}15%{opacity:.05}30%{opacity:.75}100%{opacity:0}}
+#rain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1s}
+#rain line{stroke:#cfe4ff;stroke-width:1.5;animation:rl .5s linear infinite}
+@keyframes rl{from{transform:translate(0,-80px)}to{transform:translate(-20px,640px)}}
+#fl{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;transition:opacity 1s}
+#fl span{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85;animation:ff 9s linear infinite}
+@keyframes ff{to{transform:translate(150px,650px)}}
+
+#pcard{
+  position:absolute;inset:0;z-index:9;background:#0b0816;
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:10%;color:#fff;pointer-events:none;
+}
+#pcard.on{display:flex;animation:pc 2.3s ease-in-out forwards}
+@keyframes pc{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+#pcard .epn{font:700 14px system-ui;color:#888;letter-spacing:.4em;margin-bottom:10px}
+#pcard h3{font:900 34px "Arial Black";margin:0;color:var(--accent);line-height:1.05;letter-spacing:.02em}
+#pcard h4{font:900 16px "Arial Black";margin:10px 0 0;color:#fff;letter-spacing:.06em}
 </style>
 </head>
 <body>
 
-<canvas id="bg"></canvas>
-<div class="nebula n1"></div>
-<div class="nebula n2"></div>
+<div id="stage">
+  <div id="in"><svg id="s" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice"></svg></div>
+  <div id="fl"></div>
+  <svg id="rain" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice"></svg>
+  <div id="fx"></div>
+  <div id="lt"></div>
 
-<button id="soundBtn" class="sound-btn" aria-label="Звук" title="Звук"><span id="soundIcon">♪</span></button>
-
-<main>
-  <!-- ЭКРАН ВЫБОРА -->
-  <section id="intro" class="screen active">
-    <p class="kicker">маленькое ночное приключение</p>
-    <h1>Кира,<br><em>сладких снов</em></h1>
-    <p class="lead">Перед сном остался один маленький выбор…</p>
-    <p class="question">Какую таблетку<br>ты выбираешь на ночь?</p>
-
-    <div class="stage">
-      <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" role="group">
-        <defs>
-          <linearGradient id="fingerGrad" x1="0.25" y1="0" x2="0.75" y2="1">
-            <stop offset="0" stop-color="#ffe9dd"/><stop offset="0.26" stop-color="#e6d5d7"/>
-            <stop offset="0.58" stop-color="#aec2d9"/><stop offset="0.84" stop-color="#7288ab"/>
-            <stop offset="1" stop-color="#4d5f80"/>
-          </linearGradient>
-          <linearGradient id="palmGrad" x1="0.12" y1="0" x2="0.88" y2="1">
-            <stop offset="0" stop-color="#f7e0da"/><stop offset="0.28" stop-color="#d6d9e3"/>
-            <stop offset="0.62" stop-color="#98aec9"/><stop offset="1" stop-color="#56698e"/>
-          </linearGradient>
-          <radialGradient id="palmLight" cx="0.42" cy="0.36" r="0.72">
-            <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="glowBlue">
-            <stop offset="0" stop-color="#63ccff" stop-opacity="0.6"/><stop offset="0.42" stop-color="#2f8fe0" stop-opacity="0.24"/><stop offset="1" stop-color="#2f8fe0" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="glowRed">
-            <stop offset="0" stop-color="#ff85ac" stop-opacity="0.6"/><stop offset="0.42" stop-color="#e63f6d" stop-opacity="0.24"/><stop offset="1" stop-color="#e63f6d" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="blueCap" x1="0.18" y1="0" x2="0.82" y2="1">
-            <stop offset="0" stop-color="#ffffff"/><stop offset="0.16" stop-color="#cdf2ff"/><stop offset="0.44" stop-color="#63c6ff"/><stop offset="0.72" stop-color="#1f7fd0"/><stop offset="1" stop-color="#0b3a72"/>
-          </linearGradient>
-          <linearGradient id="redCap" x1="0.18" y1="0" x2="0.82" y2="1">
-            <stop offset="0" stop-color="#fff7f9"/><stop offset="0.16" stop-color="#ffcdd9"/><stop offset="0.44" stop-color="#ff7599"/><stop offset="0.72" stop-color="#d62c5b"/><stop offset="1" stop-color="#751131"/>
-          </linearGradient>
-          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="0.32" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.72" stop-color="#001028" stop-opacity="0.1"/><stop offset="1" stop-color="#001028" stop-opacity="0.34"/>
-          </linearGradient>
-          <g id="handShape">
-            <g fill="none" stroke-linecap="round" stroke="url(#fingerGrad)">
-              <path d="M302 362 C310 320 314 278 315 244" stroke-width="26"/>
-              <path d="M276 362 C280 306 281 254 283 214" stroke-width="29"/>
-              <path d="M246 362 C242 298 242 240 246 198" stroke-width="32"/>
-              <path d="M216 362 C205 306 199 254 204 216" stroke-width="29"/>
-            </g>
-            <path d="M186 420 C178 384 178 340 190 300 C202 260 228 244 254 246 C280 248 304 268 311 304 C318 340 314 386 304 420 Z" fill="url(#palmGrad)"/>
-            <ellipse cx="246" cy="332" rx="58" ry="66" fill="url(#palmLight)"/>
-            <path d="M198 368 C170 360 149 340 141 314" fill="none" stroke="url(#fingerGrad)" stroke-width="34" stroke-linecap="round"/>
-            <g fill="none" stroke="#7c93b3" stroke-linecap="round" opacity="0.32">
-              <path d="M208 338 C228 354 245 372 253 398" stroke-width="2"/><path d="M216 316 C224 332 226 346 224 358" stroke-width="1.6"/><path d="M230 300 C242 306 254 313 262 323" stroke-width="1.6"/><path d="M268 300 C282 307 293 317 299 332" stroke-width="1.6"/>
-            </g>
-            <g fill="#f4faff" stroke="#a7bddb" stroke-width="1" opacity="0.95">
-              <ellipse cx="204" cy="204" rx="8" ry="10" transform="rotate(-10 204 204)"/><ellipse cx="246" cy="186" rx="9" ry="11"/><ellipse cx="283" cy="204" rx="8" ry="10" transform="rotate(8 283 204)"/><ellipse cx="315" cy="234" rx="7" ry="9" transform="rotate(14 315 234)"/><ellipse cx="143" cy="304" rx="10" ry="13" transform="rotate(-38 143 304)"/>
-            </g>
-          </g>
-        </defs>
-        <g class="hand"><use href="#handShape"/></g>
-        <g class="hand" transform="translate(700,0) scale(-1,1)"><use href="#handShape"/></g>
-
-        <g class="pill" data-color="blue" role="button" tabindex="0" transform="translate(250,108)">
-          <circle class="hit" r="80" fill="transparent"/>
-          <circle class="glow" r="94" fill="url(#glowBlue)"/>
-          <g class="pill-body"><g transform="rotate(-18)">
-            <rect x="-29" y="-65" width="58" height="130" rx="29" fill="url(#blueCap)" stroke="rgba(222,246,255,.9)" stroke-width="1.6"/>
-            <path d="M-29 0 H29" stroke="rgba(232,249,255,.85)" stroke-width="1.6"/>
-            <rect x="-29" y="-65" width="58" height="130" rx="29" fill="url(#glass)"/>
-            <ellipse cx="-11" cy="-36" rx="7" ry="18" fill="#ffffff" opacity="0.45" transform="rotate(-6 -11 -36)"/>
-            <ellipse cx="11" cy="34" rx="5" ry="12" fill="#ffffff" opacity="0.16"/>
-          </g></g>
-        </g>
-
-        <g class="pill" data-color="red" role="button" tabindex="0" transform="translate(450,108)">
-          <circle class="hit" r="80" fill="transparent"/>
-          <circle class="glow" r="94" fill="url(#glowRed)"/>
-          <g class="pill-body"><g transform="rotate(18)">
-            <rect x="-29" y="-65" width="58" height="130" rx="29" fill="url(#redCap)" stroke="rgba(255,228,236,.9)" stroke-width="1.6"/>
-            <path d="M-29 0 H29" stroke="rgba(255,232,239,.85)" stroke-width="1.6"/>
-            <rect x="-29" y="-65" width="58" height="130" rx="29" fill="url(#glass)"/>
-            <ellipse cx="-11" cy="-36" rx="7" ry="18" fill="#ffffff" opacity="0.45" transform="rotate(-6 -11 -36)"/>
-            <ellipse cx="11" cy="34" rx="5" ry="12" fill="#ffffff" opacity="0.16"/>
-          </g></g>
-        </g>
-      </svg>
-    </div>
-    <p class="hint">нажми прямо на таблетку</p>
-  </section>
-
-  <!-- ЭКРАН РЕЗУЛЬТАТА -->
-  <section id="result" class="screen" aria-live="polite">
-    <div class="art-wrap">
-      <canvas id="art" width="800" height="800"></canvas>
-      <div id="errorOverlay" class="error-msg">
-        Ой! Браузер заблокировал доступ к картинке.<br><br>
-        Пожалуйста, запустите файл через локальный сервер (например, Live Server).
-      </div>
-    </div>
-    <h2 id="resultTitle"></h2>
-    <p id="resultCopy"></p>
-    <button id="backBtn" type="button">↶ Вернуться к выбору</button>
-  </section>
-
-  <p class="note">✦ тихой ночи, уютных снов и самого доброго утра ✦</p>
-</main>
+  <div class="hud" id="h1">● 19:40 · АНГАРСК</div>
+  <div class="hud" id="h2">ТРЕВОГА <i></i><i></i><i></i><i></i><i></i></div>
+  <div id="ti"></div>
+  <div id="cap"></div>
+  <div id="pcard"></div>
+</div>
 
 <script>
-(function () {
-  'use strict';
+const $=i=>document.getElementById(i);
+const O='#1a1226',SK='#f6cfae';
 
-  // Локальные файлы картинок
-  const PHOTOS = {
-    blue: "blue.png",
-    red:  "red.png"
+const EM={
+  smile:{d:0,m:'M-9-151Q0-143 9-151'},
+  happy:{d:-2,m:'M-11-152Q0-138 11-152Z',f:1,ey:1},
+  shy:{d:3,m:'M-5-150Q0-147 5-150',bl:1,lk:-3},
+  worry:{d:7,m:'M-8-148Q0-153 8-148'},
+  scared:{d:10,u:3,m:'M-7-155A7 8 0 1 0 7-155A7 8 0 1 0-7-155Z',f:1,ew:1,p:1},
+  shock:{d:6,u:6,m:'M-9-156A9 11 0 1 0 9-156A9 11 0 1 0-9-156Z',f:1,ew:1,p:1},
+  grim:{d:-9,m:'M-8-150H8'}
+};
+const Ln=(a,b,c,d,col,w=10)=>`<path d="M${a} ${b}L${c} ${d}" fill="none" stroke="${O}" stroke-width="${w+4}" stroke-linecap="round"/><path d="M${a} ${b}L${c} ${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+
+function ch(w,x,y,s,e,o={}){
+  const E=EM[e]||EM.smile,K=w==='K',u=E.u||0,d=E.d,lk=o.lk??E.lk??0;
+  const hc=K?'#4a2a18':'#c89a60';
+  const eye=sx=>{
+    const X=sx*12;
+    if(E.ey)return`<path d="M${X-7} -163Q${X} -173 ${X+7} -163" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
+    const rx=E.ew?9:7, ry=E.ew?11:8, pr=E.p?2.6:3.8;
+    return`<ellipse cx="${X}" cy="-165" rx="${rx}" ry="${ry}" fill="#fff" stroke="${O}" stroke-width="2.5"/>`+
+           (K?`<path d="M${X-7} -167 L${X-10} -170 M${X+7} -167 L${X+10} -170" stroke="${O}" stroke-width="2" stroke-linecap="round"/>`:'')+
+           `<circle cx="${X+lk}" cy="-165" r="${pr}" fill="${O}"/>`+
+           `<circle cx="${X+lk+1.4}" cy="-167" r="1.3" fill="#fff"/>`;
   };
+  
+  let h=`<ellipse cy="2" rx="40" ry="7" fill="#000" opacity=".28"/>`;
+  
+  if(K){
+    h+=Ln(-11,-64,-11,-8,'#1d1d26',13)+Ln(11,-64,11,-8,'#1d1d26',13);
+    h+=`<ellipse cx="-11" cy="-4" rx="14" ry="6.5" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M-22 -4 H0" stroke="#ccc" stroke-width="1.5"/>`;
+    h+=`<ellipse cx="11" cy="-4" rx="14" ry="6.5" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M0 -4 H22" stroke="#ccc" stroke-width="1.5"/>`;
+  } else {
+    h+=Ln(-11,-66,-11,-8,'#1d1d26',13)+Ln(11,-66,11,-8,'#1d1d26',13);
+    h+=`<ellipse cx="-11" cy="-4" rx="14" ry="6.5" fill="#2a2a36" stroke="${O}" stroke-width="2.5"/><path d="M-22 -3 H0" stroke="#fff" stroke-width="1.5"/>`;
+    h+=`<ellipse cx="11" cy="-4" rx="14" ry="6.5" fill="#2a2a36" stroke="${O}" stroke-width="2.5"/><path d="M0 -3 H22" stroke="#fff" stroke-width="1.5"/>`;
+  }
+  
+  h+=`<rect x="-8" y="-138" width="16" height="14" fill="${SK}" stroke="${O}" stroke-width="2.5"/>`;
 
-  /* =========================================================
-     1. ФОНОВОЕ ЗВЁЗДНОЕ НЕБО
-     ========================================================= */
-  const bgCanvas = document.getElementById('bg');
-  const bgCtx = bgCanvas.getContext('2d');
-  let bgStars = [], bgW = 0, bgH = 0, bgTime = 0;
-
-  function resizeBg() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    bgW = bgCanvas.clientWidth || window.innerWidth;
-    bgH = bgCanvas.clientHeight || window.innerHeight;
-    bgCanvas.width = Math.floor(bgW * dpr);
-    bgCanvas.height = Math.floor(bgH * dpr);
-    bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    bgStars = [];
-    const count = Math.min(260, Math.round((bgW * bgH) / 7200));
-    for (let i = 0; i < count; i++) {
-      bgStars.push({ x: Math.random() * bgW, y: Math.random() * bgH, r: Math.random() * 1.5 + 0.35, a: Math.random() * 0.55 + 0.2, sp: Math.random() * 0.9 + 0.25, ph: Math.random() * Math.PI * 2 });
+  if(K){
+    h+=`<path d="M-26-130L26-130L29-60L-29-60Z" fill="#17171f" stroke="${O}" stroke-width="3"/>`;
+    h+=`<path d="M-12-90 L-15-61 M0-90 L0-61 M12-90 L15-61" stroke="#2a2a38" stroke-width="2"/>`;
+    h+=`<path d="M-12-130 L0-119 L12-130" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>`;
+    h+=`<path d="M0-118 L2-114 L6-114 L3-111 L4-107 L0-109 L-4-107 L-3-111 L-6-114 L-2-114 Z" fill="#ffd23f" stroke="${O}" stroke-width="1"/>`;
+    h+=Ln(-22,-122,-34,-80,SK)+(o.ph?Ln(22,-122,30,-150,SK)+`<rect x="26" y="-174" width="14" height="26" rx="3.5" fill="#111" stroke="${O}" stroke-width="2"/><rect x="28" y="-171" width="10" height="20" rx="2" fill="#4ab3ff"/>`:Ln(22,-122,o.hold?38:34,o.hold?-85:-80,SK));
+    h+=`<path d="M-26-128L-46-106L-32-96L-22-112Z" fill="#17171f" stroke="${O}" stroke-width="3"/><path d="M26-128L46-106L32-96L22-112Z" fill="#17171f" stroke="${O}" stroke-width="3"/>`;
+    if(o.cape){
+      h+=`<path d="M-31-130Q0-143 31-130L39-88L-39-88Z" fill="#1c1c26" stroke="${O}" stroke-width="3"/>`;
+      h+=`<path d="M-14-130 L-10-90 M14-130 L10-90" stroke="#343446" stroke-width="2"/>`;
+      h+=`<path d="M-20-118l8 16M-6-122l4 20M10-120l-6 18M22-114l-8 16" stroke="#f1efe6" stroke-width="2.2" stroke-linecap="round"/>`;
+    }
+  } else {
+    const shirtCol=o.noshirt?'#e8e6e1':'#17171f';
+    h+=`<rect x="-26" y="-132" width="52" height="72" rx="8" fill="${shirtCol}" stroke="${O}" stroke-width="3"/>`;
+    h+=`<path d="M-9-132L0-110L9-132Z" fill="${SK}" stroke="${O}" stroke-width="2.5"/>`;
+    if(!o.noshirt){
+      h+=`<path d="M0-90 L2-85 L7-84 L3-80 L4-75 L0-78 L-4-75 L-3-80 L-7-84 L-2-85 Z" fill="#fff" stroke="${O}" stroke-width="1"/>`;
+    } else {
+      h+=`<path d="M-14-120 V-65 M0-105 V-65 M14-120 V-65" stroke="#d0cec8" stroke-width="1.5"/>`;
+    }
+    h+=Ln(-26,-122,-38,-80,SK,11)+Ln(26,-122,38,-80,SK,11);
+    if(!o.noshirt){
+      h+=Ln(-26,-122,-31,-104,'#17171f',15)+Ln(26,-122,31,-104,'#17171f',15);
     }
   }
 
-  function bgLoop() {
-    bgTime += 0.016;
-    bgCtx.clearRect(0, 0, bgW, bgH);
-    for (let i = 0; i < bgStars.length; i++) {
-      const s = bgStars[i];
-      bgCtx.globalAlpha = s.a * (0.55 + 0.45 * Math.sin(bgTime * s.sp + s.ph));
-      bgCtx.fillStyle = '#dff0ff';
-      bgCtx.beginPath(); bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); bgCtx.fill();
-    }
-    bgCtx.globalAlpha = 1;
-    requestAnimationFrame(bgLoop);
-  }
-  resizeBg();
-  window.addEventListener('resize', resizeBg);
-  window.addEventListener('orientationchange', () => setTimeout(resizeBg, 250));
-  requestAnimationFrame(bgLoop);
+  h+=`<ellipse cy="-165" rx="30" ry="33" fill="${SK}" stroke="${O}" stroke-width="3"/><circle cx="-30" cy="-163" r="6" fill="${SK}" stroke="${O}" stroke-width="2.5"/><circle cx="30" cy="-163" r="6" fill="${SK}" stroke="${O}" stroke-width="2.5"/>`;
+  if(E.bl)h+=`<circle cx="-19" cy="-153" r="6" fill="#ff7a9a" opacity=".6"/><circle cx="19" cy="-153" r="6" fill="#ff7a9a" opacity=".6"/>`;
+  h+=`<path d="M0 -163 L-2 -157 L2 -156" fill="none" stroke="#c99b78" stroke-width="2.2" stroke-linecap="round"/>`;
+  h+=eye(-1)+eye(1)+`<path d="M-19 ${-181-u}L-5 ${-181-u-d}M5 ${-181-u-d}L19 ${-181-u}" stroke="${hc}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+  h+=`<g class="${o.tk?'tk':''}"><path d="${E.m}" fill="${E.f?'#6b1f2e':'none'}" stroke="${O}" stroke-width="2.8" stroke-linecap="round"/></g>`;
 
-  /* =========================================================
-     2. АУДИО
-     ========================================================= */
-  let audioCtx = null, masterGain = null, soundOn = true, audioStarted = false;
-  let melodyIndex = 0, musicTimer = null, tickTimer = null;
-  const MELODY = [440, 523.25, 659.25, 587.33, 523.25, 440, 392, 440, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440, 392, 349.23, 440, 523.25, 587.33, 523.25, 440, 392, 349.23, 392, 523.25, 659.25, 523.25, 440, 392, 349.23, 329.63];
-
-  function initAudio() {
-    if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return; }
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    try { audioCtx = new AC(); } catch (e) { return; }
-    masterGain = audioCtx.createGain();
-    const t = audioCtx.currentTime;
-    masterGain.gain.setValueAtTime(0.0001, t);
-    masterGain.gain.exponentialRampToValueAtTime(soundOn ? 0.16 : 0.0001, t + 2.2);
-    masterGain.connect(audioCtx.destination);
-    startMusic(); startTicking();
+  if(K){
+    h+=`<path d="M-33-168Q-34-204 0-203Q34-204 33-168Q16-188 -10-178Q-26-170 -33-146Z" fill="${hc}" stroke="${O}" stroke-width="3"/>`;
+    h+=`<path d="M-30-170 Q-38-100 -28-60 L-34-60 Q-44-100 -36-170 Z" fill="${hc}" stroke="${O}" stroke-width="2.5"/>`;
+    h+=`<path d="M30-170 Q38-100 28-60 L34-60 Q44-100 36-170 Z" fill="${hc}" stroke="${O}" stroke-width="2.5"/>`;
+    h+=`<path d="M-28-176Q-30-160 -33-146" stroke="#6a3a20" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    h+=`<path d="M-20-190 Q-5-195 10-188" stroke="#6a3a20" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  } else {
+    h+=`<path d="M-30-168 Q-35-195 0-198 Q35-195 30-168 Q15-185 -10-185 Q-25-185 -30-168 Z" fill="${hc}" stroke="${O}" stroke-width="3"/>`;
+    h+=`<circle cx="-25" cy="-185" r="10" fill="${hc}" stroke="${O}" stroke-width="2.5"/>`;
+    h+=`<circle cx="-10" cy="-195" r="12" fill="${hc}" stroke="${O}" stroke-width="2.5"/>`;
+    h+=`<circle cx="10" cy="-195" r="12" fill="${hc}" stroke="${O}" stroke-width="2.5"/>`;
+    h+=`<circle cx="25" cy="-185" r="10" fill="${hc}" stroke="${O}" stroke-width="2.5"/>`;
+    h+=`<circle cx="0" cy="-192" r="13" fill="${hc}" stroke="${O}" stroke-width="2.5"/>`;
+    h+=`<path d="M-15-200 Q0-205 15-195" stroke="#e8c080" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   }
 
-  function playNote(freq, time, dur, vol) {
-    if (!audioCtx) return;
-    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(), filter = audioCtx.createBiquadFilter();
-    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, time);
-    filter.type = 'lowpass'; filter.frequency.setValueAtTime(1400, time);
-    gain.gain.setValueAtTime(0.0001, time); gain.gain.exponentialRampToValueAtTime(vol, time + 0.09); gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-    osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
-    osc.start(time); osc.stop(time + dur + 0.1);
+  return `<g transform="translate(${x},${y}) scale(${s})"><g class="${o.run?'rn':o.walk?'wk':'b'}">${h}</g></g>`;
+}
 
-    const bell = audioCtx.createOscillator(), bellGain = audioCtx.createGain();
-    bell.type = 'sine'; bell.frequency.setValueAtTime(freq * 2, time);
-    bellGain.gain.setValueAtTime(0.0001, time); bellGain.gain.exponentialRampToValueAtTime(vol * 0.22, time + 0.02); bellGain.gain.exponentialRampToValueAtTime(0.0001, time + dur * 0.55);
-    bell.connect(bellGain); bellGain.connect(masterGain);
-    bell.start(time); bell.stop(time + dur * 0.6 + 0.1);
+const NPC_PAL={
+  M:{c:'#d96a38',sk:'#f6cfae',h:'#f0c070'},
+  T:{c:'#30394d',sk:'#e7c8a8',h:'#3a2a20'},
+  N:{c:'#8b5570',sk:'#e8d0b0',h:'#c8c0b0'},
+  S:{c:'#2a3a5a',sk:'#e8c8a8',h:'#3a2e28'},
+  G:{c:'#2e7d47',sk:'#e8c8a8',h:'#2a1a10'},
+  A:{c:'#181820',sk:'#c8a882',h:'#1a1a1a'}
+};
+function npc(id,x,y,z,e,o={}){
+  const p=NPC_PAL[id]||NPC_PAL.M;
+  const E=EM[e]||EM.smile;
+  const P=[];
+  P.push(`<ellipse cx="0" cy="2" rx="40" ry="7" fill="#000" opacity=".28"/>`);
+  P.push(`<path d="M-11-66 L-11-8" stroke="#1d1d26" stroke-width="13" stroke-linecap="round"/>`);
+  P.push(`<path d="M11-66 L11-8" stroke="#1d1d26" stroke-width="13" stroke-linecap="round"/>`);
+  P.push(`<ellipse cx="-11" cy="-4" rx="13" ry="6" fill="#2a2a36" stroke="${O}" stroke-width="2.5"/>`);
+  P.push(`<ellipse cx="11" cy="-4" rx="13" ry="6" fill="#2a2a36" stroke="${O}" stroke-width="2.5"/>`);
+  
+  P.push(`<rect x="-26" y="-132" width="52" height="72" rx="8" fill="${p.c}" stroke="${O}" stroke-width="3"/>`);
+  P.push(`<path d="M-9-132L0-110L9-132Z" fill="${p.sk}" stroke="${O}" stroke-width="2.5"/>`);
+  P.push(Ln(-26,-122,-38,-80,p.sk,11)+Ln(26,-122,38,-80,p.sk,11));
+  P.push(Ln(-26,-122,-31,-104,p.c,15)+Ln(26,-122,31,-104,p.c,15));
+  
+  if(id==='S'){
+    P.push(`<rect x="-18" y="-130" width="36" height="8" fill="#ffd23f" stroke="${O}" stroke-width="1.5"/>`);
+    P.push(`<circle cx="14" cy="-110" r="5" fill="#ffd23f" stroke="${O}" stroke-width="1.5"/>`);
   }
-
-  function startMusic() {
-    if (!audioCtx) return;
-    let next = audioCtx.currentTime + 0.35, step = 0.92;
-    function schedule() {
-      if (!audioCtx) return;
-      while (next < audioCtx.currentTime + 1.4) {
-        const f = MELODY[melodyIndex % MELODY.length];
-        playNote(f, next, 2.4, 0.2);
-        if (melodyIndex % 4 === 0) playNote(f / 2, next, 3.2, 0.085);
-        melodyIndex++; next += step;
-      }
-    }
-    schedule(); musicTimer = setInterval(schedule, 400);
+  if(id==='G'){
+    P.push(`<rect x="-26" y="-102" width="52" height="8" fill="#a8e6cf" opacity=".8"/>`);
+    P.push(`<path d="M14 -115 V-105 M9 -110 H19" stroke="#ff4d4d" stroke-width="3"/>`);
   }
-
-  function startTicking() {
-    if (!audioCtx) return;
-    tickTimer = setInterval(function () {
-      if (!audioCtx || !soundOn) return;
-      const t = audioCtx.currentTime;
-      [0, 0.13].forEach(offset => {
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(1180, t + offset);
-        g.gain.setValueAtTime(0.0001, t + offset); g.gain.exponentialRampToValueAtTime(0.022, t + offset + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + offset + 0.06);
-        o.connect(g); g.connect(masterGain); o.start(t + offset); o.stop(t + offset + 0.08);
-      });
-    }, 2100);
+  if(id==='M'){
+    P.push(`<path d="M-16-125 L-16-60 L16-60 L16-125 Z" fill="#f0e4d0" stroke="${O}" stroke-width="2"/>`);
   }
-
-  const soundBtn = document.getElementById('soundBtn'), soundIcon = document.getElementById('soundIcon');
-  soundBtn.addEventListener('click', e => {
-    e.stopPropagation(); soundOn = !soundOn;
-    if (!audioStarted) initAudio();
-    if (masterGain && audioCtx) {
-      const now = audioCtx.currentTime; masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setTargetAtTime(soundOn ? 0.16 : 0.0001, now, 0.12);
-    }
-    soundIcon.textContent = soundOn ? '♪' : '✕';
-    soundBtn.classList.toggle('muted', !soundOn);
-  });
-
-  /* =========================================================
-     3. УПРАВЛЕНИЕ ЭКРАНАМИ
-     ========================================================= */
-  const intro = document.getElementById('intro'), result = document.getElementById('result');
-  const resultTitle = document.getElementById('resultTitle'), resultCopy = document.getElementById('resultCopy');
-  const backBtn = document.getElementById('backBtn');
-  const errorOverlay = document.getElementById('errorOverlay');
-
-  const COPY = {
-    blue: 'Пора баиньки, Кира. Гаси ебало и ложись спать! Сладких снов ✦',
-    red: 'Доброй ночки и сочной дрочки, Кира! Пусть приснится что-то очень приятное ✦'
+  if(id==='A'){
+    P.push(`<rect x="-41" y="-86" width="8" height="5" rx="2" fill="#e8e8e8" stroke="${O}" stroke-width="1"/>`);
+  }
+  
+  P.push(`<rect x="-8" y="-138" width="16" height="14" fill="${p.sk}" stroke="${O}" stroke-width="2.5"/>`);
+  P.push(`<ellipse cy="-165" rx="30" ry="33" fill="${p.sk}" stroke="${O}" stroke-width="3"/><circle cx="-30" cy="-163" r="6" fill="${p.sk}" stroke="${O}" stroke-width="2.5"/><circle cx="30" cy="-163" r="6" fill="${p.sk}" stroke="${O}" stroke-width="2.5"/>`);
+  P.push(`<path d="M0 -163 L-2 -157 L2 -156" fill="none" stroke="#b38867" stroke-width="2" stroke-linecap="round"/>`);
+  
+  const eye=sx=>{
+    const X=sx*12;
+    if(E.ey)return`<path d="M${X-7} -163Q${X} -173 ${X+7} -163" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
+    return`<ellipse cx="${X}" cy="-165" rx="${E.ew?9:7}" ry="${E.ew?11:8}" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="${X}" cy="-165" r="${E.p?2.6:3.8}" fill="${O}"/><circle cx="${X+1.2}" cy="-167" r="1.2" fill="#fff"/>`;
   };
-  const TITLES = { blue: 'Пора баиньки ✦', red: 'Доброй ночки ✦' };
-
-  let busy = false, rafId = 0;
-
-  function choose(color) {
-    if (busy) return;
-
-    if (!audioStarted) { initAudio(); audioStarted = true; }
-    else if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-
-    if (audioCtx && soundOn) {
-      const t = audioCtx.currentTime;
-      [880, 1318.5, 1760].forEach((f, i) => {
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(f, t + i * 0.07);
-        g.gain.setValueAtTime(0.0001, t + i * 0.07); g.gain.exponentialRampToValueAtTime(0.05, t + i * 0.07 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.07 + 0.9);
-        o.connect(g); g.connect(masterGain); o.start(t + i * 0.07); o.stop(t + i * 0.07 + 1);
-      });
+  P.push(eye(-1)+eye(1));
+  P.push(`<path d="M-19 ${-181-(E.u||0)}L-5 ${-181-(E.u||0)-(E.d||0)}M5 ${-181-(E.u||0)-(E.d||0)}L19 ${-181-(E.u||0)}" stroke="${p.h}" stroke-width="4" stroke-linecap="round" fill="none"/>`);
+  P.push(`<g class="${o.tk?'tk':''}"><path d="${E.m}" fill="${E.f?'#6b1f2e':'none'}" stroke="${O}" stroke-width="2.8" stroke-linecap="round"/></g>`;
+  
+  if(id==='N'){
+    P.push(`<path d="M-32-168Q-34-202 0-202Q34-202 32-168Q16-186 -10-178Q-26-170 -32-146Z" fill="${p.h}" stroke="${O}" stroke-width="3"/>`);
+    P.push(`<circle cx="0" cy="-208" r="14" fill="${p.h}" stroke="${O}" stroke-width="2.5"/>`);
+    P.push(`<circle cx="-12" cy="-165" r="9" fill="none" stroke="#c8a040" stroke-width="1.8"/>`);
+    P.push(`<circle cx="12" cy="-165" r="9" fill="none" stroke="#c8a040" stroke-width="1.8"/>`);
+    P.push(`<path d="M-3-165 L3-165" stroke="#c8a040" stroke-width="1.5"/>`);
+    P.push(`<g transform="translate(30 -50)"><ellipse cx="0" cy="0" rx="14" ry="11" fill="#2a1a1a" stroke="${O}" stroke-width="2"/><circle cx="-8" cy="-9" r="7" fill="#2a1a1a" stroke="${O}" stroke-width="2"/><circle cx="-10" cy="-10" r="1.5" fill="#ffd23f"/><circle cx="-6" cy="-10" r="1.5" fill="#ffd23f"/><polygon points="-13,-14 -10,-22 -6,-14" fill="#2a1a1a" stroke="${O}" stroke-width="1.5"/><polygon points="-6,-14 -3,-22 0,-14" fill="#2a1a1a" stroke="${O}" stroke-width="1.5"/></g>`);
+  } else if(id==='A'){
+    P.push(`<path d="M-34-166Q-36-206 0-205Q36-206 34-166Q16-188 -10-178Q-26-170 -34-144Z" fill="${p.h}" stroke="${O}" stroke-width="3"/>`);
+    P.push(`<path d="M-26-170 Q-36-140 -28-110 L-38-110 Q-46-150 -34-175 Z" fill="${p.h}" stroke="#000" stroke-width="2"/>`);
+    P.push(`<path d="M26-170 Q36-140 28-110 L38-110 Q46-150 34-175 Z" fill="${p.h}" stroke="#000" stroke-width="2"/>`);
+    P.push(`<rect x="-26" y="-178" width="52" height="17" fill="#000" opacity=".45"/>`);
+  } else {
+    P.push(`<path d="M-30-168 Q-35-195 0-198 Q35-195 30-168 Q15-185 -10-185 Q-25-185 -30-168 Z" fill="${p.h}" stroke="${O}" stroke-width="3"/>`);
+    if(id==='T'){
+      P.push(`<rect x="-24" y="-172" width="18" height="14" rx="2" fill="none" stroke="#c8d7e7" stroke-width="2"/><rect x="6" y="-172" width="18" height="14" rx="2" fill="none" stroke="#c8d7e7" stroke-width="2"/><path d="M-6-165 L6-165" stroke="#c8d7e7" stroke-width="2"/>`);
     }
-
-    busy = true;
-    errorOverlay.style.display = 'none';
-
-    document.querySelectorAll('.pill').forEach(p => p.classList.remove('chosen'));
-    const chosen = document.querySelector(`.pill[data-color="${color}"]`);
-    if (chosen) chosen.classList.add('chosen');
-
-    intro.classList.add('fading');
-    setTimeout(() => {
-      intro.classList.remove('active', 'fading');
-      result.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      resultTitle.textContent = TITLES[color];
-      resultCopy.textContent = COPY[color];
-      setTimeout(() => buildArtwork(color), 90);
-    }, 520);
-  }
-
-  function goBack() {
-    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    busy = false;
-    result.classList.remove('active');
-    document.querySelectorAll('.pill').forEach(p => p.classList.remove('chosen'));
-    intro.classList.add('active');
-    intro.classList.remove('fading');
-    const c = document.getElementById('art'), cx = c.getContext('2d');
-    cx.clearRect(0, 0, c.width, c.height); cx.fillStyle = '#070d1a'; cx.fillRect(0, 0, c.width, c.height);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }
-
-  backBtn.addEventListener('click', goBack);
-  document.querySelectorAll('.pill').forEach(pill => {
-    pill.addEventListener('click', e => { e.preventDefault(); choose(pill.getAttribute('data-color')); });
-    pill.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(pill.getAttribute('data-color')); }
-    });
-  });
-
-  /* =========================================================
-     4. ОТРИСОВКА ИЗОБРАЖЕНИЯ (БЕЗ ОБРЕЗКИ)
-     ========================================================= */
-  function drawContain(g, img, W, H) {
-    const ir = img.width / img.height, cr = W / H;
-    let dw, dh, dx, dy;
-    if (ir > cr) { dw = W; dh = W / ir; dx = 0; dy = (H - dh) / 2; }
-    else { dh = H; dw = H * ir; dx = (W - dw) / 2; dy = 0; }
-    g.fillStyle = '#070d1a'; g.fillRect(0, 0, W, H);
-    g.drawImage(img, dx, dy, dw, dh);
-  }
-
-  function getSourceCanvas(variant, callback) {
-    const W = 800, H = 800, c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    const g = c.getContext('2d');
-    const src = PHOTOS[variant];
-
-    const im = new Image();
-    im.crossOrigin = "anonymous"; 
-    im.onload = () => { drawContain(g, im, W, H); callback(c); };
-    im.onerror = () => { errorOverlay.style.display = 'flex'; };
-    im.src = src;
-  }
-
-  /* =========================================================
-     5. СБОРКА ИЗ ЧАСТИЦ (ВЫСОКАЯ ДЕТАЛИЗАЦИЯ)
-     ========================================================= */
-  const artCanvas = document.getElementById('art'), artCtx = artCanvas.getContext('2d');
-  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
-
-  function drawShapeAt(ctx, shape, x, y, s) {
-    switch (shape) {
-      case 0: ctx.fillRect(x - s/2, y - s/2, s, s); break;
-      case 1: ctx.beginPath(); ctx.arc(x, y, s/2, 0, Math.PI*2); ctx.fill(); break;
-      case 2: ctx.beginPath(); ctx.moveTo(x, y-s*.62); ctx.lineTo(x+s*.56, y+s*.44); ctx.lineTo(x-s*.56, y+s*.44); ctx.closePath(); ctx.fill(); break;
-      case 3: ctx.beginPath(); ctx.moveTo(x, y-s*.62); ctx.lineTo(x+s*.6, y); ctx.lineTo(x, y+s*.62); ctx.lineTo(x-s*.6, y); ctx.closePath(); ctx.fill(); break;
-      case 4: 
-        ctx.save(); ctx.translate(x, y); ctx.beginPath();
-        for (let i=0; i<5; i++) {
-          let r = s*.62, ang = (i*72-90)*Math.PI/180; ctx.lineTo(Math.cos(ang)*r, Math.sin(ang)*r);
-          ang = (i*72-54)*Math.PI/180; r = s*.24; ctx.lineTo(Math.cos(ang)*r, Math.sin(ang)*r);
-        }
-        ctx.closePath(); ctx.fill(); ctx.restore(); break;
-      default: ctx.beginPath(); ctx.arc(x, y, s/2, 0, Math.PI*2); ctx.fill();
+    if(id==='S'){
+      P.push(`<path d="M-32-186 H32 L26-202 H-26 Z" fill="#1e2a40" stroke="${O}" stroke-width="2.5"/><rect x="-34" y="-186" width="68" height="5" rx="2" fill="#111"/><circle cx="0" cy="-194" r="4" fill="#ffd23f"/>`);
     }
   }
+  return `<g transform="translate(${x} ${y}) scale(${z})"><g class="${o.walk?'wk':o.run?'rn':'b'}">${P.join('')}</g></g>`;
+}
 
-  function buildArtwork(variant) {
-    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    const W = artCanvas.width, H = artCanvas.height;
-    artCtx.fillStyle = '#070d1a'; artCtx.fillRect(0, 0, W, H);
+const WP=[['#ffcf6b','#ff9a5a'],['#8f8aa8','#e0a67c'],['#3b4258','#6b7388'],['#1a1c30','#3a3f5c'],['#06060b','#12121c']];
+const GR=['#5aa84f','#46874f','#2d5a52','#1f3a46','#0b141a'];
+const GD=['#d8c184','#a39878','#4f586c','#2f3547','#0f1118'];
 
-    getSourceCanvas(variant, sourceCanvas => {
-      // УВЕЛИЧИЛИ СЕТКУ ДЛЯ ЧИТАЕМОСТИ (140x140 = 19 600 частиц)
-      const COLS = 140, ROWS = 140;
-      
-      const small = document.createElement('canvas'); small.width = COLS; small.height = ROWS;
-      const sg = small.getContext('2d', { willReadFrequently: true });
-      sg.drawImage(sourceCanvas, 0, 0, COLS, ROWS);
+function bg(n,w){
+  const a=WP[w][0],b=WP[w][1],g=GR[w],d=GD[w];
+  const R=(x,y,W,H,f)=>`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${f}" stroke="${O}" stroke-width="3"/>`;
+  const T=(x,y,r)=>`<rect x="${x-6}" y="${y}" width="12" height="90" fill="#4a3525" stroke="${O}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="${r}" fill="${g}" stroke="${O}" stroke-width="3"/><circle cx="${x-r*0.3}" cy="${y-r*0.2}" r="${r*0.5}" fill="#fff" opacity=".08"/>`;
+  const Lamp=(x,y,lit)=>`<rect x="${x-3}" y="${y}" width="6" height="${435-y}" fill="#252834" stroke="${O}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="11" fill="${lit?'#ffe599':'#555'}" stroke="${O}" stroke-width="2"/>${lit?`<polygon points="${x-8},${y+8} ${x+8},${y+8} ${x+45},440 ${x-45},440" fill="#ffe599" opacity=".12"/>`:''}`;
 
-      let data;
-      try { data = sg.getImageData(0, 0, COLS, ROWS).data; } 
-      catch(e) { errorOverlay.style.display = 'flex'; return; }
-
-      const cellW = W / COLS, cellH = H / ROWS;
-      // Увеличиваем размер частиц, чтобы они плотно перекрывали ячейки
-      const baseSize = Math.max(cellW, cellH) * 1.15;
-      
-      const cx = W / 2, cy = H / 2, pieces = [];
-
-      // Используем в основном квадраты и круги для плотности
-      const shapePool = [0, 0, 1, 1, 5, 2, 3, 4];
-
-      for (let y = 0; y < ROWS; y++) {
-        for (let x = 0; x < COLS; x++) {
-          const k = (y * COLS + x) * 4, a = data[k + 3] / 255;
-          if (a < 0.08) continue;
-
-          const r = data[k], g = data[k + 1], b = data[k + 2];
-          const tx = (x + 0.5) * cellW, ty = (y + 0.5) * cellH;
-          const ang = Math.random() * Math.PI * 2, rad = W * 0.6 + Math.random() * W * 0.8;
-          const sx = cx + Math.cos(ang) * rad, sy = cy + Math.sin(ang) * rad * 0.85;
-          
-          pieces.push({
-            tx, ty, sx, sy, color: `rgb(${r},${g},${b})`,
-            shape: shapePool[(x * 7 + y * 13 + ((x * y) % 5)) % shapePool.length],
-            size: baseSize * (0.9 + Math.random() * 0.2),
-            delay: Math.random() * 600, dur: 1600 + Math.random() * 900,
-            rot: (Math.random() - 0.5) * (Math.random() < 0.3 ? 4 : 0),
-            wobble: Math.random() * Math.PI * 2, alpha: a
-          });
-        }
-      }
-
-      const t0 = performance.now(), TOTAL = 2800;
-      
-      function frame(now) {
-        const elapsed = now - t0;
-        artCtx.fillStyle = '#070d1a'; artCtx.fillRect(0, 0, W, H);
-        
-        const bgGrad = artCtx.createRadialGradient(cx, cy, 40, cx, cy, W * 0.7);
-        bgGrad.addColorStop(0, 'rgba(30,80,140,0.16)'); bgGrad.addColorStop(1, 'rgba(0,0,0,0)');
-        artCtx.fillStyle = bgGrad; artCtx.fillRect(0, 0, W, H);
-
-        // МАГИЯ ЧИТАЕМОСТИ: Плавно проявляем оригинал под частицами
-        const progress = Math.min(1, elapsed / (TOTAL * 0.7));
-        artCtx.globalAlpha = progress * 0.45; // 45% прозрачности для оригинальной картинки
-        artCtx.drawImage(sourceCanvas, 0, 0, W, H);
-        artCtx.globalAlpha = 1;
-
-        let allDone = true;
-        for (let i = 0; i < pieces.length; i++) {
-          const p = pieces[i], local = (elapsed - p.delay) / p.dur;
-          if (local <= 0) { allDone = false; continue; }
-          if (local < 1) allDone = false;
-
-          const e = local >= 1 ? 1 : easeOutCubic(local);
-          let x = p.sx + (p.tx - p.sx) * e, y = p.sy + (p.ty - p.sy) * e;
-
-          if (local < 1) {
-            const w = (1 - e) * 16;
-            x += Math.sin(now * 0.002 + p.wobble) * w;
-            y += Math.cos(now * 0.0017 + p.wobble) * w;
-          }
-
-          artCtx.globalAlpha = Math.min(1, local * 2.6) * p.alpha;
-          artCtx.fillStyle = p.color;
-
-          const rot = p.rot * (1 - e), scale = 0.35 + 0.65 * e, s = p.size * scale;
-
-          if (rot !== 0) {
-            artCtx.save(); artCtx.translate(x, y); artCtx.rotate(rot);
-            drawShapeAt(artCtx, p.shape, 0, 0, s); artCtx.restore();
-          } else {
-            drawShapeAt(artCtx, p.shape, x, y, s);
-          }
-        }
-        artCtx.globalAlpha = 1;
-
-        if (allDone && elapsed > TOTAL) {
-          artCtx.save(); artCtx.globalAlpha = 0.14; artCtx.strokeStyle = '#d9f2ff'; artCtx.lineWidth = 2;
-          artCtx.strokeRect(10, 10, W - 20, H - 20); artCtx.restore();
-          rafId = 0; return;
-        }
-        rafId = requestAnimationFrame(frame);
-      }
-      rafId = requestAnimationFrame(frame);
-    });
+  let s=`<defs><linearGradient id="sk${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="360" height="640" fill="url(#sk${w})"/>`;
+  
+  if(w<2){
+    s+=`<circle cx="275" cy="125" r="42" fill="#fff3b8" opacity=".9"/>`;
+    s+=`<path d="M40 90 Q60 70 85 85 Q110 75 125 95 Q100 105 40 90 Z" fill="#fff" opacity=".35"/>`;
+  } else {
+    s+=`<circle cx="290" cy="95" r="24" fill="#f4eed6" opacity=".8"/>`;
+    s+=`<circle cx="60" cy="60" r="2" fill="#fff" opacity=".6"/><circle cx="130" cy="45" r="1.5" fill="#fff" opacity=".5"/><circle cx="210" cy="70" r="2" fill="#fff" opacity=".7"/>`;
   }
+  if(w===1)s+=`<path d="M0 0H360V75Q250 135 120 85T0 115Z" fill="#2c2840" opacity=".8"/>`;
 
-  artCtx.fillStyle = '#070d1a'; artCtx.fillRect(0, 0, artCanvas.width, artCanvas.height);
-})();
+  if(n==='park'){
+    s+=R(0,430,360,210,d);
+    s+=R(15,240,75,195,'#8c8aa0')+R(265,265,80,170,'#a09aae');
+    for(let wy=255;wy<410;wy+=26){
+      s+=`<rect x="28" y="${wy}" width="14" height="14" fill="${w>1?'#ffd23f':'#3b4b6b'}" opacity=".7"/>`;
+      s+=`<rect x="56" y="${wy}" width="14" height="14" fill="#3b4b6b" opacity=".7"/>`;
+    }
+    s+=T(45,355,55)+T(315,350,62)+T(115,375,45);
+    s+=Lamp(85,310,w>=2)+Lamp(275,310,w>=2);
+    s+=`<rect x="35" y="425" width="60" height="8" fill="#8c583a" stroke="${O}" stroke-width="2"/><rect x="42" y="433" width="6" height="16" fill="#222"/><rect x="82" y="433" width="6" height="16" fill="#222"/>`;
+    s+=`<ellipse cx="180" cy="472" rx="104" ry="28" fill="#638cb5" stroke="${O}" stroke-width="4"/>`;
+    s+=`<ellipse cx="180" cy="472" rx="92" ry="21" fill="#8fb4d8"/>`;
+    s+=R(170,380,20,92,'#cfd6e4')+`<ellipse cx="180" cy="380" rx="34" ry="10" fill="#cfd6e4" stroke="${O}" stroke-width="3"/>`;
+    if(w<3)s+=`<path d="M180 380Q145 325 125 405M180 380Q215 325 235 405M180 380Q165 310 155 395M180 380Q195 310 205 395" stroke="#e3f6ff" stroke-width="3.5" fill="none" class="bl"/>`;
+  } else if(n==='alley'){
+    s+=R(0,430,360,210,d);
+    s+=T(35,295,82)+T(325,295,82)+T(105,355,52)+T(255,355,52);
+    s+=`<polygon points="130,330 230,330 360,640 0,640" fill="${d}" stroke="${O}" stroke-width="3"/>`;
+    s+=`<path d="M180 330 L180 640" stroke="#fff" stroke-width="2" stroke-dasharray="12 12" opacity=".25"/>`;
+    s+=Lamp(95,280,w>=1)+Lamp(265,280,w>=1);
+    s+=R(100,220,6,115,O)+R(254,220,6,115,O);
+    s+=`<rect x="82" y="196" width="196" height="34" rx="9" fill="#ff7ab8" stroke="${O}" stroke-width="3"/>`;
+    s+=`<text x="180" y="218" fill="#1a1226" font-size="13" font-weight="900" text-anchor="middle" font-family="system-ui">АЛЛЕЯ ЛЮБВИ</text>`;
+  } else if(n==='path'){
+    s+=R(0,430,360,210,d);
+    s+=`<polygon points="145,350 215,350 340,640 20,640" fill="#464b59" stroke="${O}" stroke-width="3"/>`;
+    s+=T(40,300,75)+T(320,310,70)+T(95,350,48);
+    s+=Lamp(120,285,true)+Lamp(250,315,true);
+    s+=`<rect x="240" y="415" width="75" height="10" fill="#7a4b32" stroke="${O}" stroke-width="2.5"/><rect x="250" y="425" width="6" height="18" fill="#1a1a22"/><rect x="300" y="425" width="6" height="18" fill="#1a1a22"/>`;
+    s+=`<ellipse cx="140" cy="540" rx="55" ry="10" fill="#8fb4d8" opacity=".35"/>`;
+  } else if(n==='kiosk'){
+    s+=R(0,430,360,210,d);
+    s+=T(315,300,80);
+    s+=Lamp(285,260,true);
+    s+=R(35,235,175,205,'#2d6a7a');
+    s+=`<polygon points="25,235 220,235 210,212 35,212" fill="#1b434f" stroke="${O}" stroke-width="3"/>`;
+    s+=`<rect x="52" y="217" width="140" height="14" fill="#ffd23f" stroke="${O}" stroke-width="2"/><text x="122" y="228" fill="#111" font-size="10" font-weight="900" text-anchor="middle">ПРОДУКТЫ · 24</text>`;
+    s+=R(55,265,135,95,'#45525c');
+    for(let sy=275;sy<355;sy+=12)s+=`<path d="M55 ${sy} H190" stroke="${O}" stroke-width="2"/>`;
+    s+=`<rect x="60" y="372" width="35" height="45" fill="#e8dcc0" stroke="${O}" stroke-width="1.5"/><rect x="105" y="378" width="45" height="35" fill="#ff7ab8" opacity=".7" stroke="${O}" stroke-width="1.5"/>`;
+    s+=`<ellipse cx="250" cy="545" rx="65" ry="12" fill="#7a9cc2" opacity=".4"/>`;
+  } else if(n==='garage'){
+    s+=R(0,430,360,210,d)+R(0,248,360,24,'#58627a');
+    for(let i=0;i<4;i++){
+      s+=R(i*90+4,272,82,170,i===2?'#0a0a10':'#3b4150');
+      if(i!==2){
+        for(let k=0;k<6;k++)s+=`<path d="M${i*90+4} ${290+k*24}H${i*90+86}" stroke="${O}" stroke-width="2"/>`;
+        s+=`<rect x="${i*90+38}" y="350" width="14" height="22" fill="#222" stroke="${O}" stroke-width="1.5"/>`;
+      }
+    }
+    s+=`<ellipse cx="110" cy="555" rx="85" ry="13" fill="#9fb4d6" opacity=".5"/>`;
+  } else if(n==='cafe'){
+    s+=`<rect width="360" height="640" fill="#6e493e"/><rect y="70" width="360" height="300" fill="#b7a18d"/>`;
+    s+=R(20,100,125,175,'#28364a')+R(215,100,125,175,'#28364a');
+    s+=`<path d="M82 100 V275 M20 185 H145 M277 100 V275 M215 185 H340" stroke="#4a2b25" stroke-width="4"/>`;
+    s+=`<path d="M110 0 V65 M250 0 V65" stroke="#111" stroke-width="3"/><polygon points="90,65 130,65 120,45 100,45" fill="#ffd23f" stroke="${O}" stroke-width="2"/><polygon points="230,65 270,65 260,45 240,45" fill="#ffd23f" stroke="${O}" stroke-width="2"/>`;
+    s+=R(0,420,360,220,'#30232b');
+    s+=R(30,390,300,24,'#6b3d2c')+R(55,415,14,145,'#4a2b25')+R(290,415,14,145,'#4a2b25');
+    s+=`<ellipse cx="180" cy="386" rx="34" ry="8" fill="#fff" stroke="${O}" stroke-width="2"/><path d="M166 384 Q180 370 194 384 Z" fill="#d98a3c" stroke="${O}" stroke-width="2"/>`;
+    s+=`<rect x="115" y="368" width="16" height="20" rx="3" fill="#f4e4d1" stroke="${O}" stroke-width="2"/><rect x="230" y="368" width="16" height="20" rx="3" fill="#f4e4d1" stroke="${O}" stroke-width="2"/>`;
+  } else if(n==='yard'){
+    s+=R(0,0,360,640,'#29354a')+R(0,430,360,210,'#42434a')+R(10,65,105,340,'#6a6570')+R(245,50,105,355,'#625d69');
+    s+=`<path d="M0 425H360" stroke="#c1b8a5" stroke-width="5"/>`;
+    s+=`<rect x="45" y="100" width="55" height="75" fill="${w>0?'#ff4d4d':'#ffdc93'}" opacity=".8" stroke="${O}" stroke-width="3"/>`;
+    s+=`<rect x="260" y="95" width="55" height="75" fill="#ffdc93" stroke="${O}" stroke-width="3"/>`;
+    s+=`<rect x="112" y="332" width="136" height="8" fill="#e8e4dc"/><rect x="135" y="275" width="90" height="58" fill="#f1eee8" stroke="${O}" stroke-width="3"/>`;
+    if(w===0)s+=`<polygon points="180,430 135,275 225,275" fill="#fff" opacity=".15"/>`;
+  } else if(n==='stair'){
+    s+=R(0,0,360,640,'#33303b');
+    s+=`<path d="M0 0L360 0L270 640H90Z" fill="#615b66" stroke="${O}" stroke-width="4"/>`;
+    s+=`<path d="M0 160H360M0 320H360M0 480H360" stroke="#a79aa0" stroke-width="8"/>`;
+    s+=`<rect x="225" y="205" width="105" height="190" fill="#2a1d18" stroke="#09090d" stroke-width="6"/><circle cx="242" cy="305" r="5" fill="#ffd23f"/>`;
+    s+=`<path d="M25 220 L95 450" stroke="#1e2430" stroke-width="6"/>`;
+  } else if(n==='river'){
+    const dawn=w<2;
+    s+=R(0,0,360,275,dawn?'#ffb48a':'#18263a');
+    s+=`<circle cx="280" cy="100" r="36" fill="${dawn?'#ffe4b2':'#e9d9b2'}" opacity=".88"/>`;
+    s+=`<path d="M0 300Q80 270 180 310T360 300V640H0Z" fill="${dawn?'#4a7a9a':'#172e43'}" stroke="#0a1826" stroke-width="4"/>`;
+    s+=`<path d="M0 360Q80 340 160 365T360 360M0 430Q90 405 180 435T360 430M0 520Q90 495 180 520T360 520" stroke="${dawn?'#c8d8e0':'#7893a6'}" stroke-width="4" fill="none" opacity=".55"/>`;
+    s+=`<path d="M0 275H360" stroke="${dawn?'#8a7a6a':'#777d87'}" stroke-width="14"/>`;
+    for(let rx=20;rx<360;rx+=45)s+=`<rect x="${rx}" y="275" width="8" height="25" fill="#555"/>`;
+  } else if(n==='inside'){
+    s+=R(0,0,360,640,'#141020')+R(0,490,360,150,'#221b30');
+    s+=`<rect x="24" y="85" width="76" height="125" fill="#1c2840" stroke="#0a0810" stroke-width="4"/>`;
+    s+=`<path d="M62 85 V210 M24 145 H100" stroke="#0a0810" stroke-width="3"/>`;
+    s+=`<rect x="255" y="150" width="85" height="340" fill="#2c211b" stroke="#0a0810" stroke-width="4"/><circle cx="270" cy="325" r="5" fill="#ffd23f"/>`;
+    s+=`<rect x="115" y="425" width="125" height="65" rx="8" fill="#3a2d4c" stroke="#0a0810" stroke-width="3"/>`;
+  } else if(n==='police'){
+    s+=R(0,0,360,640,'#2a3547')+R(0,380,360,260,'#1f2937')+R(0,410,360,20,'#3d4a5c');
+    s+=`<rect x="25" y="60" width="110" height="135" fill="#8c6d46" stroke="${O}" stroke-width="3"/>`;
+    s+=`<rect x="38" y="75" width="32" height="26" fill="#fff"/><rect x="82" y="85" width="38" height="28" fill="#ffd23f"/><path d="M54 88 L100 98" stroke="#ff4d4d" stroke-width="2"/>`;
+    s+=`<rect x="235" y="65" width="95" height="95" fill="#a8d0f0" opacity=".4" stroke="${O}" stroke-width="3"/>`;
+    s+=`<rect x="55" y="360" width="250" height="62" fill="#5a4a3a" stroke="${O}" stroke-width="3"/>`;
+    s+=`<rect x="80" y="338" width="55" height="22" fill="#e8dcc0" stroke="${O}" stroke-width="2"/>`;
+  } else if(n==='houseold'){
+    s+=R(0,0,360,640,'#241d2b')+R(0,480,360,160,'#17121c');
+    for(let r=0;r<4;r++)for(let c=0;c<7;c++){
+      s+=`<rect x="${42+c*42}" y="${65+r*52}" width="32" height="42" fill="${(r+c)%2?'#ff7ab8':'#ffdc93'}" stroke="${O}" stroke-width="2" opacity=".65"/>`;
+      s+=`<circle cx="${58+c*42}" cy="${82+r*52}" r="6" fill="#3a2a1a" opacity=".5"/>`;
+    }
+    s+=`<rect x="95" y="425" width="170" height="22" fill="#4a3020" stroke="${O}" stroke-width="3"/>`;
+    s+=`<rect x="160" y="395" width="40" height="30" fill="#8c4a27" stroke="${O}" stroke-width="2"/><path d="M160 395 L180 378 L200 395" fill="none" stroke="#ffd23f" stroke-width="2.5"/>`;
+  } else if(n==='basement'){
+    s+=R(0,0,360,640,'#0c0c14')+R(0,400,360,240,'#161620');
+    s+=`<path d="M0 120 H360 M0 140 H360" stroke="#2d333b" stroke-width="8"/>`;
+    s+=`<rect x="20" y="180" width="70" height="220" fill="#1a1818" stroke="#0a0a10" stroke-width="3"/>`;
+    s+=`<rect x="280" y="220" width="60" height="180" fill="#1a1818" stroke="#0a0a10" stroke-width="3"/>`;
+    s+=`<path d="M180 0V65" stroke="#444" stroke-width="2.5"/><polygon points="180,65 90,420 270,420" fill="#ffdc93" opacity=".08"/><circle cx="180" cy="72" r="8" fill="#fff"/>`;
+  } else if(n==='fountainnight'){
+    s+=R(0,0,360,300,'#0a1020');
+    s+=T(40,300,60)+T(320,300,70)+T(100,340,50)+R(0,420,360,220,'#1a1a24');
+    s+=Lamp(302,200,true);
+    s+=`<ellipse cx="180" cy="480" rx="102" ry="28" fill="#2a2a36" stroke="#0a0a10" stroke-width="4"/>`;
+    s+=R(170,390,20,90,'#3a3a48')+`<ellipse cx="180" cy="390" rx="34" ry="10" fill="#3a3a48" stroke="#0a0a10" stroke-width="3"/>`;
+    if(w===4)s+=`<path d="M180 390Q145 330 125 410M180 390Q215 330 235 410" stroke="#7fd4ff" stroke-width="3.5" fill="none" class="bl"/>`;
+  }
+  return s+`<rect width="360" height="640" fill="#000" opacity="${[0,0.05,0.2,0.32,0.1][w]}"/>`;
+}
+
+function phoneView(x){
+  const wrap=(inner,sub)=>`
+    <rect width="360" height="640" fill="#0c0a18"/>
+    <rect x="38" y="55" width="284" height="530" rx="36" fill="#14121f" stroke="#4a4466" stroke-width="6"/>
+    <rect x="52" y="75" width="256" height="490" rx="24" fill="#131c31"/>
+    <rect x="135" y="64" width="90" height="18" rx="9" fill="#0c0a18"/>
+    <text x="180" y="106" fill="#8fb4d8" font-size="11" font-weight="800" text-anchor="middle" font-family="system-ui">${sub}</text>
+    ${inner}
+    <rect x="145" y="552" width="70" height="4" rx="2" fill="#fff" opacity=".35"/>
+  `;
+  if(x.variant==='fountain')return wrap(`
+    <rect x="68" y="122" width="224" height="415" rx="14" fill="#0d121e" stroke="#2a3547" stroke-width="2"/>
+    <rect x="82" y="136" width="135" height="32" rx="10" fill="#2a3547"/>
+    <text x="149" y="156" fill="#e2ecff" font-size="11" font-weight="700" text-anchor="middle">Смотри, кто это?</text>
+    <rect x="82" y="180" width="196" height="230" rx="10" fill="#1a2438" stroke="#3a4a5a" stroke-width="2"/>
+    <ellipse cx="155" cy="315" rx="55" ry="15" fill="#4b79a1"/>
+    <circle cx="115" cy="265" r="9" fill="#f2d0b0"/><rect x="107" y="275" width="16" height="30" rx="4" fill="#17171f"/>
+    <circle cx="195" cy="265" r="9" fill="#f2d0b0"/><rect x="187" y="275" width="16" height="30" rx="4" fill="#17171f"/>
+    <ellipse cx="250" cy="245" rx="18" ry="42" fill="#050508" opacity=".9"/>
+    <circle cx="250" cy="200" r="12" fill="#050508"/>
+    <circle cx="250" cy="235" r="24" fill="none" stroke="#ff4d4d" stroke-width="2.5" class="bl"/>
+  `,'СО СПИНЫ · 5 МИН. НАЗАД');
+
+  if(x.variant==='bracelet')return wrap(`
+    <rect x="68" y="122" width="224" height="415" rx="14" fill="#0d121e" stroke="#2a3547" stroke-width="2"/>
+    <rect x="82" y="138" width="196" height="240" rx="10" fill="#1a2233" stroke="#3a4a5a" stroke-width="2"/>
+    <ellipse cx="180" cy="260" rx="38" ry="95" fill="#e4b994" stroke="#000" stroke-width="2.5"/>
+    <rect x="115" y="175" width="130" height="68" fill="#181820" stroke="#000" stroke-width="2.5"/>
+    <rect x="136" y="242" width="88" height="22" rx="11" fill="#f0f0f0" stroke="#555" stroke-width="2"/>
+    <text x="180" y="257" fill="#111" font-size="9" font-weight="900" text-anchor="middle">ПНД №4 · АНГАРСК</text>
+    <text x="180" y="415" fill="#ffd23f" font-size="14" font-weight="900" text-anchor="middle">УВЕЛИЧЕНИЕ ×4</text>
+  `,'ЗАПЯСТЬЕ · БРАСЛЕТ');
+
+  if(x.variant==='letter')return wrap(`
+    <rect x="68" y="122" width="224" height="415" rx="14" fill="#f2e6d2" stroke="#c8b89a" stroke-width="2"/>
+    <path d="M90 160 Q120 155 150 160 M90 185 Q140 180 190 185 M90 210 Q130 205 175 210 M90 235 Q150 230 210 235 M90 260 Q130 255 180 260" stroke="#3a2a1a" stroke-width="2.5" fill="none" opacity=".65"/>
+    <text x="180" y="340" fill="#d92626" font-size="19" font-weight="900" text-anchor="middle">КИРА, Я ЖДУ</text>
+    <text x="180" y="368" fill="#d92626" font-size="15" font-weight="900" text-anchor="middle">ТЕБЯ У ФОНТАНА</text>
+    <text x="180" y="395" fill="#3a2a1a" font-size="12" font-weight="800" text-anchor="middle">КАК ЖДАЛ ЕЁ.</text>
+  `,'ЗАПИСКА · ПОЧЕРК');
+
+  if(x.big)return wrap(`
+    <rect x="68" y="122" width="224" height="415" rx="14" fill="#2a0d14" stroke="#ff4d4d" stroke-width="2.5"/>
+    <text x="180" y="265" fill="#ff4d4d" font-size="23" font-weight="900" text-anchor="middle" font-family="Arial Black,sans-serif" class="bl">Я ЗНАЮ,</text>
+    <text x="180" y="300" fill="#ff4d4d" font-size="19" font-weight="900" text-anchor="middle" font-family="Arial Black,sans-serif" class="bl">ГДЕ ВЫ ЖИВЁТЕ</text>
+    <circle cx="180" cy="435" r="12" fill="#ff4d4d" class="bl"/>
+  `,'НЕИЗВЕСТНЫЙ НОМЕР');
+
+  return wrap(`
+    <rect x="68" y="122" width="224" height="415" rx="14" fill="#0d121e" stroke="#2a3547" stroke-width="2"/>
+    <rect x="84" y="142" width="165" height="42" rx="10" fill="#2a3547"/>
+    <text x="166" y="167" fill="#e2ecff" font-size="12" text-anchor="middle">${x.ph||'Новое сообщение'}</text>
+  `,'СООБЩЕНИЕ');
+}
+
+const Z={w:[1.3,540],m:[1.9,610],c:[2.6,660]};
+const CAM={w:'pu',m:'hld',c:'qk'};
+function dur(s){
+  const x=s[8]||{};
+  if(x.d)return x.d;
+  return Math.max(2.3,(0.85+((s[7]||'').length)*0.064)+0.55);
+}
+
+const PARTS=[
+[
+['park',0,0,'19:40','w',[['K',130,'happy'],['V',240,'smile']],'','',{t:'ПАРК. ВЕЧЕР.',u:'ПАРК 10-ЛЕТИЯ АНГАРСКА',cam:'pu'}],
+['park',0,0,'19:40','m',[['K',180,'happy',{run:1}]],'Рассказчик','Вечер. Золотой свет. Тополиный пух плывёт, как снег.'],
+['park',0,0,'19:41','c',[['K',180,'happy']],'Рассказчик','Кира кружится у фонтана и ловит пух ладонью.',{cam:'qk'}],
+['park',0,0,'19:41','c',[['V',180,'smile']],'Рассказчик','Витя смотрит на неё не отрываясь.'],
+['park',0,0,'19:42','w',[['K',120,'shy'],['V',240,'happy']],'Витя','Ты сейчас как солнце. Только его можно закрыть тучей, а тебя — нет.'],
+['park',0,0,'19:42','c',[['K',180,'shy']],'Кира','Проверь. Вон туча.'],
+['park',1,1,'19:43','w',[['K',120,'worry'],['V',240,'worry']],'Рассказчик','Над крышами — первая тёмная полоса.',{d:3.2}],
+['alley',1,1,'19:48','w',[['K',130,'worry',{walk:1}],['V',230,'worry',{walk:1}]],'Рассказчик','Аллея любви. Слишком тихо. Музыка из парка будто оборвалась.'],
+['alley',1,2,'19:49','m',[['K',180,'worry',{ph:1}]],'Рассказчик','Незнакомый номер. Она сбрасывает. Приходит фото.'],
+['phone',1,2,'19:49','w',[],'Кира','Вить… кто это?',{variant:'fountain'}],
+['alley',1,2,'19:49','c',[['V',180,'grim']],'Витя','Не смотри туда. Идём к людям.'],
+['alley',2,2,'19:50','w',[['K',130,'scared',{walk:1,hold:1}],['V',230,'grim',{walk:1,hold:1}]],'Рассказчик','Его ладонь горячая. Её пальцы холодеют. Первые капли — крупные.'],
+['park',2,3,'19:52','w',[['K',90,'scared',{walk:1}],['V',190,'grim',{walk:1}]],'Рассказчик','За фонтаном — силуэт. Мужчина в тёмном дождевике.',{S:[300,470,1.2],cam:'qk'}],
+['park',2,3,'19:52','c',[['K',180,'scared']],'Кира','Витя…'],
+['park',2,3,'19:53','c',[['V',180,'grim']],'Витя','Не беги. Если побежим — он поймет, что мы его видим.'],
+['path',2,3,'19:55','w',[['K',130,'worry',{walk:1,cape:1}],['V',230,'grim',{walk:1,noshirt:1}]],'Рассказчик','Витя накидывает ей на плечи свою рубашку. Нежно, но глаза уже злые.'],
+['kiosk',3,3,'20:01','w',[['K',110,'scared',{cape:1}],['V',210,'grim',{noshirt:1}]],'Рассказчик','За старым киоском. Её платье слишком яркое.'],
+['kiosk',3,3,'20:01','c',[['K',180,'scared',{cape:1}]],'Кира','Он шёл за нами от самого фонтана.'],
+['kiosk',3,3,'20:02','c',[['V',180,'grim',{noshirt:1}]],'Витя','Я знаю. Идём вдоль гаражей. Там есть проход.'],
+['path',3,4,'20:03','w',[['K',90,'scared',{cape:1}],['V',180,'grim',{noshirt:1}]],'Рассказчик','Шаги по мокрому асфальту. Медленные. Уверенные. Ближе.',{S:[300,480,1.5],fl:1,cam:'qk'}],
+['path',3,4,'20:04','c',[['V',180,'grim',{noshirt:1}]],'Витя','Бежим.',{fl:1}],
+['alley',3,4,'20:04','w',[['K',140,'scared',{run:1,cape:1}],['V',240,'grim',{run:1,noshirt:1}]],'Рассказчик','Дождь стеной. Кира поскальзывается — Витя подхватывает её под локоть.'],
+['alley',3,5,'20:05','m',[['K',100,'scared',{cape:1}]],'Голос','Кира-а-а…',{S:[270,640,2.6],gl:1,cam:'qk'}],
+['alley',3,5,'20:05','c',[['K',180,'shock',{cape:1}]],'Рассказчик','Этот голос она где-то слышала.'],
+['alley',3,5,'20:05','c',[['V',180,'scared',{noshirt:1}]],'Витя','Не оборачивайся!'],
+['garage',3,5,'20:06','w',[['K',110,'scared',{run:1,cape:1}],['V',230,'scared',{run:1,noshirt:1}]],'Рассказчик','Они ныряют под навес гаражей. Телефон падает в лужу.'],
+['phone',3,5,'20:06','w',[],'Телефон','Я знаю, где вы живёте.',{big:1,fl:1,vib:1}],
+['inside',4,5,'20:07','m',[['K',100,'scared',{cape:1}],['V',250,'worry',{noshirt:1}]],'Витя','Я не дам тебя в обиду. Слышишь?'],
+['inside',4,4,'20:08','c',[['K',180,'worry',{cape:1}]],'Рассказчик','Кира кивает. Тишина. Только дождь.'],
+['inside',4,4,'20:08','c',[['V',180,'smile',{noshirt:1}]],'Витя','Кажется, ушёл.'],
+['inside',4,5,'20:08','c',[['K',180,'shock',{cape:1,lk:2}]],'Кира','Витя… дверь была закрыта.',{cam:'qk'}],
+['inside',4,5,'20:09','w',[['K',100,'shock',{cape:1}],['V',200,'smile',{noshirt:1}]],'Голос','Была.',{S:[300,540,1.6],gl:1,d:3.2}],
+['inside',4,5,'20:09','c',[['K',180,'shock',{cape:1,lk:2}]],'','',{d:3.6,cam:'qk'}]
+],
+[
+['garage',4,5,'00:17','w',[['K',115,'shock',{cape:1}],['V',245,'scared',{noshirt:1}]],'Рассказчик','Темнота гаража. Чья-то рука в чёрной перчатке ложится Кире на плечо.',{d:3.8}],
+['garage',4,5,'00:17','c',[['V',235,'grim',{noshirt:1,run:1}],['K',115,'scared',{cape:1}]],'Рассказчик','Витя бьёт наугад. Кулак проходит по пустоте.'],
+['garage',4,5,'00:18','w',[['K',115,'shock',{cape:1}],['V',245,'scared',{noshirt:1}]],'Рассказчик','Дверь распахивается от ветра. Вспышка молнии — в гараже никого.',{fl:1,d:3.5}],
+['garage',4,5,'00:18','c',[],'Рассказчик','Только лужа на полу и мокрая перчатка на верстаке.',{d:3}],
+['path',4,5,'00:19','w',[['K',115,'scared',{run:1,cape:1}],['V',245,'grim',{run:1,noshirt:1}]],'Рассказчик','Витя забирает перчатку. Они выбегают под дождь — к первым светящимся окнам.',{fl:1}],
+['cafe',0,0,'08:12','w',[['K',105,'worry',{cape:1}],['V',245,'grim',{noshirt:1}],['M',180,'happy']],'Рассказчик','Утро. Кофейня на Ленина. Кира в чужой серой толстовке.',{t:'КОФЕЙНЯ НА ЛЕНИНА',u:'УТРО ПОСЛЕ ГРОЗЫ',d:3.8}],
+['cafe',0,0,'08:13','c',[['M',180,'happy']],'Марго','Вы выглядите как люди, которых только что ограбили. Или которые не спали. Ешьте — за счёт заведения.'],
+['cafe',0,0,'08:13','w',[['M',180,'smile'],['K',105,'worry',{cape:1}],['V',245,'grim',{noshirt:1}]],'Марго','Я Марго. Тут всех знаю. Кто вас обидел?',{d:3.2}],
+['cafe',0,0,'08:14','c',[['M',180,'happy']],'Марго','Не хотите — не говорите. Но я слушаю сплетни профессионально.'],
+['cafe',0,0,'08:14','c',[['K',105,'shy']],'Кира','Спасибо…'],
+['cafe',0,0,'08:15','c',[['M',180,'smile']],'Рассказчик','Марго пододвигает круассан. Кира впервые за сутки улыбается.'],
+['yard',0,0,'19:10','w',[['K',100,'happy'],['V',250,'worry'],['T',180,'smile']],'Рассказчик','Двор на Комсомольском. Тимур готовит показ старой комедии на белом полотне.',{t:'ДВОР НА КОМСОМОЛЬСКОМ',u:'КИНО ПОД ОТКРЫТЫМ НЕБОМ',d:3.5}],
+['yard',0,0,'19:11','c',[['V',250,'worry'],['T',180,'smile']],'Витя','Тим. Ты вчера вечером был в парке? Видел кого-нибудь в тёмном дождевике?'],
+['yard',0,0,'19:12','w',[['T',180,'worry'],['V',250,'grim']],'Тимур','Я снимал закат. Подожди… Кажется, кое-что есть.',{d:3.2}],
+['phone',0,0,'19:12','w',[],'Рассказчик','На фото — фонтан, Кира и Витя. А на краю кадра — размытая фигура в капюшоне.',{variant:'fountain',d:3.5}],
+['yard',0,0,'19:13','c',[['T',180,'worry']],'Тимур','Я не заметил его, когда снимал. Пришлю тебе. Что происходит?'],
+['yard',0,0,'19:13','c',[['V',250,'grim']],'Витя','Пока не знаю. Но происходит.'],
+['yard',0,0,'19:14','c',[['T',180,'smile']],'Тимур','Я не умею драться, но умею гуглить. Это тоже оружие.'],
+['yard',0,0,'19:28','w',[['K',100,'happy'],['V',250,'smile'],['T',180,'smile']],'Рассказчик','На десять минут двор становится обычным. Кира смеётся и кладёт голову Вите на плечо.',{d:3.5}],
+['yard',1,1,'19:29','c',[['K',100,'worry'],['V',250,'grim']],'Рассказчик','Проектор мигает и гаснет. На пятом этаже в окне кто-то стоит и смотрит вниз.',{fl:1,cam:'qk'}],
+['stair',1,2,'20:02','w',[['K',110,'worry'],['N',245,'grim']],'Рассказчик','На лестнице Киру останавливает соседка — Нина Петровна. Кошка у неё на руках.',{t:'КВАРТИРА НАПРОТИВ',u:'НИНА ПЕТРОВНА',d:3.4}],
+['stair',1,2,'20:03','c',[['N',245,'grim']],'Нина Петровна','Вчера ночью мужчина стоял под твоими окнами. В капюшоне. Я включила свет — он ушёл.'],
+['stair',1,2,'20:03','c',[['K',110,'scared']],'Кира','Вы его запомнили?'],
+['stair',1,2,'20:04','w',[['N',245,'grim'],['K',110,'worry']],'Нина Петровна','Он хромал на левую ногу. И перчатки у него были чёрные. Иди к участковому.',{d:3.4}],
+['stair',1,2,'20:04','c',[['N',245,'smile']],'Рассказчик','Нина Петровна вкладывает Кире в ладонь старый железный ключ.'],
+['river',2,2,'21:16','w',[['K',105,'worry'],['V',250,'grim']],'Рассказчик','Набережная Китой. Вода тёмная и спокойная. Витя вертит в руках мокрую перчатку.',{t:'НАБЕРЕЖНАЯ КИТОЙ',u:'ПОЗДНИЙ ВЕЧЕР',d:3.5}],
+['river',2,2,'21:17','c',[['K',105,'scared'],['V',250,'worry']],'Кира','Я вспомнила, где слышала этот голос. В кофейне. Он произнёс моё имя.'],
+['river',2,2,'21:18','c',[['K',105,'worry']],'Кира','Марго сказала, что тогда у окна стоял мужчина. Он не заказал кофе.'],
+['phone',2,2,'21:19','w',[],'Рассказчик','Витя увеличивает фотографию. Под манжетой дождевика — тонкая светлая полоска. Медицинский браслет.',{variant:'bracelet',d:3.6}],
+['river',2,2,'21:20','c',[['V',250,'grim']],'Витя','Он был в больнице. Или работает там.'],
+['river',2,2,'21:20','c',[['K',105,'worry']],'Кира','Или лечится.'],
+['river',2,2,'21:21','c',[['V',250,'grim']],'Витя','Завтра пойдём к участковому. Вместе.'],
+['yard',3,3,'22:38','w',[['K',105,'scared'],['V',250,'grim']],'Рассказчик','Двор Киры. Фонарь мигает. На стене подъезда мелом написано: «КИРА, Я ЖДУ».',{t:'ДВОР КИРЫ',u:'НОЧЬ',d:3.8,fl:1,cam:'qk'}],
+['yard',3,3,'22:39','c',[['V',250,'grim']],'Витя','Он был здесь. Пока мы сидели у реки.'],
+['yard',3,3,'22:39','c',[['V',250,'grim']],'Витя','Ты слышишь меня? Я тебя найду.'],
+['yard',3,3,'22:40','w',[['K',105,'shock'],['V',250,'grim']],'Рассказчик','В окне пятого этажа гаснет свет. У мусорных контейнеров лежит вторая чёрная перчатка.',{d:3.8}],
+['yard',3,3,'22:40','c',[['K',105,'shock']],'Кира','Кто ты?',{d:3.5,fl:1,cam:'qk'}]
+],
+[
+['police',0,1,'09:15','w',[['K',100,'worry'],['V',250,'grim'],['S',180,'grim']],'Рассказчик','Утро. Отдел полиции. Участковый Стас смотрит на фото, на надпись мелом, на перчатку.',{t:'ОТДЕЛ ПОЛИЦИИ',u:'УТРО',d:3.8,cam:'pu'}],
+['police',0,1,'09:16','c',[['S',180,'grim']],'Стас','Значит, говорите, он вас преследует. Фото со спины. Надпись мелом. Перчатка. Доказательств хватает, но чтобы найти — нужно имя.'],
+['police',0,1,'09:17','c',[['V',250,'grim']],'Витя','У него медицинский браслет. Светлая полоса на запястье.'],
+['police',0,1,'09:18','w',[['S',180,'grim'],['V',250,'grim']],'Стас','Это уже что-то. Проверю по клиникам. Но вы тоже не сидите сложа руки.',{d:3.2}],
+['police',0,1,'09:18','c',[['S',180,'grim']],'Стас','И… Кира. Если он объявится — звоните сразу. Не геройствуйте.'],
+['police',0,1,'09:19','c',[['K',100,'worry'],['V',250,'grim']],'Рассказчик','Кира кивает. Витя сжимает её ладонь.'],
+['cafe',0,1,'11:40','w',[['K',105,'worry'],['V',245,'grim'],['M',180,'happy']],'Рассказчик','День. Кофейня Марго. Она наливает им по третьей чашке.',{t:'КОФЕЙНЯ МАРГО',u:'ДЕНЬ',d:3.5}],
+['cafe',0,1,'11:41','c',[['M',180,'happy']],'Марго','Так. Я вспомнила. Тот мужик у окна. От него пахло больницей. Хлоркой и чем-то сладким.'],
+['cafe',0,1,'11:42','c',[['M',180,'worry']],'Марго','И у него на руке был браслет. Серый, с белой полосой. Я такие видела, когда бабушку навещала.'],
+['cafe',0,1,'11:42','c',[['V',250,'grim']],'Витя','В какой больнице?'],
+['cafe',0,1,'11:43','w',[['M',180,'worry']],'Марго','Не в обычной. В диспансере на выезде. Там психиатрические пациенты. Мой двоюродный брат там работал санитаром.',{d:3.4}],
+['cafe',0,1,'11:44','c',[['M',180,'smile']],'Марго','Есть у меня один человек. Гоша. Он парамедик, но раньше подрабатывал там. Сейчас позвоню.'],
+['cafe',0,1,'11:55','w',[['K',105,'worry'],['V',245,'grim'],['M',180,'happy'],['G',260,'smile']],'Рассказчик','Через десять минут в кофейню входит Гоша — широкоплечий, в форме парамедика.',{d:3.5}],
+['cafe',0,1,'11:56','c',[['G',180,'grim']],'Гоша','Это из нашего диспансера. Серые с белой полосой — у нас такие. И я его видел. Месяц назад.',{cam:'qk'}],
+['cafe',0,1,'11:57','c',[['G',180,'grim']],'Гоша','Мужик по фамилии Мельников. Аркадий. Тихий, вежливый. Хромал на левую ногу. У него была история — дочь погибла.'],
+['cafe',0,1,'11:58','c',[['G',180,'worry']],'Гоша','Он всё время говорил о ней. А потом его выписали. И он исчез.'],
+['cafe',0,1,'11:58','c',[['K',105,'worry']],'Кира','Как звали дочь?'],
+['cafe',0,1,'11:59','c',[['G',180,'grim']],'Гоша','Лена. Елена Мельникова. Погибла двенадцать лет назад. Утонула. В фонтане.',{cam:'qk'}],
+['cafe',0,1,'12:00','w',[['K',105,'shock'],['V',245,'shock']],'Рассказчик','Все замолкают. Кира смотрит на Витю. Витя — на Гошу.'],
+['cafe',0,1,'12:00','c',[['V',250,'grim']],'Витя','Где он живёт?'],
+['cafe',0,1,'12:01','c',[['G',180,'worry']],'Гоша','На Ленинградском проспекте. Дом старый, за гаражами. Но я туда не поеду. У меня смена.'],
+['cafe',0,1,'12:02','c',[['M',180,'smile']],'Марго','А мы поедем.'],
+['yard',2,3,'19:40','w',[['K',100,'scared'],['V',200,'grim'],['M',140,'worry'],['T',260,'worry']],'Рассказчик','Вечер. Старый дом на Ленинградском. Двор пустой. Качели скрипят от ветра.',{t:'ДОМ НА ЛЕНИНГРАДСКОМ',u:'АДРЕС МЕЛЬНИКОВА',d:3.8,cam:'pu'}],
+['yard',2,3,'19:42','c',[['T',260,'worry']],'Тимур','Квартира двенадцать. Второй этаж. Окна выходят во двор.'],
+['stair',2,3,'19:44','w',[['K',100,'scared'],['V',200,'grim'],['M',260,'worry']],'Рассказчик','Дверь квартиры приоткрыта. Витя толкает её.'],
+['houseold',2,3,'19:45','w',[['K',100,'shock'],['V',260,'grim']],'Рассказчик','Внутри темно, но не пусто. На стенах — фотографии. Много. Кира на каждой.',{cam:'zo'}],
+['houseold',2,3,'19:46','c',[['K',180,'shock']],'Рассказчик','Кира в парке. Кира у фонтана. Кира смеётся. И среди них — старые фото девочки. Лена.'],
+['houseold',2,3,'19:47','c',[['K',180,'shock',{lk:2}]],'Рассказчик','Она поразительно похожа на Киру. Те же глаза. Те же волосы. Те же веснушки.',{cam:'qk'}],
+['houseold',2,3,'19:48','w',[['K',100,'shock'],['V',200,'grim'],['M',260,'worry']],'Рассказчик','На столе — музыкальная шкатулка. Она играет сама. Тихая, детская мелодия.'],
+['houseold',2,3,'19:49','c',[['M',180,'grim']],'Марго','Это не маньяк. Это… больной человек.',{d:3}],
+['houseold',2,3,'19:49','c',[['V',250,'grim']],'Витя','Он опасен. Больной или нет.'],
+['phone',2,3,'19:50','w',[],'Рассказчик','Среди фото — записка. Почерк ровный, аккуратный.',{variant:'letter',d:3.5}],
+['houseold',2,3,'19:51','w',[['K',140,'shock'],['V',260,'grim']],'Рассказчик','«КИРА, Я ЖДУ ТЕБЯ У ФОНТАНА. КАК ЖДАЛ ЕЁ». Телефон Киры звонит.',{cam:'qk',vib:1}],
+['houseold',2,3,'19:52','c',[['K',180,'shock',{lk:2}]],'Голос','Ты была у меня дома. Понравилось? Я не хотел тебя пугать. Я просто хочу, чтобы ты пришла. Сама. Как она.'],
+['houseold',2,3,'19:53','c',[['K',180,'grim']],'Кира','Он хочет, чтобы я пришла к фонтану. Одна.'],
+['houseold',2,3,'19:53','c',[['V',250,'grim']],'Витя','Ты не пойдёшь.'],
+['houseold',2,3,'19:54','c',[['K',180,'grim']],'Кира','Пойду. Но не одна.',{cam:'qk'}]
+],
+[
+['fountainnight',4,4,'23:50','w',[['A',180,'grim']],'Рассказчик','Ночь. Парк имени 10-летия Ангарска. Фонари горят через один. Фонтан молчит — воду отключили.',{t:'ФОНТАН В ПОЛНОЧЬ',u:'ПАРК ИМ. 10-ЛЕТИЯ АНГАРСКА',d:3.8,cam:'pu'}],
+['fountainnight',4,4,'23:52','c',[['A',180,'grim']],'Рассказчик','У чаши стоит Аркадий Мельников. Тёмный дождевик, капюшон, чёрные перчатки. Он хромает.'],
+['fountainnight',4,5,'23:55','w',[['K',100,'grim',{cape:1}],['A',250,'grim']],'Рассказчик','Кира выходит из тени. В том же чёрном платье. На шее — звёздочка от Вити. В кармане — баллончик Марго.'],
+['fountainnight',4,5,'23:56','c',[['A',180,'smile']],'Аркадий','Ты пришла. Я знал. Ты хорошая девочка. Как Лена.'],
+['fountainnight',4,5,'23:56','c',[['K',180,'grim',{cape:1}]],'Кира','Я не Лена.'],
+['fountainnight',4,5,'23:57','c',[['A',180,'smile']],'Аркадий','Знаю. Но ты похожа. Когда я тебя увидел у фонтана, я подумал — она вернулась. Она ждала меня. Двенадцать лет.'],
+['fountainnight',4,5,'23:58','w',[['A',180,'smile']],'Рассказчик','Он достаёт из рюкзака детскую перчатку. Вторую.',{cam:'qk'}],
+['fountainnight',4,5,'23:58','c',[['A',180,'worry']],'Аркадий','Она потеряла её в тот день. Я нашёл. Думал, отдам. Не успел.'],
+['fountainnight',4,5,'23:59','c',[['K',180,'grim',{cape:1}]],'Кира','Аркадий. Лена погибла. Это не моя вина. И не ваша. Но вы пугаете меня. Пожалуйста. Уйдите.'],
+['fountainnight',4,5,'00:00','c',[['A',180,'grim']],'Аркадий','Уйти? Я только пришёл. Ты должна остаться. Со мной. Как она.'],
+['fountainnight',5,5,'00:00','w',[['K',100,'scared',{cape:1}],['A',250,'grim']],'Рассказчик','Он делает шаг. Хромает. В руке блестит нож. Кира отступает.',{cam:'qk',fl:1}],
+['fountainnight',5,5,'00:01','c',[['A',180,'grim']],'Аркадий','Не бойся. Я не сделаю больно. Я просто хочу, чтобы ты была рядом. Всегда.'],
+['fountainnight',5,5,'00:02','w',[['V',100,'grim'],['A',250,'grim'],['K',180,'scared',{cape:1}]],'Рассказчик','Витя выходит из кустов.'],
+['fountainnight',5,5,'00:02','c',[['V',180,'grim']],'Витя','Аркадий. Опусти нож.'],
+['fountainnight',5,5,'00:03','c',[['A',180,'grim']],'Аркадий','Ты. Ты её забрал. Она должна была прийти ко мне. А ты её держишь.',{cam:'qk'}],
+['fountainnight',5,5,'00:04','w',[['V',140,'grim',{run:1}],['A',250,'grim']],'Рассказчик','Он бросается на Витю. Витя уклоняется, хватает его за запястье. Нож падает.',{d:3.2}],
+['fountainnight',5,5,'00:05','w',[['G',100,'grim',{run:1}],['V',180,'grim'],['A',260,'scared']],'Рассказчик','Гоша выбегает из-за кустов, помогает скрутить. Аркадий кричит, вырывается.'],
+['fountainnight',5,5,'00:06','w',[['K',100,'scared',{run:1,cape:1}],['A',180,'grim',{run:1}]],'Рассказчик','Кира бежит к выходу, но спотыкается о бордюр. Аркадий вырывается, хватает её за руку и тащит в темноту.',{cam:'qk',fl:1}],
+['fountainnight',5,5,'00:06','c',[['V',180,'scared']],'Витя','КИРА!',{cam:'qk'}],
+['alley',5,5,'00:07','w',[['A',200,'grim',{run:1}],['K',120,'scared',{run:1,cape:1}]],'Рассказчик','Он бежит за ними. Но Аркадий знает парк лучше. Ныряет в старую аллею, к гаражам.'],
+['alley',5,5,'00:08','c',[['A',180,'grim']],'Аркадий','Тише. Тише. Мы идём домой.',{d:3.5}],
+['alley',5,5,'00:09','w',[['V',180,'grim']],'Рассказчик','Витя останавливается. Кровь на его руке — от ножа. Где-то далеко — сирена. Стас всё-таки приехал.',{d:3.5}],
+['alley',5,5,'00:09','c',[['V',180,'grim']],'Витя','Держись, Кира. Я иду.',{cam:'qk'}]
+],
+[
+['basement',4,5,'02:30','w',[['K',120,'grim',{cape:1}],['A',240,'worry']],'Рассказчик','Ночь. Подвал старого диспансера. Кира сидит на стуле. Руки связаны.',{t:'ПОДВАЛ ДИСПАНСЕРА',u:'НОЧЬ',d:3.5,cam:'pu'}],
+['basement',4,5,'02:31','c',[['A',180,'grim']],'Аркадий','Я работал здесь санитаром. Когда Лена погибла, я не смог уйти. Остался. Думал, она вернётся.'],
+['basement',4,5,'02:32','c',[['A',180,'worry']],'Аркадий','Каждый день ходил к фонтану. Ждал. А потом увидел тебя.'],
+['basement',4,5,'02:33','c',[['K',180,'worry',{cape:1}]],'Кира','Аркадий. Отпустите меня. Пожалуйста. Я не Лена. Но я могу помочь. Я могу позвонить врачу. Вам помогут.'],
+['basement',4,5,'02:34','c',[['A',180,'grim']],'Аркадий','Мне никто не поможет. Мне нужна только ты.'],
+['basement',4,5,'02:35','w',[['A',180,'worry']],'Рассказчик','Он садится напротив. В его глазах — слёзы.'],
+['basement',4,5,'02:35','c',[['A',180,'worry']],'Аркадий','Я не хотел тебя пугать. Я просто хочу, чтобы ты пришла. Сама. Как она. Но ты пришла с ним. Он тебя не отпустит. А я… я не могу без тебя.'],
+['basement',4,5,'02:37','c',[['K',180,'worry',{cape:1,lk:2}]],'Рассказчик','Кира смотрит на его руку. На браслет. На шрам на запястье. И вдруг понимает.',{cam:'qk'}],
+['basement',4,5,'02:38','c',[['K',180,'worry',{cape:1}]],'Кира','Вы пытались. Тогда. После Лены.'],
+['basement',4,5,'02:38','c',[['A',180,'grim']],'Аркадий','Один раз. Меня спасли. С тех пор я здесь. Жду.'],
+['basement',4,5,'02:40','w',[['K',120,'grim',{cape:1}],['A',240,'grim']],'Рассказчик','Кира делает глубокий вдох. Вспоминает ключ Нины Петровны. Он в кармане платья.'],
+['basement',4,5,'02:41','c',[['K',180,'grim',{cape:1}]],'Кира','Аркадий. У меня есть ключ. От кладовки. В подвале моего дома. Там тепло. И есть свет. Пойдёмте туда. Вместе.'],
+['basement',4,5,'02:41','c',[['K',180,'grim',{cape:1}]],'Кира','Я не убегу. Обещаю.'],
+['basement',4,5,'02:43','w',[['A',180,'worry']],'Рассказчик','Аркадий смотрит на неё. В его глазах — борьба. Он хочет верить.',{d:3.2}],
+['basement',4,5,'02:44','c',[['A',180,'grim']],'Аркадий','Ты не обманешь?'],
+['basement',4,5,'02:44','c',[['K',180,'smile',{cape:1}]],'Кира','Нет.'],
+['yard',4,4,'02:55','w',[['K',140,'grim',{cape:1}],['A',240,'worry']],'Рассказчик','Двор Киры. Она ведёт его через дворы. Он хромает рядом. Дрожит.'],
+['yard',4,4,'02:57','w',[['V',80,'grim'],['G',120,'grim'],['T',280,'worry'],['S',180,'grim'],['K',220,'grim',{cape:1}],['A',300,'worry']],'Рассказчик','У подъезда — тени. Витя, Гоша, Тимур, Стас. Кира поднимает руку. Останавливает их.',{d:3.5}],
+['yard',4,4,'02:58','c',[['K',180,'smile',{cape:1}]],'Кира','Аркадий. Всё закончилось. Вы можете отдохнуть. Вас не обидят.'],
+['yard',4,4,'02:59','w',[['A',180,'worry']],'Рассказчик','Аркадий опускает голову.',{d:3.2}],
+['yard',4,4,'03:00','c',[['A',180,'worry']],'Аркадий','Прости меня. Я не хотел.'],
+['yard',4,4,'03:01','c',[['S',180,'grim']],'Рассказчик','Стас подходит, аккуратно надевает наручники. Аркадий не сопротивляется.'],
+['yard',4,3,'03:03','w',[['K',160,'grim',{cape:1}],['V',240,'grim']],'Рассказчик','Кира стоит, дрожит. Витя подбегает, обнимает её. Крепко. До боли.',{d:3.5,cam:'qk'}],
+['yard',4,3,'03:04','c',[['V',180,'smile']],'Витя','Ты сумасшедшая. Ты знаешь это?'],
+['yard',4,3,'03:04','c',[['K',180,'happy',{cape:1}]],'Кира','Знаю. Но он не злой. Он просто сломанный.'],
+['river',0,1,'06:00','w',[['K',100,'happy'],['V',200,'smile'],['M',140,'happy'],['T',260,'smile'],['G',80,'smile'],['N',300,'smile']],'Рассказчик','Утро. Набережная Китой. Солнце встаёт над Ангарском. Розовое, тёплое, мирное.',{t:'УТРО НАД АНГАРСКОМ',u:'РАССВЕТ',d:3.8,cam:'zo'}],
+['river',0,1,'06:05','c',[['M',180,'happy']],'Марго','Знаете, что? Я больше никогда не буду жаловаться на скучные смены.'],
+['river',0,1,'06:06','c',[['T',180,'smile']],'Тимур','А я буду. Скука — это прекрасно.'],
+['river',0,1,'06:07','w',[['K',120,'happy'],['V',240,'smile']],'Рассказчик','Все смеются. Кира кладёт голову Вите на плечо. Он целует её в макушку.'],
+['river',0,1,'06:08','c',[['V',180,'smile']],'Витя','Фонтан сегодня отремонтируют. Воду включат.'],
+['river',0,1,'06:08','c',[['K',180,'happy']],'Кира','Пусть включает. Мы больше не будем туда ходить ночью.'],
+['river',0,1,'06:09','c',[['V',180,'smile']],'Витя','Будем. Но только вместе. И только днём.'],
+['river',0,1,'06:10','w',[['K',120,'happy'],['V',240,'smile']],'Рассказчик','Она улыбается. Смотрит на реку. На город. На друзей.'],
+['river',0,1,'06:11','c',[['K',180,'happy']],'Кира','Знаешь, что я поняла? Ангарск — не просто город. Он как мы. Иногда тёмный. Иногда страшный. Но если рядом есть кто-то, кто держит за руку, — он становится светлым.'],
+['river',0,1,'06:12','c',[['V',180,'smile']],'Витя','Тогда давай держаться. Всегда.'],
+['river',0,1,'06:13','w',[['K',140,'happy'],['V',220,'smile']],'Рассказчик','Они целуются. Солнце поднимается выше. Где-то в парке включают фонтан.',{cam:'zo'}],
+['park',0,1,'06:20','w',[],'Рассказчик','Вода бьёт вверх, сверкая на утреннем свете. А на скамейке у фонтана кто-то оставил две детские перчатки. Розовые. Аккуратно сложенные.',{d:4.5}]
+],
+[
+['inside',0,0,'08:30','w',[['K',120,'happy'],['V',240,'smile']],'Рассказчик','Две недели спустя. Квартира Киры. Утро. Пахнет кофе. Витя принёс круассаны.',{t:'ДВЕ НЕДЕЛИ СПУСТЯ',u:'ЭХО',d:3.8,cam:'pu'}],
+['inside',0,0,'08:31','c',[['V',180,'smile']],'Витя','Просыпайся, соня. Фонтан вчера включили. Пойдём вечером?'],
+['inside',0,0,'08:31','c',[['K',180,'happy']],'Кира','Пойдём. Только не ночью.'],
+['inside',0,0,'08:32','w',[['K',120,'happy'],['V',240,'smile']],'Рассказчик','Они смеются. Всё хорошо. Кажется, всё хорошо.'],
+['inside',0,0,'08:35','m',[['K',180,'worry']],'Рассказчик','Под дверью — конверт. Без адреса. Внутри — записка.',{cam:'qk'}],
+['phone',0,1,'08:35','w',[],'Рассказчик','Почерк другой. Не Мельникова. Резкий, быстрый.',{variant:'letter',d:3.5}],
+['inside',0,1,'08:36','c',[['K',180,'shock']],'Рассказчик','«Я ЗНАЮ, ГДЕ ТЫ БЫЛА. Я ТОЖЕ ТАМ БЫЛ. — М.»',{cam:'qk'}],
+['inside',0,1,'08:36','c',[['V',180,'grim']],'Витя','М? Мельников под стражей. Стас звонил вчера.'],
+['police',1,2,'10:15','w',[['K',100,'worry'],['V',250,'grim'],['S',180,'grim']],'Рассказчик','Отдел полиции. Стас открывает папку.',{t:'ОТДЕЛ ПОЛИЦИИ',u:'НОВЫЕ ДАННЫЕ',d:3.5}],
+['police',1,2,'10:16','c',[['S',180,'grim']],'Стас','У Мельникова был сосед по палате. Морозов. Вышел две недели назад. Якобы «восстановился».'],
+['police',1,2,'10:17','c',[['S',180,'grim']],'Стас','В его деле — пометка врача: «фиксирован на деле Мельникова. Копирует поведение».',{cam:'qk'}],
+['police',1,2,'10:18','w',[['K',100,'scared'],['V',250,'grim']],'Рассказчик','Кира сжимает руку Вити. У неё в кармане — вторая записка, пришедшая утром.'],
+['cafe',1,2,'12:30','w',[['K',100,'worry'],['V',250,'grim'],['M',180,'worry']],'Рассказчик','Кофейня. Марго запирает дверь — впервые за всё время.',{d:3.2}],
+['cafe',1,2,'12:31','c',[['M',180,'grim']],'Марго','Сегодня утром приходил мужик. Спрашивал про Киру. Сказал — «друг Аркадия».'],
+['cafe',1,2,'12:32','c',[['M',180,'grim']],'Марго','Я сказала, что не знаю такую. Но он… смотрел на её фото на стене.'],
+['stair',1,2,'14:00','w',[['K',110,'worry'],['N',245,'grim']],'Рассказчик','Нина Петровна ждёт их у двери. Кошка нервно бьёт хвостом.',{d:3.2}],
+['stair',1,2,'14:01','c',[['N',245,'grim']],'Нина Петровна','Под вашими окнами стоит машина. С утра. Я записала номер.'],
+['stair',1,2,'14:02','w',[['K',110,'worry'],['N',245,'grim']],'Рассказчик','Она протягивает бумажку. Кира смотрит. Это номер Мельникова.',{cam:'qk',d:3.2}],
+['inside',2,3,'22:30','w',[['K',140,'worry']],'Рассказчик','Ночь. Кира одна — Витя поехал к Стасу с номером. В дверь стучат.',{d:3.5,cam:'qk'}],
+['inside',2,3,'22:31','c',[['K',180,'shock']],'Кира','Кто там?'],
+['inside',2,3,'22:31','c',[['K',180,'shock',{lk:2}]],'Голос','Кира. Это я. Открой.',{d:3.2,fl:1}],
+['inside',3,3,'22:32','m',[['K',180,'shock']],'Рассказчик','Голос не Вити. Но она его где-то слышала. Где-то очень недавно.',{cam:'qk',d:3.8}],
+['inside',3,4,'22:33','w',[],'Рассказчик','Дверная ручка медленно поворачивается. Кира отступает в темноту коридора.',{d:4,fl:1}]
+],
+[
+['inside',3,4,'22:34','w',[['K',120,'scared'],['A',250,'grim']],'Рассказчик','Дверь открывается. На пороге — мужчина в тёмном. Хромает. Но это не Мельников.',{t:'КТО ЭТО?',u:'ФИНАЛ',d:3.6,cam:'qk'}],
+['inside',3,4,'22:35','c',[['A',180,'grim']],'Морозов','Я не сделаю тебе больно. Я пришёл предупредить.'],
+['inside',3,4,'22:35','c',[['K',180,'scared']],'Кира','Кто вы?'],
+['inside',3,4,'22:36','c',[['A',180,'grim']],'Морозов','Морозов. Мы с Аркадием вместе лежали. Он рассказал мне про тебя. И про Лену.'],
+['inside',3,4,'22:37','c',[['A',180,'worry']],'Морозов','Есть третий. Из нашей палаты. Его выпустили позавчера. Он… он не такой, как Аркадий. Он злой.',{cam:'qk'}],
+['inside',3,4,'22:38','w',[['K',120,'shock'],['A',250,'grim']],'Рассказчик','В коридоре — шаги. Морозов бледнеет.',{d:3.2,fl:1}],
+['inside',3,5,'22:39','w',[['V',100,'grim',{run:1}],['K',200,'scared'],['A',280,'scared']],'Рассказчик','Витя врывается в квартиру. За ним — Стас с пистолетом.'],
+['inside',3,5,'22:40','c',[['S',180,'grim']],'Стас','Всем стоять. Морозов, руки!'],
+['inside',3,5,'22:40','c',[['A',180,'worry']],'Морозов','Я пришёл помочь. Третий — его зовут Седов. Он идёт сюда.'],
+['fountainnight',4,5,'23:50','w',[['K',120,'grim',{cape:1}],['V',240,'grim'],['S',180,'grim'],['G',300,'grim'],['T',80,'worry']],'Рассказчик','Полночь. Фонтан. Вода наконец включена — бьёт вверх, сверкает. Команда на месте.',{t:'ФОНТАН В ПОЛНОЧЬ',u:'ФИНАЛЬНАЯ ВСТРЕЧА',d:3.8,cam:'pu'}],
+['fountainnight',4,5,'23:52','c',[['A',180,'grim']],'Рассказчик','Седов выходит из тени. Худой, быстрый, глаза бегают. Он не хромает.',{cam:'qk'}],
+['fountainnight',4,5,'23:53','c',[['A',180,'grim']],'Седов','Ты. Ты красивая. Как она. Аркадий был прав.'],
+['fountainnight',4,5,'23:54','c',[['K',180,'grim',{cape:1}]],'Кира','Седов. Я знаю, зачем вы здесь. Но вы ошиблись. Я не она.'],
+['fountainnight',4,5,'23:55','c',[['A',180,'grim']],'Седов','Все так говорят. А потом…',{cam:'qk'}],
+['fountainnight',5,5,'23:55','w',[['A',140,'grim',{run:1}],['V',250,'grim']],'Рассказчик','Он бросается. Витя перехватывает его в воздухе. Гоша и Тимур бросаются на помощь.',{d:3.2,fl:1}],
+['fountainnight',5,5,'23:56','w',[['S',180,'grim'],['A',260,'scared']],'Рассказчик','Стас заламывает ему руки. Седов кричит. Морозов стоит в стороне — смотрит.'],
+['fountainnight',5,5,'23:57','c',[['S',180,'grim']],'Стас','Всё. Всё кончилось. Увезём его прямо сейчас.'],
+['fountainnight',4,4,'00:15','w',[['K',120,'happy'],['V',240,'smile']],'Рассказчик','Фонтан бьёт. Все стоят вокруг. Кира и Витя — рядом. Наконец-то.',{d:3.5,cam:'zo'}],
+['river',0,1,'06:00','w',[['K',100,'happy'],['V',200,'smile'],['M',140,'happy'],['T',260,'smile'],['G',80,'smile'],['N',300,'smile']],'Рассказчик','Утро. Набережная Китой. Солнце встаёт. Розовое, тёплое, мирное.',{t:'УТРО НАД АНГАРСКОМ',u:'ФИНАЛ',d:3.8,cam:'zo'}],
+['river',0,1,'06:05','c',[['K',180,'happy']],'Кира','Знаешь, что я поняла? Иногда надо пройти через темноту. Чтобы увидеть свет.'],
+['river',0,1,'06:06','c',[['V',180,'smile']],'Витя','Тогда давай держаться. Всегда.'],
+['river',0,1,'06:07','w',[['K',140,'happy'],['V',220,'smile']],'Рассказчик','Они целуются. Друзья смеются рядом.'],
+['park',0,1,'06:20','w',[],'Рассказчик','У фонтана на скамейке кто-то оставил две детские перчатки. Розовые. Аккуратно сложенные. Будто прощание.',{d:4.5,cam:'zo'}],
+['park',0,1,'06:22','w',[],'Рассказчик','КОНЕЦ. Кира и Витя остались живы. Аркадий Мельников и Седов отправлены на лечение. Друзья рядом. Лето продолжается.',{d:4.5}]
+]
+];
+
+const PTITLE=[
+  {n:'I',t:'ПАРК. ВЕЧЕР.',s:'НАЧАЛО'},
+  {n:'II',t:'КТО-ТО ЕЩЁ ЗНАЕТ',s:'НА СЛЕДУЮЩИЙ ДЕНЬ'},
+  {n:'III',t:'БРАСЛЕТ',s:'ДОКАЗАТЕЛЬСТВА'},
+  {n:'IV',t:'ФОНТАН В ПОЛНОЧЬ',s:'ВСТРЕЧА'},
+  {n:'V',t:'УТРО НАД АНГАРСКОМ',s:'РАССВЕТ'},
+  {n:'VI',t:'ЭХО',s:'ДВЕ НЕДЕЛИ СПУСТЯ'},
+  {n:'VII',t:'СВЕТ',s:'ФИНАЛ'}
+];
+const COLORS={
+  Кира:'#ff7ab8',Витя:'#5ec8ff',Рассказчик:'#ffd23f',Голос:'#ff4d4d',
+  Телефон:'#ff4d4d',Марго:'#ff985f',Тимур:'#8db8e8','Нина Петровна':'#d9bd82',
+  Стас:'#7fb4e8',Гоша:'#5ec87a','Аркадий Мельников':'#c878c8',Аркадий:'#c878c8',
+  Морозов:'#e8a878',Седов:'#ff3a3a'
+};
+const MP={
+  Кира:'K',Витя:'V',Марго:'M',Тимур:'T','Нина Петровна':'N',
+  Стас:'S',Gosha:'G',Гоша:'G','Аркадий Мельников':'A',Аркадий:'A',Морозов:'A',Седов:'A'
+};
+
+if('speechSynthesis' in window){
+  try{
+    speechSynthesis.getVoices();
+    speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+  }catch(e){}
+}
+
+const VP={
+  'Кира':{p:1.28,r:1.02,f:true},'Витя':{p:0.86,r:1.05,f:false},
+  'Рассказчик':{p:1.0,r:0.97,f:false},'Голос':{p:0.55,r:0.8,f:false},
+  'Телефон':{p:0.65,r:0.88,f:false},'Марго':{p:1.15,r:1.05,f:true},
+  'Тимур':{p:0.95,r:1.02,f:false},'Нина Петровна':{p:0.82,r:0.88,f:true},
+  'Стас':{p:0.78,r:0.96,f:false},'Гоша':{p:0.74,r:1.0,f:false},
+  'Аркадий':{p:0.62,r:0.84,f:false},'Морозов':{p:0.7,r:0.94,f:false},
+  'Седов':{p:0.9,r:1.12,f:false}
+};
+
+function pickVoice(who){
+  if(!('speechSynthesis' in window))return null;
+  const voices=speechSynthesis.getVoices();
+  const ru=voices.filter(v=>v.lang&&/^ru/i.test(v.lang));
+  if(!ru.length)return null;
+  const cfg=VP[who]||{f:false};
+  const fN=['milena','alena','katya','irina','anna','svetlana','female','жен'];
+  const mN=['yuri','pavel','maxim','dmitri','male','муж'];
+  const names=cfg.f?fN:mN;
+  return ru.find(x=>names.some(n=>x.name.toLowerCase().includes(n)))||ru[0];
+}
+
+function speak(text,who,onStart){
+  if(!('speechSynthesis' in window)){onStart&&onStart();return;}
+  try{
+    speechSynthesis.cancel();
+    if(speechSynthesis.paused)speechSynthesis.resume();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ru-RU';
+    const v=pickVoice(who);
+    if(v)u.voice=v;
+    const cfg=VP[who]||{p:1,r:1};
+    u.pitch=Math.max(0.2,Math.min(2,cfg.p));
+    u.rate=Math.max(0.6,Math.min(1.6,cfg.r));
+    let started=false;
+    const fire=()=>{if(!started){started=true;onStart&&onStart();}};
+    u.onstart=fire;
+    u.onerror=fire;
+    setTimeout(fire,350);
+    speechSynthesis.speak(u);
+  }catch(e){
+    onStart&&onStart();
+  }
+}
+
+let ac=null,nz=null,ambGain=null,heartTimer=null;
+
+function ensureAudio(){
+  if(!ac){
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){
+        ac=new AC();
+        const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
+        const d=buf.getChannelData(0);
+        for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+        nz=buf;
+
+        const src=ac.createBufferSource();src.buffer=nz;src.loop=true;
+        const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1100;
+        ambGain=ac.createGain();ambGain.gain.value=0.08;
+        src.connect(f);f.connect(ambGain);ambGain.connect(ac.destination);
+        src.start();
+      }
+    }catch(e){}
+  }
+  if(ac&&ac.state==='suspended'){
+    try{ac.resume();}catch(e){}
+  }
+  return ac;
+}
+
+function tone(freq,dur,vol,when,type){
+  if(!ac)return;
+  const t=when||ac.currentTime;
+  const o=ac.createOscillator();o.type=type||'sine';o.frequency.value=freq;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(0.001,t);
+  g.gain.linearRampToValueAtTime(vol,t+0.015);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g);g.connect(ac.destination);
+  o.start(t);o.stop(t+dur+0.05);
+}
+
+function noiseBurst(when,dur,freq,vol,type){
+  if(!ac||!nz)return;
+  const src=ac.createBufferSource();src.buffer=nz;
+  const f=ac.createBiquadFilter();f.type=type||'lowpass';f.frequency.value=freq;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(vol,when);
+  g.gain.exponentialRampToValueAtTime(0.001,when+dur);
+  src.connect(f);f.connect(g);g.connect(ac.destination);
+  src.start(when);src.stop(when+dur+0.05);
+}
+
+function thunderAt(when){noiseBurst(when,2.0,260,1.0,'lowpass');noiseBurst(when+0.05,0.3,3500,0.4,'highpass');}
+function stepAt(when,run){noiseBurst(when,0.1,run?240:170,run?0.6:0.35,'lowpass');}
+function buzzAt(when){tone(58,0.1,0.2,when,'square');tone(58,0.1,0.2,when+0.16,'square');}
+function heartbeatAt(when){tone(48,0.15,0.35,when,'sine');tone(44,0.14,0.25,when+0.24,'sine');}
+
+function startHeartbeat(){
+  if(!ac||heartTimer)return;
+  heartbeatAt(ac.currentTime);
+  heartTimer=setInterval(()=>{if(ac)heartbeatAt(ac.currentTime);},1200);
+}
+function stopHeartbeat(){if(heartTimer){clearInterval(heartTimer);heartTimer=null;}}
+
+const rt=(el,c)=>{if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);};
+let capTimeouts=[];
+
+function clearCaptionTimeouts(){
+  capTimeouts.forEach(clearTimeout);
+  capTimeouts=[];
+}
+
+function renderScene(sc,partIdx){
+  clearCaptionTimeouts();
+  const[b,w,al,t,z,cs,who,txt,x0]=sc;
+  const x=x0||{};
+  const ZP=Z[z]||Z.w,sc0=ZP[0],y=ZP[1];
+  let h;
+  if(b==='phone'){h=phoneView(x);}
+  else{
+    h=bg(b,w);
+    if(x.S)h+=`<g transform="translate(${x.S[0]} ${x.S[1]}) scale(${x.S[2]})"><path d="M-34 -135 Q0 -152 34 -135 L52 0 L-52 0 Z" fill="#0a0a12" stroke="#000" stroke-width="3"/><circle cx="0" cy="-158" r="33" fill="#0a0a12" stroke="#000" stroke-width="3"/><ellipse cx="0" cy="-155" rx="18" ry="22" fill="#020204"/></g>`;
+    h+=cs.map(c=>{
+      const id=c[0],cx=c[1],ce=c[2],co=Object.assign({},c[3]||{});
+      co.tk=(MP[who]===id);
+      if(['K','V'].includes(id))return ch(id,cx,y,sc0,ce,co);
+      return npc(id,cx,y,sc0,ce,co);
+    }).join('');
+  }
+  const camType=x.cam||CAM[z]||'pu';
+  $('s').innerHTML=`<g class="cam ${camType}">${h}</g>`;
+  $('h1').textContent=`● Ч.${PTITLE[partIdx].n} · ${t}`;
+  $('h2').innerHTML='ТРЕВОГА '+[1,2,3,4,5].map(n=>`<i class="${n<=al?'on':''}"></i>`).join('');
+  $('rain').style.opacity=[0,0,0.5,0.9,0.35][w];
+  $('fl').style.opacity=w<2?1:0;
+  $('ti').innerHTML=x.t?`<span class="epn">ЧАСТЬ ${PTITLE[partIdx].n}</span>${x.t}<small>${x.u||''}</small>`:'';
+  if(x.fl)rt($('lt'),'go');
+  rt($('in'),'sh');
+  if(x.vib&&navigator.vibrate)try{navigator.vibrate([60,40,120]);}catch(e){}
+
+  if(ac){
+    const now=ac.currentTime+0.03;
+    if(x.fl)thunderAt(now);
+    const hasRun=cs.some(c=>c[3]&&c[3].run);
+    const hasWalk=cs.some(c=>c[3]&&c[3].walk);
+    if(hasWalk||hasRun){
+      const dur0=dur(sc);
+      const interval=hasRun?0.28:0.52;
+      for(let tt=0.1;tt<dur0;tt+=interval)stepAt(now+tt,hasRun);
+    }
+    if(x.vib)buzzAt(now);
+  }
+  if(al>=3&&ac)startHeartbeat();else stopHeartbeat();
+
+  let captionShown=false;
+  const showCap=()=>{
+    if(captionShown)return;
+    captionShown=true;
+    if(!txt){$('cap').innerHTML='';return;}
+    const ws=txt.split(' ');
+    $('cap').innerHTML=`<b style="background:${COLORS[who]||'#888'}">${(who||'').toUpperCase()}</b><br>`+ws.map(a=>`<span>${a} </span>`).join('');
+    const sp=$('cap').querySelectorAll('span');
+    const per=Math.max(0.18,(dur(sc)-0.7)/Math.max(1,ws.length));
+    sp.forEach((e,k)=>{
+      const tid=setTimeout(()=>{
+        sp.forEach(q=>q.classList.remove('c'));
+        e.classList.add('v','c');
+      },k*per*1000+100);
+      capTimeouts.push(tid);
+    });
+  };
+  if(txt&&who){speak(txt,who,showCap);}else{showCap();}
+}
+
+function showPartCard(p){
+  const pt=PTITLE[p];
+  const card=$('pcard');
+  card.innerHTML=`<div class="epn">ЧАСТЬ ${pt.n}</div><h3>${pt.t}</h3><h4>${pt.s}</h4>`;
+  card.classList.remove('on');
+  void card.offsetWidth;
+  card.classList.add('on');
+}
+
+let curPart=0;
+let curScene=-1;
+
+function runLoop(){
+  if(curScene===-1){
+    stopHeartbeat();
+    showPartCard(curPart);
+    curScene=0;
+    setTimeout(runLoop,2350);
+    return;
+  }
+  const scenes=PARTS[curPart];
+  if(curScene<scenes.length){
+    const sc=scenes[curScene];
+    renderScene(sc,curPart);
+    curScene++;
+    setTimeout(runLoop,dur(sc)*1000);
+  } else {
+    curPart=(curPart+1)%PARTS.length;
+    curScene=-1;
+    setTimeout(runLoop,400);
+  }
+}
+
+let started=false;
+function initPlay(){
+  if(started)return;
+  started=true;
+  ensureAudio();
+  runLoop();
+}
+
+window.addEventListener('DOMContentLoaded',initPlay);
+window.addEventListener('touchstart',initPlay,{once:true});
+window.addEventListener('click',initPlay,{once:true});
+
+let R='';
+for(let i=0;i<70;i++){
+  const x=Math.random()*400;
+  R+=`<line x1="${x}" y1="0" x2="${x-6}" y2="26" style="animation-delay:-${(Math.random()*0.5).toFixed(2)}s;animation-duration:${(0.35+Math.random()*0.3).toFixed(2)}s"/>`;
+}
+$('rain').innerHTML=R;
+
+let F='';
+for(let i=0;i<26;i++){
+  F+=`<span style="left:${Math.random()*90-30}%;animation-delay:-${(Math.random()*9).toFixed(1)}s;animation-duration:${7+Math.random()*6}s"></span>`;
+}
+$('fl').innerHTML=F;
+
+$('s').innerHTML=bg('park',0)+ch('K',130,540,1.3,'happy')+ch('V',240,540,1.3,'smile');
 </script>
 </body>
 </html>
