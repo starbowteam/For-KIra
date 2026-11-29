@@ -285,38 +285,32 @@
     animation: slideUp .4s;
   }
 
-  /* ═══════ MEMORY ═══════ */
-  .memory-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    max-width: 300px;
-    margin: 14px auto;
-  }
-  .memory-card {
-    aspect-ratio: 1;
-    background: linear-gradient(135deg, #7cb8f5, #4a92d6);
-    border-radius: 14px;
+  /* ═══════ ДИНОЗАВРИК ═══════ */
+  .dino-hud {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    font-size: clamp(22px, 5.5vw, 30px);
-    cursor: pointer;
-    transition: all .35s;
-    user-select: none;
-    color: transparent;
-    box-shadow: 0 4px 10px rgba(47,111,176,0.3);
-  }
-  .memory-card.flipped { background: #fff; color: inherit; }
-  .memory-card.matched { background: #d6ecff; cursor: default; opacity: .75; }
-  .memory-card:active:not(.flipped):not(.matched) { transform: scale(.95); }
-
-  .sudoku-msg {
-    text-align: center;
+    padding: 0 6px;
+    margin-bottom: 8px;
     font-weight: 700;
-    min-height: 22px;
-    font-size: 14px;
-    color: #2f9150;
+    font-size: 15px;
+  }
+  .dino-hud .score { color: #2f6fb0; }
+  .dino-hud .best { color: #ffb800; }
+
+  #dinoCanvas {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 18px;
+    border: 3px solid #a8d4ff;
+    box-shadow: inset 0 -10px 30px rgba(47,111,176,0.15), 0 6px 18px rgba(47,111,176,0.15);
+    background: #eaf6ff;
+    touch-action: manipulation;
+    cursor: pointer;
+    user-select: none;
   }
 
   /* ═══════ QUIZ ═══════ */
@@ -491,20 +485,21 @@
   </div>
 </div>
 
-<!-- ═══════ ЭКРАН 3: MEMORY ═══════ -->
+<!-- ═══════ ЭКРАН 3: ДИНОЗАВРИК ═══════ -->
 <div class="screen" id="scr-3">
   <div class="card">
-    <h1>🃏 Роблокс-пары</h1>
-    <p class="sub">Найди все пары предметов 💙</p>
+    <h1>🦖 Роблокс-динозаврик</h1>
+    <p class="sub">Тапай по динозаврику или жми, чтобы прыгать!<br>Продержись как можно дольше 🚀</p>
 
-    <div class="memory-grid" id="memory-grid"></div>
-    <div class="sudoku-msg" id="memory-msg"></div>
-
-    <div style="text-align:center;">
-      <button class="btn secondary small" onclick="initMemory()">🔄 Заново</button>
+    <div class="dino-hud">
+      <span class="score">Счёт: <span id="dinoScore">0</span></span>
+      <span class="best">Рекорд: <span id="dinoBest">0</span></span>
     </div>
 
-    <button class="btn" onclick="goTo(4)">Дальше →</button>
+    <canvas id="dinoCanvas" width="480" height="200"></canvas>
+
+    <button class="btn" id="dinoBtn" onclick="startDino()">🎮 Начать!</button>
+    <button class="btn secondary" id="dinoNextBtn" style="display:none;" onclick="goTo(4)">Дальше →</button>
     <button class="skip-link" onclick="goTo(4)">пропустить игру</button>
 
     <div class="meow26">Не забудь сказать Вите «мяу26» 💙</div>
@@ -560,13 +555,14 @@ const ROBLOX_LINK = "https://www.roblox.com/home";
 /* ---------- НАВИГАЦИЯ ---------- */
 function goTo(n) {
   if (n !== 2) stopCatchSilently();
+  if (n !== 3) stopDino();
 
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('scr-' + n).classList.add('active');
   window.scrollTo(0, 0);
 
   if (n === 2) resetCatchScreen();
-  if (n === 3) initMemory();
+  if (n === 3) initDino();
   if (n === 4) initQuiz();
   if (n === 5) spawnConfetti();
 
@@ -740,62 +736,244 @@ function stopCatchSilently() {
   catchItems = [];
 }
 
-/* ---------- MEMORY ---------- */
-let memoryCards = [];
-let memoryFlipped = [];
-let memoryMatched = [];
-let memoryLocked = false;
-const ROBLOX_EMOJIS = ['🧱','💎','🎮','👑','🏆','💰','🚀','🛡️'];
+/* ═══════ ДИНОЗАВРИК (гугл-аркада) ═══════ */
+const dinoCanvas = document.getElementById('dinoCanvas');
+const dinoCtx = dinoCanvas.getContext('2d');
+const DINO_GROUND_Y = 160;
+const DINO_GRAVITY = 0.8;
+const DINO_JUMP_V = -13;
+const DINO_H = 42;
+const DINO_W = 42;
 
-function initMemory() {
-  const grid = document.getElementById('memory-grid');
-  grid.innerHTML = '';
-  document.getElementById('memory-msg').textContent = '';
-  memoryFlipped = []; memoryMatched = []; memoryLocked = false;
+let dino = { x: 40, y: DINO_GROUND_Y, vy: 0, jumping: false };
+let dinoObstacles = [];
+let dinoScoreVal = 0;
+let dinoBestVal = 0;
+let dinoRunning = false;
+let dinoRAF = null;
+let dinoSpeed = 6;
+let dinoSpawnTimer = 0;
+let dinoSpawnInterval = 80;
+let dinoFrame = 0;
 
-  const deck = [...ROBLOX_EMOJIS, ...ROBLOX_EMOJIS];
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  memoryCards = deck;
+function initDino() {
+  stopDino();
+  dinoReset();
+  drawDinoScene();
 
-  deck.forEach((emoji, idx) => {
-    const card = document.createElement('div');
-    card.className = 'memory-card';
-    card.dataset.idx = idx;
-    card.textContent = emoji;
-    card.addEventListener('click', () => flipCard(idx, card));
-    grid.appendChild(card);
-  });
+  document.getElementById('dinoScore').textContent = '0';
+  document.getElementById('dinoBest').textContent = dinoBestVal;
+  document.getElementById('dinoBtn').style.display = 'block';
+  document.getElementById('dinoBtn').textContent = '🎮 Начать!';
+  document.getElementById('dinoNextBtn').style.display = 'none';
 }
 
-function flipCard(idx, card) {
-  if (memoryLocked || memoryFlipped.includes(idx) || memoryMatched.includes(idx)) return;
-  card.classList.add('flipped');
-  memoryFlipped.push(idx);
+function dinoReset() {
+  dinoScoreVal = 0;
+  dinoObstacles = [];
+  dino.y = DINO_GROUND_Y;
+  dino.vy = 0;
+  dino.jumping = false;
+  dinoSpeed = 6;
+  dinoSpawnTimer = 0;
+  dinoSpawnInterval = 80;
+  dinoFrame = 0;
+}
 
-  if (memoryFlipped.length === 2) {
-    const [i1, i2] = memoryFlipped;
-    if (memoryCards[i1] === memoryCards[i2]) {
-      memoryMatched.push(i1, i2);
-      document.querySelectorAll(`.memory-card[data-idx="${i1}"], .memory-card[data-idx="${i2}"]`)
-        .forEach(el => el.classList.add('matched'));
-      memoryFlipped = [];
-      if (memoryMatched.length === 16) {
-        document.getElementById('memory-msg').textContent = '🎉 Все пары найдены! Ты лучшая! 💙';
-        spawnConfetti();
-      }
-    } else {
-      memoryLocked = true;
-      setTimeout(() => {
-        document.querySelectorAll(`.memory-card[data-idx="${i1}"], .memory-card[data-idx="${i2}"]`)
-          .forEach(el => el.classList.remove('flipped'));
-        memoryFlipped = []; memoryLocked = false;
-      }, 700);
+function drawDinoScene() {
+  const w = dinoCanvas.width;
+  const h = dinoCanvas.height;
+
+  // Небо
+  const grad = dinoCtx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, '#c3e1ff');
+  grad.addColorStop(0.7, '#eaf6ff');
+  grad.addColorStop(1, '#ffffff');
+  dinoCtx.fillStyle = grad;
+  dinoCtx.fillRect(0, 0, w, h);
+
+  // Облака
+  dinoCtx.font = '22px serif';
+  dinoCtx.textAlign = 'left';
+  dinoCtx.textBaseline = 'middle';
+  dinoCtx.fillText('☁️', 70, 40);
+  dinoCtx.fillText('☁️', 280, 28);
+  dinoCtx.fillText('☁️', 400, 55);
+
+  // Земля
+  dinoCtx.fillStyle = '#d6ecff';
+  dinoCtx.fillRect(0, DINO_GROUND_Y, w, h - DINO_GROUND_Y);
+
+  // Линия земли
+  dinoCtx.strokeStyle = '#4a92d6';
+  dinoCtx.lineWidth = 3;
+  dinoCtx.beginPath();
+  dinoCtx.moveTo(0, DINO_GROUND_Y);
+  dinoCtx.lineTo(w, DINO_GROUND_Y);
+  dinoCtx.stroke();
+
+  // Текстурки на земле
+  dinoCtx.fillStyle = '#a8d4ff';
+  for (let i = 0; i < w; i += 30) {
+    dinoCtx.fillRect(i + 6, DINO_GROUND_Y + 10, 8, 3);
+    dinoCtx.fillRect(i + 18, DINO_GROUND_Y + 22, 6, 3);
+  }
+
+  // Динозаврик
+  dinoCtx.font = '42px serif';
+  dinoCtx.textAlign = 'center';
+  dinoCtx.textBaseline = 'bottom';
+  dinoCtx.fillText('🦖', dino.x + DINO_W / 2, dino.y);
+
+  // Препятствия
+  dinoCtx.font = '34px serif';
+  dinoCtx.textAlign = 'left';
+  for (const obs of dinoObstacles) {
+    dinoCtx.fillText(obs.emoji, obs.x, DINO_GROUND_Y);
+  }
+}
+
+function startDino() {
+  stopDino();
+  dinoReset();
+  dinoRunning = true;
+  document.getElementById('dinoBtn').style.display = 'none';
+  document.getElementById('dinoNextBtn').style.display = 'none';
+
+  let lastTime = 0;
+  dinoLoop(lastTime);
+}
+
+function dinoLoop(now) {
+  if (!dinoRunning) return;
+
+  dinoFrame++;
+  dinoScoreVal = Math.floor(dinoFrame / 4);
+  document.getElementById('dinoScore').textContent = dinoScoreVal;
+
+  // Физика прыжка
+  dino.vy += DINO_GRAVITY;
+  dino.y += dino.vy;
+  if (dino.y >= DINO_GROUND_Y) {
+    dino.y = DINO_GROUND_Y;
+    dino.vy = 0;
+    dino.jumping = false;
+  }
+
+  // Спавн препятствий
+  dinoSpawnTimer++;
+  if (dinoSpawnTimer > dinoSpawnInterval) {
+    dinoSpawnTimer = 0;
+    const emojis = ['🌵', '📦', '🤖', '🪨', '⚡'];
+    dinoObstacles.push({
+      x: dinoCanvas.width + 10,
+      emoji: emojis[Math.floor(Math.random() * emojis.length)],
+      w: 30,
+      h: 34
+    });
+    dinoSpawnInterval = 75 + Math.floor(Math.random() * 55);
+  }
+
+  // Движение и коллизии
+  const dinoBox = {
+    x: dino.x + 10,
+    y: dino.y - DINO_H + 10,
+    w: DINO_W - 20,
+    h: DINO_H - 12
+  };
+
+  for (let i = dinoObstacles.length - 1; i >= 0; i--) {
+    const obs = dinoObstacles[i];
+    obs.x -= dinoSpeed;
+
+    if (obs.x + obs.w < 0) {
+      dinoObstacles.splice(i, 1);
+      continue;
+    }
+
+    const obsBox = {
+      x: obs.x + 6,
+      y: DINO_GROUND_Y - obs.h + 6,
+      w: obs.w - 12,
+      h: obs.h - 10
+    };
+
+    if (dinoBox.x < obsBox.x + obsBox.w && dinoBox.x + dinoBox.w > obsBox.x &&
+        dinoBox.y < obsBox.y + obsBox.h && dinoBox.y + dinoBox.h > obsBox.y) {
+      dinoGameOver();
+      return;
     }
   }
+
+  // Ускорение
+  if (dinoFrame % 300 === 0) dinoSpeed = Math.min(dinoSpeed + 0.5, 14);
+
+  drawDinoScene();
+  dinoRAF = requestAnimationFrame(dinoLoop);
 }
+
+function dinoTap() {
+  if (!dinoRunning) return;
+  if (!dino.jumping) {
+    dino.jumping = true;
+    dino.vy = DINO_JUMP_V;
+  }
+}
+
+function dinoGameOver() {
+  dinoRunning = false;
+  if (dinoRAF) { cancelAnimationFrame(dinoRAF); dinoRAF = null; }
+
+  if (dinoScoreVal > dinoBestVal) dinoBestVal = dinoScoreVal;
+  document.getElementById('dinoBest').textContent = dinoBestVal;
+
+  drawDinoScene();
+
+  // Оверлей
+  const w = dinoCanvas.width;
+  const h = dinoCanvas.height;
+  dinoCtx.fillStyle = 'rgba(255,255,255,0.85)';
+  dinoCtx.fillRect(0, 0, w, h);
+  dinoCtx.fillStyle = '#2f6fb0';
+  dinoCtx.font = 'bold 26px "Segoe UI", sans-serif';
+  dinoCtx.textAlign = 'center';
+  dinoCtx.textBaseline = 'middle';
+  dinoCtx.fillText('🦖 Бум!', w / 2, h / 2 - 30);
+  dinoCtx.font = '18px "Segoe UI", sans-serif';
+  dinoCtx.fillStyle = '#4a92d6';
+  dinoCtx.fillText('Счёт: ' + dinoScoreVal, w / 2, h / 2 + 10);
+  if (dinoScoreVal >= dinoBestVal && dinoScoreVal > 0) {
+    dinoCtx.fillStyle = '#ffb800';
+    dinoCtx.font = 'bold 15px "Segoe UI", sans-serif';
+    dinoCtx.fillText('🏆 Новый рекорд!', w / 2, h / 2 + 40);
+  }
+
+  document.getElementById('dinoBtn').style.display = 'block';
+  document.getElementById('dinoBtn').textContent = '🔁 Играть снова';
+  document.getElementById('dinoNextBtn').style.display = 'block';
+
+  if (dinoScoreVal >= 150) spawnConfetti();
+}
+
+function stopDino() {
+  dinoRunning = false;
+  if (dinoRAF) { cancelAnimationFrame(dinoRAF); dinoRAF = null; }
+}
+
+// Управление
+dinoCanvas.addEventListener('click', dinoTap);
+dinoCanvas.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  dinoTap();
+}, { passive: false });
+
+document.addEventListener('keydown', (e) => {
+  if (!dinoRunning) return;
+  if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+    e.preventDefault();
+    dinoTap();
+  }
+});
 
 /* ---------- QUIZ ---------- */
 const QUIZ = [
