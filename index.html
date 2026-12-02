@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><title>Grand Kira Auto — Kira Uvkina</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1030;font-family:Impact,Arial Black,sans-serif;color:#fff}
 canvas{display:block}
@@ -26,7 +26,24 @@ body.cs #hud{display:none!important}body.t:not(.us) #bf,body.t:not(.us) #bR{disp
 #st{font-size:26px;letter-spacing:6px;margin:14px 0;animation:bl 1s infinite alternate;color:#ffe27a;text-shadow:0 3px 0 #a0306a}@keyframes bl{to{opacity:.3}}
 #mo{right:18px;top:12px;font-size:28px;color:#9fe870}#mi{left:18px;top:84px;font-size:17px;color:#ffe27a;max-width:46vw;line-height:1.3}body.t #mo{top:150px;font-size:22px}
 #hud::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#2a0a3a77 100%);pointer-events:none}
-body.t #jz{position:absolute;left:0;bottom:0;width:50%;height:65%;pointer-events:auto;touch-action:none;z-index:1}
+body.t #jz{position:absolute;left:0;bottom:0;width:48%;height:72%;pointer-events:auto;touch-action:none;z-index:1}
+body.t #lz{overscroll-behavior:contain}
+body.t .bt{min-width:64px;min-height:64px;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body.t #bf{right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:82px;height:82px}
+body.t #bPunch{right:112px;bottom:max(24px,env(safe-area-inset-bottom));}
+body.t #bR{right:112px;bottom:104px}
+body.t #bE{right:max(24px,env(safe-area-inset-right));bottom:120px}
+body.t #jb{left:max(22px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));width:124px;height:124px}
+body.t #jk{width:54px;height:54px}
+body.t #bL,body.t #bRt{bottom:max(24px,env(safe-area-inset-bottom))}
+body.t #bG{bottom:132px}
+body.t #bB{bottom:max(24px,env(safe-area-inset-bottom))}
+body.t #bH{bottom:max(24px,env(safe-area-inset-bottom))}
+#rotateHint{display:none;position:fixed;inset:0;z-index:20;background:#101322;color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px;font:600 19px/1.5 Arial,sans-serif}
+#rotateHint .ri{font-size:58px;display:block;margin-bottom:14px}
+@media (orientation:portrait) and (max-width:900px){
+ body.t #rotateHint{display:flex}
+}
 body.t #lz{position:absolute;right:0;top:0;width:50%;height:100%;pointer-events:auto;touch-action:none;z-index:1}
 #jb{position:absolute;display:none;left:34px;bottom:34px;width:130px;height:130px;border-radius:50%;background:#ffffff26;border:3px solid #fff8;pointer-events:none;z-index:2;box-sizing:border-box}body.t:not(.car) #jb{display:block}body.car #jz{display:none!important}
 #jk{position:absolute;left:32px;top:32px;width:56px;height:56px;border-radius:50%;background:#ffffffcc;box-shadow:0 2px 10px #0008}
@@ -52,19 +69,41 @@ body.t #cr{display:none}
 <div class="p" id="pr"></div><div class="p" id="ms"></div><div class="p" id="cr"></div>
 <canvas id="mm" width="150" height="150"></canvas>
 <div id="jz" class="tb"></div><div id="lz" class="tb"></div><div id="jb"><div id="jk"></div></div>
-<div class="tb bt wb" id="bf"><i class="fa-solid fa-gun"></i></div><div class="tb bt wb" id="bR"><i class="fa-solid fa-rotate"></i></div><div class="tb bt wb" id="bPunch" title="Удар кулаком"><i class="fa-solid fa-hand-fist"></i></div><div class="tb bt" id="bE"><i class="fa-solid fa-car"></i></div><div class="tb bt cb" id="bL"><i class="fa-solid fa-chevron-left"></i></div><div class="tb bt cb" id="bRt"><i class="fa-solid fa-chevron-right"></i></div><div class="tb bt cb" id="bG"><i class="fa-solid fa-chevron-up"></i></div><div class="tb bt cb" id="bB"><i class="fa-solid fa-chevron-down"></i></div><div class="tb bt cb" id="bH">СТОП</div></div>
-<div id="cs"><div class="bar t"></div><div class="bar b"></div><div id="sub"></div><div id="skp">ENTER — пропустить</div></div>
+<div class="tb bt wb" id="bf" aria-label="Стрелять">🔫</div><div class="tb bt wb" id="bR" aria-label="Перезарядка">↻</div><div class="tb bt wb" id="bPunch" title="Удар кулаком" aria-label="Удар">👊</div><div class="tb bt" id="bE" aria-label="Сесть или выйти из машины">🚗</div><div class="tb bt cb" id="bL" aria-label="Руль влево">◀</div><div class="tb bt cb" id="bRt" aria-label="Руль вправо">▶</div><div class="tb bt cb" id="bG" aria-label="Газ">▲</div><div class="tb bt cb" id="bB" aria-label="Тормоз и задний ход">▼</div><div class="tb bt cb" id="bH" aria-label="Ручной тормоз">СТОП</div></div>
+<div id="rotateHint"><div><span class="ri">📱↻</span>Поверни iPhone горизонтально<br><small>Игра рассчитана на альбомный режим</small></div></div>\n<div id="cs"><div class="bar t"></div><div class="bar b"></div><div id="sub"></div><div id="skp">ENTER — пропустить</div></div>
 <div id="ov"><h1>GRAND<br>KIRA AUTO</h1><div id="st"><i class="fa-solid fa-play"></i> ИГРАТЬ</div><p>Кликни, чтобы играть<br><br><b>WASD</b> ходьба &nbsp;<b>Shift</b> бег &nbsp;<b>Мышь</b> камера<br><b>ЛКМ</b> стрельба &nbsp;<b>R</b> перезарядка<br><b>F</b> сесть / выйти из машины &nbsp;<b>Пробел</b> ручник<br><br>Собери все цветы 🌸 и покатайся по городу. За краем карты — океан.</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const T=THREE,R=Math.random,PI=Math.PI;
-const renderer=new T.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const IS_TOUCH = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
+const renderer=new T.WebGLRenderer({antialias:!IS_TOUCH, powerPreference:'high-performance', alpha:false});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_TOUCH ? 1.5 : 1.75));
+renderer.domElement.style.touchAction='none';
+renderer.domElement.style.width='100%';
+renderer.domElement.style.height='100%';
+renderer.outputEncoding=T.sRGBEncoding;
 document.body.prepend(renderer.domElement);
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(65,innerWidth/innerHeight,.1,1600);
 scene.fog=new T.Fog(0xf5a27c,90,560);
-addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+function resizeGame(){
+ renderer.setSize(innerWidth,innerHeight);
+ cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+ renderer.setPixelRatio(Math.min(devicePixelRatio, IS_TOUCH ? 1.5 : 1.75));
+}
+addEventListener('resize',resizeGame,{passive:true});
+addEventListener('orientationchange',()=>setTimeout(resizeGame,180),{passive:true});
+
+// iPhone Safari: disable pinch zoom, double-tap zoom, text selection and context menus.
+for(const ev of ['gesturestart','gesturechange','gestureend']){
+ document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+}
+document.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>e.preventDefault());
 
 // ---------- textures ----------
 function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);
@@ -292,7 +331,7 @@ const U={run:0,shoot:1,car:1},AX=3000,AZ=3000,angG=new T.Group(),WV=[];let inCS=
 function hset(id,h){const e=document.getElementById(id);if(e._h!==h){e._h=h;e.innerHTML=h}}
 function pine(x,z){const g=new T.Group(),a=new T.Mesh(new T.ConeGeometry(2.2,7,8),new T.MeshLambertMaterial({color:0x1d4a35})),b=new T.Mesh(new T.ConeGeometry(1.6,3.2,8),new T.MeshLambertMaterial({color:0xf2f6fb}));a.position.y=3.8;b.position.y=5.7;g.add(a,b);g.position.set(x,.3,z);scene.add(g)}
 const _t0=toast;toast=t=>_t0(String(t).replace(/[\u2600-\u27BF\u{1F300}-\u{1FAFF}]\uFE0F?/gu,'').trim());
-document.querySelector('#ov p').innerHTML='<b>WASD</b> ходьба &nbsp;<b>Мышь</b> камера &nbsp;<b>ЛКМ</b> стрельба<br><b>F</b> машина &nbsp;<b>Shift</b> бег &nbsp;<b>R</b> перезарядка<br><br>История Киры Увкиной: из Ангарска — в Вайс-Кей-Сити. Управление и новые задания открываются постепенно.';
+document.querySelector('#ov p').innerHTML='Игра создана для iPhone. Поверни телефон горизонтально. Левый стик — движение, правая часть экрана — обзор. Кнопки действий находятся справа.';
 {const rk=new T.MeshLambertMaterial({color:0x6b6a78,flatShading:true}),sn=new T.MeshLambertMaterial({color:0xf4f8ff,flatShading:true}),gr=new T.MeshLambertMaterial({color:0x3f9a4a,flatShading:true});
  for(let i=0;i<26;i++){const a=R()*6.28,r=330+R()*210,h=70+R()*150,w=h*(.5+R()*.3),m=new T.Mesh(new T.ConeGeometry(w,h,7),rk);m.position.set(Math.cos(a)*r,h/2-2,Math.sin(a)*r);
   const c=new T.Mesh(new T.ConeGeometry(w*.4,h*.4,7),sn);c.position.set(m.position.x,h*.8-2,m.position.z);scene.add(m,c)}
@@ -350,9 +389,9 @@ function toast(t){const m=$('ms');m.textContent=t;m.style.opacity=1;clearTimeout
 const TOUCH=matchMedia('(pointer:coarse)').matches;const J={x:0,y:0,m:0};
 ov.onclick=()=>{initAudio();setTimeout(startIntro,50);if(!TOUCH){renderer.domElement.requestPointerLock();return}
  locked=true;ov.style.display='none';hud.style.display='block';
- try{document.documentElement.requestFullscreen().catch(()=>{});screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};
+ try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}};
 if(TOUCH){document.body.classList.add('t');
- ov.querySelector('p').innerHTML='Тапни, чтобы играть.<br>Поверни телефон горизонтально.<br><br><b>Левый палец</b> — ходьба / руль<br><b>Правый палец</b> — камера<br><b>Q / кнопка кулака</b> — удар<br><b>🔫</b> — стрельба &nbsp;<b>🚗</b> — сесть / выйти<br><br>Собери все цветы 🌸';
+ ov.querySelector('p').innerHTML='Тапни, чтобы играть.<br>Поверни iPhone горизонтально.<br><br><b>Левый стик</b> — движение<br><b>Правая часть экрана</b> — камера<br><b>👊</b> — удар &nbsp; <b>🔫</b> — стрельба<br><b>🚗</b> — сесть / выйти<br><br>В машине: ◀ ▶ — руль, ▲ — газ, ▼ — тормоз.';
  const jz=$('jz'),lz=$('lz'),jb=$('jb'),jk=$('jk'),R0=55;let jid=null,jx=0,jy=0,lid=null,lx=0,ly=0;
  const clr=()=>{keys.KeyW=keys.KeyS=keys.KeyA=keys.KeyD=keys.ShiftLeft=0};
  jz.onpointerdown=e=>{jid=e.pointerId;jz.setPointerCapture(jid);jz.onpointermove(e)};
@@ -361,11 +400,11 @@ if(TOUCH){document.body.classList.add('t');
   const mg=Math.min(1,m/R0);if(mg<.12){J.x=J.y=J.m=0}else{J.x=nx;J.y=ny;J.m=mg}};
  jz.onpointerup=jz.onpointercancel=e=>{if(e.pointerId!==jid)return;jid=null;jk.style.transform='';J.x=J.y=J.m=0};
  lz.onpointerdown=e=>{lid=e.pointerId;lz.setPointerCapture(lid);lx=e.clientX;ly=e.clientY};
- lz.onpointermove=e=>{if(e.pointerId!==lid)return;yaw-=(e.clientX-lx)*.005;pitch=Math.max(-.15,Math.min(1.3,pitch+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY};
+ lz.onpointermove=e=>{if(e.pointerId!==lid)return;yaw-=(e.clientX-lx)*.0042;pitch=Math.max(-.12,Math.min(1.05,pitch+(e.clientY-ly)*.0042));lx=e.clientX;ly=e.clientY};
  lz.onpointerup=lz.onpointercancel=()=>{lid=null};
- const hold=(id,k)=>{const b=$(id);b.onpointerdown=e=>{keys[k]=1;b.setPointerCapture(e.pointerId)};b.onpointerup=b.onpointercancel=()=>{keys[k]=0}};
+ const hold=(id,k)=>{const b=$(id);b.onpointerdown=e=>{e.preventDefault();keys[k]=1;try{b.setPointerCapture(e.pointerId)}catch(_){}};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{keys[k]=0}};
  hold('bf','Fire');hold('bH','Space');hold('bL','KeyA');hold('bRt','KeyD');hold('bG','KeyW');hold('bB','KeyS');
- const tap=(id,c)=>{$(id).onpointerdown=()=>{const e=new KeyboardEvent('keydown',{code:c,bubbles:true});dispatchEvent(e)}};
+ const tap=(id,c)=>{$(id).onpointerdown=e=>{e.preventDefault();const ev=new KeyboardEvent('keydown',{code:c,bubbles:true});dispatchEvent(ev)}};
  tap('bE','KeyF');tap('bR','KeyR');tap('bPunch','KeyQ');
  addEventListener('contextmenu',e=>e.preventDefault());ov.querySelector('p').innerHTML='Тапни, чтобы начать.<br>Поверни телефон горизонтально.<br><br>Левый палец — движение, правый — камера.<br>Остальные кнопки откроются по ходу сюжета.'}
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;ov.style.display=locked?'none':'flex';hud.style.display=locked?'block':'none'});
