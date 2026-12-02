@@ -1,769 +1,395 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#070b16">
-<meta name="color-scheme" content="only light">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Кире — с любовью. 2,5 года 💙</title>
+<html lang="ru"><head><meta charset="utf-8"><title>Grand Kira Auto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-  /* Глобальный сброс и защита от авто-тем Safari */
-  * { 
-    margin: 0; 
-    padding: 0; 
-    box-sizing: border-box; 
-    -webkit-tap-highlight-color: transparent; 
-    -webkit-text-size-adjust: 100%;
-  }
-
-  :root {
-    --ink: #eaf2ff;
-    --ink-soft: #b0c4e0;
-    --gold: #e8c877;
-    --gold-soft: #f3dfa8;
-    --card-bg: #141d38;
-    --card-bg-light: #1a2547;
-    --card-brd: #2a3a5e;
-  }
-
-  html, body { 
-    height: 100%; 
-    width: 100%;
-  }
-
-  body {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    background-color: #070b16 !important;
-    background-image: radial-gradient(circle at 20% -10%, #1c2747 0%, #070b16 60%) !important;
-    background-attachment: fixed;
-    color: var(--ink) !important;
-    -webkit-text-fill-color: var(--ink);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    overflow-x: hidden;
-    padding: 16px;
-    padding-bottom: max(16px, env(safe-area-inset-bottom));
-  }
-
-  .card, .fault, .btn, h1, h2, p, div, span {
-    -webkit-text-fill-color: currentColor;
-  }
-
-  .screen { 
-    position: relative; 
-    z-index: 2; 
-    width: 100%; 
-    max-width: 500px; 
-    display: none; 
-    margin: auto; 
-  }
-  
-  .screen.active { 
-    display: flex; 
-    flex-direction: column; 
-    animation: fadeIn 0.5s ease; 
-  }
-
-  @keyframes fadeIn { 
-    from { opacity: 0; transform: translateY(10px); } 
-    to { opacity: 1; transform: translateY(0); } 
-  }
-
-  .card {
-    background-color: var(--card-bg) !important;
-    border: 1px solid var(--card-brd);
-    border-radius: 24px;
-    padding: 30px 24px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-    width: 100%;
-    text-align: center;
-  }
-
-  .kicker { 
-    font-size: 11px; 
-    letter-spacing: 3px; 
-    text-transform: uppercase; 
-    color: var(--gold) !important; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    margin-bottom: 12px; 
-  }
-
-  h1 { 
-    font-size: clamp(24px, 6vw, 30px); 
-    font-weight: 400; 
-    line-height: 1.3; 
-    color: var(--ink) !important; 
-    margin-bottom: 12px; 
-  }
-  
-  h1 em { 
-    font-style: italic; 
-    color: var(--gold-soft) !important; 
-  }
-
-  .sub { 
-    font-size: 14px; 
-    color: var(--ink-soft) !important; 
-    line-height: 1.5; 
-    margin-bottom: 20px; 
-    font-family: system-ui, -apple-system, sans-serif; 
-  }
-
-  .note { 
-    font-family: system-ui, -apple-system, sans-serif; 
-    font-size: 14px; 
-    line-height: 1.6; 
-    color: var(--ink) !important; 
-    margin-bottom: 12px; 
-  }
-  
-  .note.soft { 
-    color: var(--ink-soft) !important; 
-  }
-
-  /* Карточки косяков */
-  .faults { 
-    display: flex; 
-    flex-direction: column; 
-    gap: 10px; 
-    margin: 15px 0; 
-  }
-  
-  .fault { 
-    display: flex; 
-    gap: 12px; 
-    align-items: center; 
-    padding: 14px; 
-    background-color: var(--card-bg-light) !important; 
-    border: 1px solid var(--card-brd); 
-    border-radius: 16px; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    font-size: 13.5px; 
-    line-height: 1.5; 
-    color: var(--ink-soft) !important; 
-    text-align: left; 
-  }
-  
-  .fault b { 
-    color: var(--ink) !important; 
-    font-weight: 600; 
-  }
-
-  .divider { 
-    display: flex; 
-    align-items: center; 
-    gap: 10px; 
-    margin: 20px 0; 
-    color: var(--gold) !important; 
-    font-size: 12px; 
-  }
-  
-  .divider::before, .divider::after { 
-    content: ''; 
-    flex: 1; 
-    height: 1px; 
-    background: var(--card-brd); 
-  }
-
-  /* Кнопки */
-  .btn { 
-    display: block; 
-    width: 100%; 
-    padding: 16px; 
-    margin-top: 14px; 
-    border: none; 
-    border-radius: 14px; 
-    background: var(--gold) !important; 
-    color: #1a1408 !important; 
-    font-size: 16px; 
-    font-weight: 700; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    cursor: pointer; 
-    transition: transform 0.1s; 
-    text-align: center; 
-  }
-  
-  .btn:active { transform: scale(0.98); }
-  .btn:disabled { opacity: 0.4; background: #5a4a20 !important; color: #888 !important; }
-  
-  .btn.ghost { 
-    background: transparent !important; 
-    color: var(--ink-soft) !important; 
-    border: 1px solid var(--card-brd); 
-    font-weight: 500; 
-    font-size: 14px; 
-    margin-top: 10px; 
-  }
-  
-  .btn.ghost:active { background: var(--card-bg-light) !important; }
-
-  /* Сетка обещаний */
-  .fix-grid { 
-    display: grid; 
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 8px; 
-    margin: 16px 0; 
-  }
-  
-  .fix-card { 
-    padding: 16px 6px; 
-    background-color: var(--card-bg-light) !important; 
-    border: 1px solid var(--card-brd); 
-    border-radius: 16px; 
-    cursor: pointer; 
-    transition: background 0.2s; 
-    text-align: center;
-    position: relative;
-  }
-  
-  .fix-card .fix-ico { font-size: 28px; display: block; margin-bottom: 6px; }
-  .fix-card .fix-label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; color: var(--ink-soft) !important; line-height: 1.2; }
-  
-  .fix-card.done { 
-    background-color: #2a3a5e !important; 
-    border-color: var(--gold); 
-  }
-  
-  .fix-card.done .fix-label { color: var(--gold-soft) !important; }
-  .fix-card.done::after { content: '✓'; position: absolute; top: 8px; right: 10px; font-size: 14px; color: var(--gold) !important; font-weight: bold; }
-
-  .fix-message { 
-    min-height: 50px; 
-    margin-top: 12px; 
-    padding: 14px; 
-    background-color: var(--card-bg-light) !important; 
-    border-left: 3px solid var(--gold); 
-    border-radius: 10px; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    font-size: 13.5px; 
-    line-height: 1.5; 
-    color: var(--gold-soft) !important; 
-    opacity: 0; 
-    transform: translateY(5px); 
-    transition: all 0.3s; 
-    text-align: left;
-  }
-  
-  .fix-message.show { opacity: 1; transform: translateY(0); }
-
-  /* Прогресс-бар */
-  .progress { 
-    display: flex; 
-    justify-content: center; 
-    gap: 6px; 
-    margin-top: 20px; 
-  }
-  
-  .progress i { 
-    width: 6px; 
-    height: 6px; 
-    border-radius: 50%; 
-    background: var(--card-brd); 
-  }
-  
-  .progress i.on { 
-    background: var(--gold) !important; 
-    transform: scale(1.3); 
-  }
-
-  /* Букет по центру */
-  .bouquet-stage { 
-    position: relative; 
-    height: 280px; 
-    margin: 10px auto; 
-    width: 100%; 
-    max-width: 300px; 
-  }
-
-  /* Игры */
-  .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
-  .game-card { padding: 16px 10px; background-color: var(--card-bg-light) !important; border: 1px solid var(--card-brd); border-radius: 16px; cursor: pointer; text-align: center; }
-  .game-card .g-ico { font-size: 32px; display: block; margin-bottom: 8px; }
-  .game-card .g-name { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; color: var(--ink) !important; }
-  .game-card .g-desc { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; color: var(--ink-soft) !important; margin-top: 4px; }
-
-  .ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 260px; margin: 10px auto; }
-  .ttt-cell { aspect-ratio: 1; background-color: var(--card-bg-light) !important; border: 2px solid var(--card-brd); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; cursor: pointer; }
-  .ttt-cell.win { background-color: #3a4a7e !important; border-color: var(--gold); }
-  .ttt-status { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 15px; color: var(--gold-soft) !important; margin: 10px 0; }
-
-  /* ── ИСПРАВЛЕННЫЕ ПАРЫ ── */
-  .mem-grid { 
-    display: grid; 
-    grid-template-columns: repeat(4, 1fr); 
-    gap: 8px; 
-    max-width: 260px; 
-    margin: 14px auto; 
-  }
-  .mem-card { 
-    aspect-ratio: 1; 
-    background-color: var(--card-bg-light) !important; 
-    border: 1px solid var(--card-brd); 
-    border-radius: 10px; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    font-size: 26px; 
-    cursor: pointer; 
-    transition: transform 0.2s, background 0.2s; 
-    position: relative;
-  }
-  /* Скрываем эмодзи, пока карта не перевернута */
-  .mem-card span {
-    opacity: 0;
-    transform: scale(0.5);
-    transition: all 0.2s;
-  }
-  /* Открытая карта: белый фон и видимая эмодзи */
-  .mem-card.flipped { 
-    background-color: #fff !important; 
-    border-color: #fff;
-  }
-  .mem-card.flipped span {
-    opacity: 1;
-    transform: scale(1);
-  }
-  /* Найденная пара: затухает */
-  .mem-card.matched { 
-    background-color: #2a3a5e !important; 
-    border-color: var(--gold);
-    opacity: 0.7; 
-    cursor: default; 
-  }
-  .mem-card.matched span {
-    opacity: 0.5;
-  }
-
-  .react-stage { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; background-color: var(--card-bg-light) !important; border: 1px solid var(--card-brd); border-radius: 16px; margin: 14px 0; }
-  .react-stage.ready { background-color: #1a3a2e !important; border-color: #7ed9a0; }
-  .react-big { font-size: 22px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; color: var(--ink) !important; text-align: center; }
-  .react-btn { padding: 18px 36px; border-radius: 12px; border: none; background: var(--gold) !important; color: #1a1408 !important; font-size: 18px; font-weight: 800; font-family: system-ui, -apple-system, sans-serif; cursor: pointer; }
-  .react-msg { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--ink-soft) !important; text-align: center; }
-
-  .rps-battle { display: flex; justify-content: space-around; align-items: center; width: 100%; margin-bottom: 10px; }
-  .rps-hand { font-size: 48px; min-height: 56px; display: flex; align-items: center; justify-content: center; }
-  .rps-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
-  .rps-choose { padding: 14px 8px; border-radius: 12px; background-color: var(--card-bg-light) !important; border: 1px solid var(--card-brd); font-size: 28px; cursor: pointer; }
-  .rps-result { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; color: var(--gold-soft) !important; text-align: center; margin: 10px 0; }
-
-  .turn-banner { text-align: center; padding: 10px; background-color: #2a3a5e !important; border-radius: 10px; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; color: var(--ink) !important; margin-bottom: 12px; }
-
-  .proposal { text-align: center; padding: 24px 16px; background-color: var(--card-bg-light) !important; border: 1px solid var(--gold); border-radius: 20px; margin: 16px 0; }
-  .proposal .big { font-size: 40px; display: block; margin-bottom: 10px; }
-  .proposal h2 { font-size: 18px; font-weight: 400; color: var(--ink) !important; margin-bottom: 12px; line-height: 1.4; }
-  .proposal p { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--ink-soft) !important; line-height: 1.6; }
-  .choice-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-</style>
-</head>
-<body>
-
-<!-- ЭКРАН 1 -->
-<div class="screen active" id="s1">
-  <div class="card">
-    <div class="kicker">2 года 6 месяцев · только для Киры</div>
-    <h1>Кира, мне очень <em>стыдно</em>.</h1>
-    <p class="sub">Не хочу оправдываться. Хочу сказать как есть — и попробовать всё исправить.</p>
-    <div class="note">Я знаю, что вчера был не прав. И сегодня тоже. Ты обиделась — и я это заслужил. Вот три вещи, за которые мне правда стыдно:</div>
-    
-    <div class="faults">
-      <div class="fault"><span class="ico">👂</span><span><b>Я тебя не слушал.</b> Ты говорила — а я был в своих мыслях.</span></div>
-      <div class="fault"><span class="ico">🧥</span><span><b>Без шапки и в осенней куртке зимой.</b> Ты переживала, а я отмахнулся.</span></div>
-      <div class="fault"><span class="ico">🥙</span><span><b>Не купил додстер и бабл ти.</b> Ты просила — а я забыл.</span></div>
-    </div>
-
-    <div class="divider">✦</div>
-    <div class="note soft">Я не прошу забыть это сразу. Просто дай мне шанс показать, что я услышал.</div>
-    <button class="btn" onclick="go(2)">Я хочу исправить →</button>
-    <button class="btn ghost" onclick="go(5)">сразу к главному</button>
-    <div class="progress"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  </div>
-</div>
-
-<!-- ЭКРАН 2 -->
-<div class="screen" id="s2">
-  <div class="card">
-    <div class="kicker">шаг второй · по делу</div>
-    <h1>Не словами, а <em>делами</em></h1>
-    <p class="sub">Нажми на каждую карточку — это то, что я реально сделаю.</p>
-    
-    <div class="fix-grid" id="fixGrid">
-      <div class="fix-card" data-fix="listen"><span class="fix-ico">👂</span><span class="fix-label">Буду<br>слушать</span></div>
-      <div class="fix-card" data-fix="warm"><span class="fix-ico">🧣</span><span class="fix-label">Оденусь<br>тепло</span></div>
-      <div class="fix-card" data-fix="food"><span class="fix-ico">🥙</span><span class="fix-label">Додстер<br>и бабл ти</span></div>
-    </div>
-    
-    <div class="fix-message" id="fixMsg">Коснись карточки — там моё обещание.</div>
-    <div class="divider">✦</div>
-    <div class="note soft">Это то, что я буду делать дальше — потому что ты важнее моего упрямства.</div>
-    
-    <button class="btn" id="fixNext" onclick="go(3)" disabled>Открой все три →</button>
-    <button class="btn ghost" onclick="go(5)">пропустить</button>
-    <div class="progress"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
-  </div>
-</div>
-
-<!-- ЭКРАН 3 -->
-<div class="screen" id="s3">
-  <div class="card">
-    <div class="kicker">2 года 6 месяцев · 913 дней</div>
-    <h1>Ты — <em>не «просто»</em>.</h1>
-    <p class="sub">За это время было всякое. Но я ни разу не пожалел, что выбрал тебя.</p>
-    <div class="note">2,5 года — это не «привычка». Это сотни разговоров до утра, твои любимые шутки, которые я выучил наизусть. Я всё это люблю. Даже когда ты обижаешься — я люблю тебя ещё сильнее и хочу быть лучше.</div>
-    <div class="note soft">Я не идеальный. Но я твой. И я готов расти — ради нас.</div>
-    <div class="divider">✦</div>
-    <button class="btn" onclick="go(4)">Дальше →</button>
-    <button class="btn ghost" onclick="go(5)">к главному</button>
-    <div class="progress"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  </div>
-</div>
-
-<!-- ЭКРАН 4 -->
-<div class="screen" id="s4">
-  <div class="card">
-    <div class="kicker">маленький жест</div>
-    <h1>Букет, который <em>говорит</em></h1>
-    <p class="sub">Каждый цветок — то, что я хочу тебе сказать. Коснись каждого 💐</p>
-    <div class="bouquet-stage" id="bouquetStage"></div>
-    <div class="fix-message show" id="bouquetMsg" style="opacity:1;transform:none;">Коснись цветка — там послание ✨</div>
-    <button class="btn" id="bouquetNext" onclick="go(5)" disabled>Дальше →</button>
-    <button class="btn ghost" onclick="go(5)">пропустить</button>
-    <div class="progress"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
-  </div>
-</div>
-
-<!-- ЭКРАН 5 -->
-<div class="screen" id="s5">
-  <div class="card">
-    <div class="kicker">и теперь — главное</div>
-    <div class="proposal">
-      <span class="big">💙</span>
-      <h2>Кира, я не прошу забыть всё сразу.<br>Я прошу <em>дать мне шанс</em>.</h2>
-      <p>Давай просто проведём время вместе — как ты захочешь. Ты выбираешь игру, я иду за тобой.</p>
-    </div>
-    <div class="choice-row">
-      <button class="btn" onclick="accepted()">💙 Хорошо. Давай попробуем</button>
-      <button class="btn ghost" onclick="needTime()">мне нужно время…</button>
-    </div>
-    <div class="progress"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
-  </div>
-</div>
-
-<!-- ЭКРАН 6 (ИГРЫ) -->
-<div class="screen" id="s6">
-  <div class="card">
-    <div class="kicker">комната для двоих · открыта</div>
-    <h1>Поиграем <em>вместе</em>?</h1>
-    <p class="sub">Один телефон на двоих. Проходите по очереди — тут всё по-честному 💙</p>
-    <div class="games-grid" id="gamesGrid">
-      <div class="game-card" onclick="openGame('ttt')"><span class="g-ico">⭕</span><span class="g-name">Крестики-нолики</span><span class="g-desc">пони против пони</span></div>
-      <div class="game-card" onclick="openGame('mem')"><span class="g-ico">🍔</span><span class="g-name">Вкусные пары</span><span class="g-desc">найди еду вместе</span></div>
-      <div class="game-card" onclick="openGame('react')"><span class="g-ico">⚡</span><span class="g-name">Кто быстрее</span><span class="g-desc">тест на реакцию</span></div>
-      <div class="game-card" onclick="openGame('rps')"><span class="g-ico">✊</span><span class="g-name">КНБ</span><span class="g-desc">камень-ножницы-бумага</span></div>
-    </div>
-    <div id="gameArea"></div>
-    <button class="btn ghost" onclick="go(5)" style="margin-top:20px;">← назад к главному</button>
-    <div class="progress"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
-  </div>
-</div>
-
-<!-- ЭКРАН 7 -->
-<div class="screen" id="s7">
-  <div class="card">
-    <div class="kicker">спасибо</div>
-    <h1>Ты <em>лучшая</em>.</h1>
-    <p class="sub">Спасибо, что дала шанс. Я не подведу.</p>
-    <div class="note">Выбирай, во что играем. Я в деле. 💙</div>
-    <div class="divider">✦</div>
-    <div class="note soft">И не забудь: я всё ещё должен тебе додстер и бабл ти. Это уже не обсуждается 😌</div>
-    <button class="btn" onclick="go(6)" style="margin-top:10px;">🎮 Открыть комнату игр</button>
-    <button class="btn ghost" onclick="location.reload()">пройти заново</button>
-    <div class="progress"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
-  </div>
-</div>
-
+html,body{margin:0;height:100%;overflow:hidden;background:#1a1030;font-family:Impact,Arial Black,sans-serif;color:#fff}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top,0) 0 0 0}
+.p{position:absolute;text-shadow:0 2px 8px #000;letter-spacing:1px}
+#fl{left:18px;top:14px;font-size:26px;color:#ff7ac8}
+#am{right:18px;bottom:16px;font-size:30px}
+#sp{right:18px;bottom:60px;font-size:22px;color:#7ff}
+#pr{left:50%;bottom:90px;transform:translateX(-50%);font-size:22px;color:#ffe27a}
+#ms{left:50%;top:70px;transform:translateX(-50%);font-size:24px;color:#fff;opacity:0;transition:opacity .4s;text-align:center}
+#cr{left:50%;top:50%;width:8px;height:8px;margin:-4px;border:2px solid #fff;border-radius:50%;opacity:.8}
+#mm{position:absolute;left:14px;bottom:14px;border:3px solid #ff7ac8;border-radius:50%;width:150px;height:150px;background:#0008}
+#ov{position:fixed;inset:0;background:linear-gradient(#2a1a6a,#ff6fae 70%,#ffb26b);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+#ov h1{font-size:clamp(34px,8vw,92px);line-height:.95;margin:0;background:linear-gradient(#fff,#ff8bd0);-webkit-background-clip:text;color:transparent;letter-spacing:4px}
+#ov p{font-family:Arial,sans-serif;font-size:17px;line-height:1.7;max-width:520px;padding:0 16px}
+#ov b{background:#0006;padding:2px 8px;border-radius:5px}
+html,body{touch-action:none;user-select:none;-webkit-user-select:none}
+.tb{display:none}body.t .tb{display:flex}
+#cs{position:fixed;inset:0;display:none;pointer-events:none;z-index:6}#cs.on{display:block}.bar{position:absolute;left:0;right:0;height:12vh;background:#000}.bar.t{top:0}.bar.b{bottom:0}
+#sub{position:absolute;left:8%;right:8%;bottom:15vh;text-align:center;font-family:Arial,sans-serif;font-size:clamp(15px,2.4vw,24px);text-shadow:0 2px 6px #000;line-height:1.4}#skp{position:absolute;right:14px;bottom:3vh;font-size:13px;opacity:.7;font-family:Arial,sans-serif;pointer-events:auto}
+body.cs #hud{display:none!important}body.t:not(.us) #bf,body.t:not(.us) #bR{display:none!important}body.t:not(.uc) #bE{display:none!important}
+#st{font-size:26px;letter-spacing:6px;margin:14px 0;animation:bl 1s infinite alternate;color:#ffe27a;text-shadow:0 3px 0 #a0306a}@keyframes bl{to{opacity:.3}}
+#mo{right:18px;top:12px;font-size:28px;color:#9fe870}#mi{left:18px;top:84px;font-size:17px;color:#ffe27a;max-width:46vw;line-height:1.3}body.t #mo{top:150px;font-size:22px}
+#hud::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#2a0a3a77 100%);pointer-events:none}
+body.t #jz{position:absolute;left:0;bottom:0;width:50%;height:65%;pointer-events:auto;touch-action:none;z-index:1}
+body.t #lz{position:absolute;right:0;top:0;width:50%;height:100%;pointer-events:auto;touch-action:none;z-index:1}
+#jb{position:absolute;display:none;left:34px;bottom:34px;width:130px;height:130px;border-radius:50%;background:#ffffff26;border:3px solid #fff8;pointer-events:none;z-index:2;box-sizing:border-box}body.t:not(.car) #jb{display:block}body.car #jz{display:none!important}
+#jk{position:absolute;left:32px;top:32px;width:56px;height:56px;border-radius:50%;background:#ffffffcc;box-shadow:0 2px 10px #0008}
+.bt{position:absolute;pointer-events:auto;touch-action:none;z-index:5;width:76px;height:76px;border-radius:50%;background:#ff4fa077;border:3px solid #fff9;align-items:center;justify-content:center;font-size:30px;box-sizing:border-box}
+#bf{right:max(22px,env(safe-area-inset-right));bottom:28px;width:96px;height:96px;font-size:40px}
+#bR{right:136px;bottom:22px;width:60px;height:60px;font-size:26px}
+#bE{right:34px;bottom:140px}
+#bH{right:max(22px,env(safe-area-inset-right));bottom:28px;font-size:14px}
+body.car .wb{display:none!important}body:not(.car) .cb{display:none!important}
+body.t #mm{left:auto;right:12px;top:10px;bottom:auto;width:105px;height:105px}
+body.t #am{right:auto;left:18px;top:50px;bottom:auto;font-size:20px}
+body.t #sp{right:18px;bottom:auto;top:125px;font-size:18px}
+body.t #cr{display:none}
+#bL,#bRt,#bG,#bB{width:92px;height:92px;font-size:34px}
+#bL{left:max(24px,env(safe-area-inset-left));bottom:34px}#bRt{left:136px;bottom:34px}
+#bG{right:34px;bottom:150px;background:#30e07088}#bB{right:34px;bottom:40px;background:#ff304088}
+#bH{right:150px;bottom:40px}body.car #bE{right:150px;bottom:150px}
+#bL,#bRt,#bG,#bB,#bH{user-select:none}
+</style></head><body>
+<div id="hud" class="p" style="display:none">
+<div class="p" id="fl">🌸 0 / 0</div><div class="p" id="sp"></div><div class="p" id="mo"></div><div class="p" id="mi"></div><div class="p" id="am"></div>
+<div class="p" id="pr"></div><div class="p" id="ms"></div><div class="p" id="cr"></div>
+<canvas id="mm" width="150" height="150"></canvas>
+<div id="jz" class="tb"></div><div id="lz" class="tb"></div><div id="jb"><div id="jk"></div></div>
+<div class="tb bt wb" id="bf"><i class="fa-solid fa-gun"></i></div><div class="tb bt wb" id="bR"><i class="fa-solid fa-rotate"></i></div><div class="tb bt" id="bE"><i class="fa-solid fa-car"></i></div><div class="tb bt cb" id="bL"><i class="fa-solid fa-chevron-left"></i></div><div class="tb bt cb" id="bRt"><i class="fa-solid fa-chevron-right"></i></div><div class="tb bt cb" id="bG"><i class="fa-solid fa-chevron-up"></i></div><div class="tb bt cb" id="bB"><i class="fa-solid fa-chevron-down"></i></div><div class="tb bt cb" id="bH">СТОП</div></div>
+<div id="cs"><div class="bar t"></div><div class="bar b"></div><div id="sub"></div><div id="skp">ENTER — пропустить</div></div>
+<div id="ov"><h1>GRAND<br>KIRA AUTO</h1><div id="st">&#9654; START GAME</div><p>Кликни, чтобы играть<br><br><b>WASD</b> ходьба &nbsp;<b>Shift</b> бег &nbsp;<b>Мышь</b> камера<br><b>ЛКМ</b> стрельба &nbsp;<b>R</b> перезарядка<br><b>F</b> сесть / выйти из машины &nbsp;<b>Пробел</b> ручник<br><br>Собери все цветы 🌸 и покатайся по городу. За краем карты — океан.</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* НАВИГАЦИЯ */
-function go(n) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('s'+n).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (n === 4) initBouquet();
-  if (n === 5) burstHearts();
-  if (n === 6) { document.getElementById('gameArea').innerHTML = ''; }
+const T=THREE,R=Math.random,PI=Math.PI;
+const renderer=new T.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.prepend(renderer.domElement);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(65,innerWidth/innerHeight,.1,1600);
+scene.fog=new T.Fog(0xf5a27c,90,560);
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+
+// ---------- textures ----------
+function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
+function noise(x,w,h,n,a){for(let i=0;i<n;i++){const v=R()*255|0;x.fillStyle=`rgba(${v},${v},${v},${a})`;x.fillRect(R()*w,R()*h,2,2)}}
+const asphalt=tex(128,256,(x,w,h)=>{x.fillStyle='#35353b';x.fillRect(0,0,w,h);noise(x,w,h,2500,.12);
+ x.fillStyle='#ffd23c';x.fillRect(w/2-2,0,4,h/2);x.fillStyle='#ddd';x.fillRect(5,0,3,h);x.fillRect(w-8,0,3,h)},1,400/16);
+const concrete=tex(128,128,(x,w,h)=>{x.fillStyle='#bdb7b0';x.fillRect(0,0,w,h);noise(x,w,h,1500,.1);x.strokeStyle='#8a847d';x.strokeRect(0,0,w,h)},14,14);
+const grassT=tex(128,128,(x,w,h)=>{x.fillStyle='#3f9440';x.fillRect(0,0,w,h);for(let i=0;i<1500;i++){x.fillStyle=`hsl(${95+R()*30},50%,${25+R()*20}%)`;x.fillRect(R()*w,R()*h,1,4)}},14,14);
+const sandT=tex(128,128,(x,w,h)=>{x.fillStyle='#ecd9a2';x.fillRect(0,0,w,h);noise(x,w,h,2500,.1)},40,40);
+function winTex(wall,glass){const lit=[];
+ const m=tex(256,256,(x,w,h)=>{x.fillStyle=wall;x.fillRect(0,0,w,h);for(let i=0;i<8;i++)for(let j=0;j<8;j++){const l=R()<.35;lit.push(l);x.fillStyle=l?'#ffe9a8':glass;x.fillRect(i*32+6,j*32+7,20,18)}});
+ let k=0;const e=tex(256,256,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);for(let i=0;i<8;i++)for(let j=0;j<8;j++){if(lit[k++]){x.fillStyle='#fff';x.fillRect(i*32+6,j*32+7,20,18)}}});return[m,e]}
+const sets=[winTex('#8fa4c4','#1c2c4a'),winTex('#d9b8a0','#3a2a40'),winTex('#c98ac0','#2a2050'),winTex('#9fd0c8','#14384a')];
+const roofM=new T.MeshLambertMaterial({color:0x55555e});
+
+// ---------- sky ----------
+const sky=new T.Group();scene.add(sky);
+const skyT=tex(8,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#241a6e');g.addColorStop(.25,'#8a4aa8');g.addColorStop(.42,'#ff7fa8');g.addColorStop(.5,'#ffc38a');g.addColorStop(1,'#ffc38a');x.fillStyle=g;x.fillRect(0,0,w,h)});
+sky.add(new T.Mesh(new T.SphereGeometry(1000,24,16),new T.MeshBasicMaterial({map:skyT,side:T.BackSide,fog:false,depthWrite:false})));
+const sunT=tex(128,128,(x)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.25,'#fff2b0');g.addColorStop(.5,'rgba(255,150,100,.5)');g.addColorStop(1,'rgba(255,100,150,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+const sun=new T.Sprite(new T.SpriteMaterial({map:sunT,fog:false,depthWrite:false}));sun.scale.set(420,420,1);sun.position.set(-450,150,-800);sky.add(sun);
+scene.add(new T.HemisphereLight(0xffd0b0,0x5a4a8a,.95));
+const dl=new T.DirectionalLight(0xffb27a,1);dl.position.set(-300,150,-400);scene.add(dl);
+
+// ---------- world ----------
+const LIM=192,boxes=[],flowers=[],cars=[];
+const ocean=new T.Mesh(new T.PlaneGeometry(4000,4000),new T.MeshPhongMaterial({color:0x14b8d0,shininess:90,specular:0xffc0a0}));
+ocean.rotation.x=-PI/2;ocean.position.y=-.6;scene.add(ocean);
+const isl=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshLambertMaterial({map:sandT}));isl.rotation.x=-PI/2;scene.add(isl);
+const roadM=new T.MeshLambertMaterial({map:asphalt}),roadG=new T.PlaneGeometry(14,400);
+for(const v of[-175,-105,-35,35,105,175]){
+ const a=new T.Mesh(roadG,roadM);a.rotation.x=-PI/2;a.position.set(v,.02,0);scene.add(a);
+ const g=new T.Group(),b=new T.Mesh(roadG,roadM);b.rotation.x=-PI/2;g.add(b);g.rotation.y=PI/2;g.position.set(0,.03,v);scene.add(g)}
+const slabG=new T.BoxGeometry(56,.3,56),slabM=new T.MeshLambertMaterial({map:concrete}),parkM=new T.MeshLambertMaterial({map:grassT});
+const trunkG=new T.CylinderGeometry(.2,.32,8,6),trunkM=new T.MeshLambertMaterial({color:0x7a5a3a}),leafG=new T.BoxGeometry(.7,.08,4.2),leafM=new T.MeshLambertMaterial({color:0x1f9a4a});
+function palm(x,z){const g=new T.Group(),t=new T.Mesh(trunkG,trunkM);t.position.y=4;g.add(t);
+ for(let i=0;i<6;i++){const l=new T.Mesh(leafG,leafM);l.position.set(Math.cos(i*PI/3)*1.8,8,Math.sin(i*PI/3)*1.8);l.rotation.y=-i*PI/3;l.rotation.z=0;l.rotation.x=0;l.lookAt(Math.cos(i*PI/3)*4+x,6.8,Math.sin(i*PI/3)*4+z);g.add(l)}
+ g.position.set(x,.3,z);g.rotation.y=R()*6;scene.add(g)}
+const parks=new Set(['2,2','1,3','3,1','1,1','3,3','2,0','2,4','0,2','4,2']);const snowM=new T.MeshLambertMaterial({color:0xeef4fa});
+const fcol=[0xff4fa0,0xffe14d,0xffffff,0xb06bff,0xff6a3d],fH=new T.SphereGeometry(.16,8,6),fS=new T.CylinderGeometry(.02,.02,.5,4),fSM=new T.MeshLambertMaterial({color:0x2c8a3a});
+function flower(x,z){const g=new T.Group(),s=new T.Mesh(fS,fSM);s.position.y=.25;const h=new T.Mesh(fH,new T.MeshLambertMaterial({color:fcol[R()*5|0],emissive:0x331122}));h.position.y=.55;g.add(s,h);g.position.set(x,.3,z);scene.add(g);flowers.push({g,h,x,z})}
+for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+ const cx=-140+i*70,cz=-140+j*70,park=parks.has(i+','+j);if(Math.hypot(cx,cz)>190)continue;
+ const s=new T.Mesh(slabG,park?(j==0?snowM:parkM):slabM);s.position.set(cx,.15,cz);scene.add(s);
+ for(const[sx,sz]of[[1,1],[1,-1],[-1,1],[-1,-1]])if(R()<.6)palm(cx+sx*26,cz+sz*26);
+ if(park){for(let k=0;k<5;k++)(j==0?pine:palm)(cx+(R()-.5)*44,cz+(R()-.5)*44);for(let k=0;k<14;k++)flower(cx+(R()-.5)*50,cz+(R()-.5)*50)}
+ else{
+  for(const[ox,oz]of[[-14,-14],[14,-14],[-14,14],[14,14]]){
+   if(R()<.12)continue;const h=14+R()*R()*90,set=sets[R()*4|0],m=set[0].clone(),e=set[1].clone();
+   m.repeat.set(1,Math.max(1,h/20));e.repeat.copy(m.repeat);m.needsUpdate=e.needsUpdate=true;
+   const sm=new T.MeshLambertMaterial({map:m,emissive:0xffd890,emissiveMap:e,emissiveIntensity:.8});
+   const b=new T.Mesh(new T.BoxGeometry(20,h,20),[sm,sm,roofM,roofM,sm,sm]);b.position.set(cx+ox,h/2+.3,cz+oz);scene.add(b);
+   boxes.push({x0:cx+ox-10,x1:cx+ox+10,z0:cz+oz-10,z1:cz+oz+10,h:h+.3,c:set[0]===sets[0][0]?'#6a7ab0':'#a05a98'})}
+  for(let k=0;k<7;k++){const side=R()<.5,p=(R()-.5)*54,q=(R()<.5?-1:1)*(25.5+R()*2);flower(cx+(side?p:q),cz+(side?q:p))}}
 }
+// walls (map border)
+const wallM=new T.MeshBasicMaterial({color:0xff4fa0,transparent:true,opacity:0,side:T.DoubleSide,fog:false});
+for(const[x,z,r]of[[0,LIM+8,0],[0,-LIM-8,0],[LIM+8,0,PI/2],[-LIM-8,0,PI/2]]){const w=new T.Mesh(new T.PlaneGeometry(2*LIM+16,40),wallM);w.position.set(x,20,z);w.rotation.y=r;scene.add(w)}
 
-/* СЕРДЕЧКИ */
-function spawnHeart() {
-  const el = document.createElement('div');
-  el.className = 'heart-particle';
-  el.textContent = ['💙','🤍','💛','💐'][Math.floor(Math.random()*4)];
-  el.style.cssText = `position:fixed;left:${Math.random()*80+10}vw;top:${Math.random()*40+50}vh;font-size:${14+Math.random()*14}px;pointer-events:none;z-index:50;animation:floatUp 2s ease-out forwards;`;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2000);
-}
-function burstHearts() { for (let i=0;i<8;i++) setTimeout(spawnHeart, i*150); }
+// ---------- girl ----------
+const SKIN=0xe3a98a,mat=c=>new T.MeshLambertMaterial({color:c});
+const girl=new T.Group(),body=new T.Group();girl.add(body);
+function part(g,geo,c,x,y,z){const m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);g.add(m);return m}
+const legs=[-1,1].map(s=>{const l=new T.Group();l.position.set(s*.11,.95,0);
+ part(l,new T.CylinderGeometry(.075,.06,.7,8),SKIN,0,-.55,0);part(l,new T.CylinderGeometry(.105,.1,.26,8),0x0c0c0e,0,-.13,0);
+ part(l,new T.BoxGeometry(.12,.08,.22),0xf2f2f2,0,-.93,.04);body.add(l);return l});
+part(body,new T.BoxGeometry(.46,.16,.28),0x0c0c0e,0,.98,0);          // шорты
+part(body,new T.BoxGeometry(.38,.1,.22),SKIN,0,1.1,0);                // живот
+part(body,new T.BoxGeometry(.4,.4,.24),0xf4f4f4,0,1.35,0);            // тесная футболка
+part(body,new T.BoxGeometry(.2,.1,.12),0xf4f4f4,0,1.42,.1);
+part(body,new T.CylinderGeometry(.045,.045,.12,8),SKIN,0,1.6,0);
+part(body,new T.SphereGeometry(.13,16,12),SKIN,0,1.73,0);
+const hair=part(body,new T.SphereGeometry(.145,16,12),0x120a08,0,1.76,-.02);hair.scale.set(1,.95,1.05);
+part(body,new T.BoxGeometry(.22,.5,.1),0x120a08,0,1.5,-.15);
+part(body,new T.SphereGeometry(.018,6,6),0x1a0e0a,-.045,1.74,.12);part(body,new T.SphereGeometry(.018,6,6),0x1a0e0a,.045,1.74,.12);part(body,new T.BoxGeometry(.05,.012,.02),0xc4284a,0,1.68,.125);part(body,new T.BoxGeometry(.26,.06,.06),0x120a08,0,1.82,.09);part(body,new T.BoxGeometry(.48,.03,.3),0x3a2a1a,0,1.06,0);part(body,new T.BoxGeometry(.07,.04,.02),0xffd23c,0,1.06,.15);part(body,new T.CylinderGeometry(.11,.09,.1,10),0x120a08,0,1.9,-.14);part(body,new T.TorusGeometry(.12,.008,6,16),0xffd23c,0,1.58,.03).rotation.x=PI/2;
+const armL=new T.Group();armL.position.set(-.26,1.5,0);part(armL,new T.CylinderGeometry(.04,.035,.55,8),SKIN,0,-.27,0);body.add(armL);
+const armR=new T.Group();armR.position.set(.26,1.5,0);part(armR,new T.CylinderGeometry(.04,.035,.55,8),SKIN,0,-.27,0);
+part(armR,new T.BoxGeometry(.05,.2,.08),0x222228,0,-.66,0);part(armR,new T.BoxGeometry(.045,.07,.06),0x222228,0,-.58,.05);
+const muzzle=new T.Object3D();muzzle.position.set(0,-.78,0);armR.add(muzzle);
+const flash=part(armR,new T.SphereGeometry(.09,6,6),0xffe070,0,-.82,0);flash.material.fog=false;flash.visible=false;armR.rotation.x=-1.45;body.add(armR);
+scene.add(girl);
 
-/* ОБЕЩАНИЯ */
-const FIX_MESSAGES = {
-  listen: '👂 Обещаю: когда ты говоришь — я кладу телефон, смотрю тебе в глаза и слушаю.',
-  warm: '🧣 Обещаю: шапка, тёплая куртка, шарф. Я берегу себя для тебя — и для нас.',
-  food: '🥙 Обещаю: додстер и бабл ти — уже в списке. Ты только скажи какой вкус бабл ти.'
-};
-let fixedCount = 0;
-const fixedSet = new Set();
-document.querySelectorAll('.fix-card').forEach(card => {
-  card.addEventListener('click', () => {
-    const key = card.dataset.fix;
-    if (fixedSet.has(key)) return;
-    fixedSet.add(key); fixedCount++;
-    card.classList.add('done');
-    const msg = document.getElementById('fixMsg');
-    msg.textContent = FIX_MESSAGES[key];
-    msg.classList.remove('show'); void msg.offsetWidth; msg.classList.add('show');
-    spawnHeart();
-    if (fixedCount === 3) {
-      const btn = document.getElementById('fixNext');
-      btn.disabled = false;
-      btn.textContent = 'Все три — приняты. Дальше →';
-    }
-  });
-});
+// ---------- cars ----------
+function makeCar(x,z,h,c){const g=new T.Group();
+ part(g,new T.BoxGeometry(2,.7,4.4),c,0,.7,0);part(g,new T.BoxGeometry(1.7,.6,2.1),0x15202c,0,1.3,-.2);
+ for(const[a,b]of[[-1,1.4],[1,1.4],[-1,-1.4],[1,-1.4]]){const w=part(g,new T.CylinderGeometry(.42,.42,.3,12),0x111111,a*1.05,.42,b);w.rotation.z=PI/2}
+ for(const s of[-.7,.7]){part(g,new T.BoxGeometry(.5,.2,.1),0xfff2b0,s,.8,2.2).material.fog=false;part(g,new T.BoxGeometry(.5,.18,.1),0xff2030,s,.8,-2.2)}
+ scene.add(g);const o={g,x,z,h,speed:0};cars.push(o);return o}
+[[35,2,0,0xff3f8e],[-35,-40,PI,0x2fd0ff],[105,60,0,0xffd23c],[-105,-90,0,0x8a5cff],[-60,35,PI/2,0xffffff],[60,-35,-PI/2,0x30e070],[0,105,PI/2,0xff7a2f],[-175,50,0,0xe02040],[140,-105,-PI/2,0x111118],[0,-175,PI/2,0xf0a0ff]].forEach(a=>makeCar(...a));
 
-/* БУКЕТ */
-const FLOWERS = [
-  { emoji: '🌹', msg: 'Кира, ты — моё самое тёплое место. Спасибо, что ты рядом.' },
-  { emoji: '🌸', msg: 'Прости, что не слушал. Ты заслуживаешь большего внимания.' },
-  { emoji: '🌷', msg: 'Ты переживала за меня зимой — а я отмахнулся. Больше так не будет.' },
-  { emoji: '🌻', msg: 'Додстер и бабл ти — уже в планах. А ты — в сердце. Всегда.' },
-  { emoji: '🌼', msg: '2,5 года — это только начало. Я хочу ещё много лет с тобой.' },
-  { emoji: '💐', msg: 'Ты — лучшая. Даже когда обижаешься. Особенно когда обижаешься 💙' },
-  { emoji: '🥀', msg: 'Прости, если был резок. Я учусь быть мягче — ради тебя.' }
-];
-let bloomedCount = 0;
-const bloomedSet = new Set();
-function initBouquet() {
-  const stage = document.getElementById('bouquetStage');
-  if (stage.dataset.done) return;
-  stage.dataset.done = '1';
-  stage.innerHTML = '';
-  
-  const vase = document.createElement('div');
-  vase.style.cssText = 'position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100px;height:80px;background-color:#2a3a5e;border-radius:10px 10px 40px 40px;border:1px solid #e8c877;z-index:1;';
-  stage.appendChild(vase);
+// ---------- living city ----------
+const rds=[-175,-105,-35,35,105,175],dummy=new T.Object3D(),peds=[],cg=new T.Group();sky.add(cg);
+const oT=tex(128,128,(x,w,h)=>{x.fillStyle='#16b5cf';x.fillRect(0,0,w,h);for(let i=0;i<260;i++){x.fillStyle='rgba(255,255,255,.14)';x.fillRect(R()*w,R()*h,10+R()*14,2)}},70,70);
+ocean.material.map=oT;ocean.material.color.set(0xffffff);ocean.material.needsUpdate=true;
+function put(im,i,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0){dummy.position.set(x,y,z);dummy.rotation.set(rx,ry,rz);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix)}
+{const PL=[...parks].map(k=>k.split(',').map(Number)),col=new T.Color();
+ // трава
+ const gm=new T.InstancedMesh(new T.ConeGeometry(.07,.75,3),new T.MeshLambertMaterial({side:T.DoubleSide}),PL.length*2200);let n=0;
+ for(const[i,j]of PL)for(let k=0;k<2200;k++){const sy=.5+R()*1.1;put(gm,n,-140+i*70+(R()-.5)*55,.3+.37*sy,-140+j*70+(R()-.5)*55,1,sy,1,(R()-.5)*.5,R()*6,(R()-.5)*.5);gm.setColorAt(n++,j==0?col.setHSL(.58,.15,.82+R()*.14):col.setHSL(.22+R()*.09,.55,.22+R()*.2))}
+ scene.add(gm);
+ // кусты
+ const bm=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshLambertMaterial({color:0x2f8a3c}),PL.length*10);n=0;
+ for(const[i,j]of PL)for(let k=0;k<10;k++)put(bm,n++,-140+i*70+(R()-.5)*50,.9,-140+j*70+(R()-.5)*50,1.2+R(),.9+R()*.5,1.2+R());
+ scene.add(bm);
+ // переходы
+ const cw=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0xe8e8e8}),864);n=0;
+ for(const a of rds)for(const b of rds)for(const s of[[1,0],[-1,0],[0,1],[0,-1]])for(let k=0;k<6;k++){const o=-5.5+k*2.2,h=s[0]!==0;put(cw,n++,a+s[0]*10+(h?0:o),.05,b+s[1]*10+(h?o:0),h?2.6:1,h?1:2.6,1,-PI/2)}
+ scene.add(cw);
+ // фонари
+ const lp=new T.InstancedMesh(new T.CylinderGeometry(.12,.15,9,6),mat(0x2a2a30),50),lh=new T.InstancedMesh(new T.SphereGeometry(.5,8,6),new T.MeshBasicMaterial({color:0xffe6a0,fog:false}),50);n=0;
+ for(let i=0;i<5;i++)for(let j=0;j<5;j++)for(const s of[1,-1]){const x=-140+i*70+s*27.5,z=-140+j*70+s*27.5;put(lp,n,x,4.8,z);put(lh,n++,x,9.4,z)}
+ scene.add(lp,lh);
+ // детали зданий: неоновая вывеска, козырёк, кондиционер, антенна
+ const nb=new T.BoxGeometry(1,1,1),rm=mat(0x77777f),aw=mat(0x20202a),nc=[0xff3fa0,0x3ff0ff,0xffe14d,0xb06bff];
+ for(const b of boxes.slice()){if(b.h<6)continue;const cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2;
+  const a=new T.Mesh(nb,aw);a.scale.set(20.6,.4,20.6);a.position.set(cx,3.6,cz);
+  const s=new T.Mesh(nb,new T.MeshBasicMaterial({color:nc[R()*4|0],fog:false}));s.scale.set(20.3,.45,20.3);s.position.set(cx,5,cz);
+  const c=new T.Mesh(nb,rm);c.scale.set(3+R()*3,2,3+R()*3);c.position.set(cx+(R()-.5)*8,b.h+1,cz+(R()-.5)*8);scene.add(a,s,c);
+  if(b.h>55){const an=new T.Mesh(new T.CylinderGeometry(.1,.1,12,4),rm),lt=new T.Mesh(new T.SphereGeometry(.4,6,6),new T.MeshBasicMaterial({color:0xff2030,fog:false}));an.position.set(cx,b.h+6,cz);lt.position.set(cx,b.h+12,cz);scene.add(an,lt)}}
+ // фонтан
+ const fb=new T.Mesh(new T.CylinderGeometry(6,6.5,1.2,24),mat(0xcfc8c0)),fw=new T.Mesh(new T.CylinderGeometry(5.4,5.4,.2,24),new T.MeshPhongMaterial({color:0x2ad4e8,shininess:100})),sp=new T.Mesh(new T.CylinderGeometry(.3,.5,3,8),mat(0xcfc8c0));
+ fb.position.set(0,.9,0);fw.position.set(0,1.45,0);sp.position.set(0,2.3,0);scene.add(fb,fw,sp);boxes.push({x0:-6.5,x1:6.5,z0:-6.5,z1:6.5,h:2});
+ // облака
+ const cT=tex(128,64,x=>{const g=x.createRadialGradient(64,32,2,64,32,60);g.addColorStop(0,'rgba(255,230,235,.9)');g.addColorStop(1,'rgba(255,200,220,0)');x.fillStyle=g;x.fillRect(0,0,128,64)});
+ for(let i=0;i<16;i++){const q=new T.Sprite(new T.SpriteMaterial({map:cT,fog:false,depthWrite:false,opacity:.75})),a=R()*6.28;q.position.set(Math.cos(a)*800,120+R()*220,Math.sin(a)*800);q.scale.set(260+R()*240,90+R()*60,1);cg.add(q)}
+ // прохожие
+ const sk=[0xe3a98a,0xc68863,0x8d5a3b,0xf1c8a8],cl=[0xff4fa0,0x2fd0ff,0xffd23c,0x8a5cff,0xffffff,0x30e070,0xff7a2f],bg=new T.CylinderGeometry(.22,.2,.65,8),lg=new T.CylinderGeometry(.08,.07,.7,6),hg=new T.SphereGeometry(.14,8,6);
+ for(let i=0;i<110;i++){const g=new T.Group();part(g,bg,cl[R()*7|0],0,1.15,0);part(g,hg,sk[R()*4|0],0,1.62,0);part(g,new T.SphereGeometry(.15,8,6),[0x111111,0x5a3a1a,0xc8a050][R()*3|0],0,1.67,-.02);[-1,1].forEach(s=>part(g,lg,sk[0],s*.3,1.15,0).scale.set(.6,.8,.6));
+  const l=[-1,1].map(s=>{const q=new T.Group();q.position.set(s*.11,.8,0);part(q,lg,[0x222233,0x333355,0x555533][R()*3|0],0,-.4,0);g.add(q);return q});
+  scene.add(g);peds.push({g,l,bx:-140+(R()*5|0)*70,bz:-140+(R()*5|0)*70,t:R()*212,d:R()<.5?1:-1,v:1.3+R()*.7,pn:0,a:0})}
+ // трафик
+ const tc=[0xff3f8e,0x2fd0ff,0xffd23c,0xffffff,0x111118,0xff7a2f,0x8a5cff,0x30e070];
+ for(let i=0;i<40;i++){const c=makeCar(0,0,0,tc[i%8]);Object.assign(c,{ai:1,ax:i%2,ln:rds[R()*6|0],d:R()<.5?1:-1,p:-90+R()*180,v:8+R()*5})}}
+// ---------- coast, houses ----------
+function coastR(a){return 196+10*Math.sin(3*a+1)+6*Math.cos(5*a)}
+const oT2=oT.clone();oT2.needsUpdate=true;
+{const sh=new T.Shape();sh.moveTo(-900,-900);sh.lineTo(900,-900);sh.lineTo(900,900);sh.lineTo(-900,900);sh.lineTo(-900,-900);
+ const hp=new T.Path();for(let i=0;i<=64;i++){const a=i/64*2*PI,r=coastR(a),x=Math.cos(a)*r,y=-Math.sin(a)*r;i?hp.lineTo(x,y):hp.moveTo(x,y)}sh.holes.push(hp);
+ const g=new T.ShapeGeometry(sh),ps=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<ps.count;i++)uv.setXY(i,ps.getX(i)/4000+.5,ps.getY(i)/4000+.5);
+ const wr=new T.Mesh(g,new T.MeshPhongMaterial({map:oT2,shininess:90,specular:0xffc0a0}));wr.rotation.x=-PI/2;wr.position.y=.5;scene.add(wr);
+ const hb=new T.BoxGeometry(1,1,1),hc=[0xf2d7b6,0xe8a0a8,0xa8d8e8,0xf5e6a0,0xc8e0b0,0xffffff],wm=new T.MeshBasicMaterial({color:0xffe9a8,fog:false});
+ for(const k of['1,1','1,3','3,1','3,3'])for(let a=0;a<3;a++)for(let b=0;b<2;b++){const[i,j]=k.split(',').map(Number),x=-140+i*70+(a-1)*17,z=-140+j*70+(b?15:-15),sz=b?1:-1;
+  const w=new T.Mesh(hb,mat(hc[R()*6|0]));w.scale.set(9,5,8);w.position.set(x,2.8,z);
+  const rf=new T.Mesh(new T.ConeGeometry(7,3.2,4),mat(0x9a3a32));rf.rotation.y=PI/4;rf.position.set(x,6.9,z);
+  const dr=new T.Mesh(hb,mat(0x5a3a22));dr.scale.set(1.3,2.4,.2);dr.position.set(x,1.5,z+sz*4.05);scene.add(w,rf,dr);
+  for(const s of[-2.8,2.8]){const q=new T.Mesh(hb,wm);q.scale.set(1.2,1.2,.1);q.position.set(x+s,3,z+sz*4.05);scene.add(q)}
+  boxes.push({x0:x-4.5,x1:x+4.5,z0:z-4,z1:z+4,h:5.3})}}
+// ---------- audio ----------
+let AC,eng,eg,NB,mus=1,stp=0;
+function tone(f,d,ty,v,f2){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
+function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();eng=AC.createOscillator();eng.type='sawtooth';eg=AC.createGain();eg.gain.value=0;eng.connect(eg);eg.connect(AC.destination);eng.start();
+ NB=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(R()*2-1)*Math.pow(1-i/d.length,3);
+ setInterval(()=>{if(!mus)return;const b=[55,55,65,49][(stp>>4)&3];if(stp%8==0)tone(70,.2,'sine',.35,40);if(stp%4==2)tone(b*2,.2,'sawtooth',.05);if(stp%2==0)tone([220,262,330,392][(stp/2)%4|0]*(1+((stp>>4)&1)*.25),.12,'square',.025);stp++},170)}catch(e){}}
+function sfx(k){if(!AC)return;if(k==='shot'){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=NB;g.gain.value=.5;s.connect(g);g.connect(AC.destination);s.start();tone(180,.12,'square',.2,50)}
+ else if(k==='pick'){tone(880,.12,'sine',.25);setTimeout(()=>tone(1320,.18,'sine',.25),90)}
+ else if(k==='ok')[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.25,'triangle',.3),i*120))}
+function audioTick(){if(!eg)return;eg.gain.value=mode==='car'?.05:0;eng.frequency.value=45+(mode==='car'?Math.abs(cur.speed)*5:0)}
+// ---------- missions ----------
+let money=0,heat=0,mI=-1,mS={},mT=0;const tgts=[],MN=['Цветочный бизнес','Мишени на набережной','Курьер','Гонка по городу'],MT=['Собери 10 цветов','Сбей 6 мишеней из пистолета','Сядь в машину и доставь посылку на жёлтую метку','Проедь 4 чекпоинта на машине'],RW=[300,500,700,1000];
+const bcn=new T.Mesh(new T.CylinderGeometry(2.5,2.5,60,16,1,true),new T.MeshBasicMaterial({color:0xffe14d,transparent:true,opacity:.35,side:T.DoubleSide,fog:false}));bcn.visible=false;scene.add(bcn);
+function ipt(){const v=[-105,-35,35,105];return[v[R()*4|0],v[R()*4|0]]}
+function msg(a,b){const m=$('ms');m.innerHTML=a+(b?'<br><small>'+b+'</small>':'');m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.opacity=0,3200)}
+function startM(i){mI=i%4;mS={};mT=0;bcn.visible=false;if(mI>=1)U.shoot=1;if(mI>=2)U.car=1;document.body.classList.toggle('us',!!U.shoot);document.body.classList.toggle('uc',!!U.car);tgts.forEach(g=>scene.remove(g));tgts.length=0;
+ if(mI==0)mS.g=got;
+ if(mI==1){mS.k=0;for(let q=0;q<6;q++){const g=new T.Group();part(g,new T.CylinderGeometry(.08,.08,2.2,6),0x555555,0,1.1,0);part(g,new T.CylinderGeometry(.7,.7,.12,16),0xff2030,0,2.3,0).rotation.x=PI/2;part(g,new T.CylinderGeometry(.35,.35,.14,16),0xffffff,0,2.3,.02).rotation.x=PI/2;
+  g.position.set(-70+(R()*3|0)*70+(R()<.5?-1:1)*26.5,.3,-70+(R()*3|0)*70+(R()-.5)*50);scene.add(g);tgts.push(g)}}
+ if(mI==2){mS.p=[ipt()];mT=95}
+ if(mI==3){mS.p=[ipt(),ipt(),ipt(),ipt()];mS.i=0;mT=85}
+ msg('МИССИЯ: '+MN[mI],MT[mI])}
+function missions(dt){if(inCS)return;if(mI<0)startM(0);let done=0,txt='';heat=Math.max(0,heat-dt*.04);
+ if(mI==0){const c=got-mS.g;if(c>=3&&!U.run){U.run=1;msg('УПРАВЛЕНИЕ ОТКРЫТО','Бег: Shift или тяни стик до упора')}txt=MN[0]+': цветы '+c+'/10';done=c>=10}
+ else if(mI==1){for(let i=tgts.length-1;i>=0;i--){const g=tgts[i];for(const b of bullets){const q=b.m.position;if(Math.hypot(q.x-g.position.x,q.z-g.position.z)<1&&q.y>1.5&&q.y<3.2){scene.remove(g);tgts.splice(i,1);mS.k++;sfx('pick');break}}}txt=MN[1]+': мишени '+mS.k+'/6';done=mS.k>=6}
+ else{const p=mS.p[mS.i|0];mT-=dt;bcn.visible=true;bcn.position.set(p[0],30,p[1]);const d=Math.hypot(P.x-p[0],P.z-p[1]);
+  txt=MN[mI]+': '+(mI==3?'чекпоинт '+((mS.i|0)+1)+'/4 · ':'')+Math.max(0,Math.ceil(mT))+' с · '+(d|0)+' м';
+  if(mode==='car'&&d<9){if(mI==3&&(mS.i|0)<3){mS.i++;sfx('pick')}else done=1}
+  if(mT<=0){msg('МИССИЯ ПРОВАЛЕНА','Попробуй ещё раз');startM(mI);return}}
+ if(done){money+=RW[mI];msg('МИССИЯ ВЫПОЛНЕНА','+$'+RW[mI]);sfx('ok');startM(mI+1)}
+ const s=Math.min(5,heat|0);$('mi').textContent=txt;{const q=hs(s);if(missions.h!==q){missions.h=q;$('mo').innerHTML=q}}function hs(s){return '<i class="fa-solid fa-star"></i> '.repeat(s)+'<i class="fa-regular fa-star"></i> '.repeat(5-s)+' $'+money}
+// ---------- story, mountains, biomes ----------
+const U={run:0,shoot:0,car:0},AX=3000,AZ=3000,angG=new T.Group(),WV=[];let inCS=0,csI=0,csT=0,shake=0,rec=0,ANG=0;
+function hset(id,h){const e=document.getElementById(id);if(e._h!==h){e._h=h;e.innerHTML=h}}
+function pine(x,z){const g=new T.Group(),a=new T.Mesh(new T.ConeGeometry(2.2,7,8),new T.MeshLambertMaterial({color:0x1d4a35})),b=new T.Mesh(new T.ConeGeometry(1.6,3.2,8),new T.MeshLambertMaterial({color:0xf2f6fb}));a.position.y=3.8;b.position.y=5.7;g.add(a,b);g.position.set(x,.3,z);scene.add(g)}
+const _t0=toast;toast=t=>_t0(String(t).replace(/[\u2600-\u27BF\u{1F300}-\u{1FAFF}]\uFE0F?/gu,'').trim());
+document.querySelector('#ov p').innerHTML='<b>WASD</b> ходьба &nbsp;<b>Мышь</b> камера &nbsp;<b>ЛКМ</b> стрельба<br><b>F</b> машина &nbsp;<b>Shift</b> бег &nbsp;<b>R</b> перезарядка<br><br>Часть управления откроется по ходу сюжета.';
+{const rk=new T.MeshLambertMaterial({color:0x6b6a78,flatShading:true}),sn=new T.MeshLambertMaterial({color:0xf4f8ff,flatShading:true}),gr=new T.MeshLambertMaterial({color:0x3f9a4a,flatShading:true});
+ for(let i=0;i<26;i++){const a=R()*6.28,r=330+R()*210,h=70+R()*150,w=h*(.5+R()*.3),m=new T.Mesh(new T.ConeGeometry(w,h,7),rk);m.position.set(Math.cos(a)*r,h/2-2,Math.sin(a)*r);
+  const c=new T.Mesh(new T.ConeGeometry(w*.4,h*.4,7),sn);c.position.set(m.position.x,h*.8-2,m.position.z);scene.add(m,c)}
+ for(let i=0;i<12;i++){const a=R()*6.28,r=240+R()*60,s=30+R()*40,m=new T.Mesh(new T.SphereGeometry(1,14,8),gr);m.scale.set(s,s*.45,s);m.position.set(Math.cos(a)*r,-1,Math.sin(a)*r);scene.add(m)}}
+// Ангарск
+{const gr=new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshLambertMaterial({color:0xeef4fa}));gr.rotation.x=-PI/2;angG.add(gr);
+ for(let i=0;i<8;i++){const m=sets[i%2+1][0].clone(),e=sets[i%2+1][1].clone();m.repeat.set(2,1.6);e.repeat.copy(m.repeat);m.needsUpdate=e.needsUpdate=true;
+  const sm=new T.MeshLambertMaterial({map:m,emissive:0xffd890,emissiveMap:e,emissiveIntensity:.8}),b=new T.Mesh(new T.BoxGeometry(22,30,11),[sm,sm,roofM,roofM,sm,sm]);b.position.set((i%4-1.5)*30,15,-30-(i>>2)*40);angG.add(b)}
+ for(let i=0;i<50;i++){const x=(R()-.5)*160,z=-10+R()*70;if(Math.abs(x)<5&&z<10)continue;const g=new T.Group(),a=new T.Mesh(new T.ConeGeometry(2.2,7,8),new T.MeshLambertMaterial({color:0x1d4a35})),b=new T.Mesh(new T.ConeGeometry(1.6,3.2,8),new T.MeshLambertMaterial({color:0xf2f6fb}));a.position.y=3.5;b.position.y=5.4;g.add(a,b);g.position.set(x,0,z);angG.add(g)}
+ angG.position.set(AX,0,AZ);angG.visible=false;scene.add(angG)}
+const coat=part(body,new T.BoxGeometry(.5,.66,.34),0x2a4a7a,0,1.26,0),hat=part(body,new T.SphereGeometry(.16,12,8),0xd04060,0,1.84,-.01),wl=legs.map(l=>part(l,new T.CylinderGeometry(.1,.09,.9,8),0x1a1a2a,0,-.48,0));WV.push(coat,hat,...wl);WV.forEach(m=>m.visible=false);
+const spA=new Float32Array(2100);for(let i=0;i<2100;i+=3){spA[i]=(R()-.5)*120;spA[i+1]=R()*40;spA[i+2]=(R()-.5)*120}
+const snow=new T.Points(new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(spA,3)),new T.PointsMaterial({color:0xffffff,size:.35,fog:false}));snow.visible=false;snow.frustumCulled=false;scene.add(snow);
+function snowTick(dt){snow.visible=!!ANG||P.z<-85;if(!snow.visible)return;snow.position.set(cam.position.x,0,cam.position.z);const a=snow.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i+1]-=dt*3.5;a[i]+=dt*.8;if(a[i+1]<0)a[i+1]=40}snow.geometry.attributes.position.needsUpdate=true}
+function biome(a){ANG=a;angG.visible=!!a;ocean.visible=!a;sky.children[0].material.color.set(a?0x9db4d6:0xffffff);scene.fog.color.set(a?0xc5d3e6:0xf5a27c);scene.fog.near=a?30:90;scene.fog.far=a?260:560;WV.forEach(m=>m.visible=!!a)}
+// катсцены
+const SC=[
+{d:9,a:1,g:[AX,AZ,0],c:[AX+26,6,AZ+34,AX+12,3.2,AZ+14,AX,1.6,AZ,AX,1.6,AZ],x:'АНГАРСК. МИНУС ТРИДЦАТЬ ЧЕТЫРЕ. Кира Соколова третий год подряд встречает рассвет на автобусной остановке.'},
+{d:7,a:1,g:[AX,AZ,0],c:[AX+1.4,1.8,AZ+3.2,AX-.9,1.75,AZ+2.3,AX,1.7,AZ,AX,1.7,AZ],x:'Кира: «Смена, снег, автобус, снова смена. Если останусь — замёрзну здесь навсегда.»'},
+{d:8,a:0,g:0,c:[-520,160,380,-250,100,140,0,10,0,0,10,0],x:'Билет в один конец. Дядя Макс зовёт её в Вайс-Кей-Сити — город, где не бывает зимы.'},
+{d:7,a:0,g:0,c:[-215,25,120,-70,12,60,0,5,0,10,4,10],x:'Двадцать часов перелёта. Тёплый ветер с океана. Впервые за три года Кира снимает куртку.'},
+{d:8,a:0,g:[18,8,0],c:[18.5,1.7,12.8,17.2,1.8,11.2,18,1.6,8,18,1.6,8],x:'Кира: «Ни денег, ни связей. Зато солнце.»  Дядя Макс: «Начни с малого, племянница. Собери мне цветы для лавки.»'}];
+function startIntro(){csI=-1;nextCS()}
+function nextCS(){csI++;csT=0;const s=SC[csI],cs=document.getElementById('cs');if(!s){inCS=0;cs.classList.remove('on');document.body.classList.remove('cs');biome(0);girl.visible=true;girl.position.set(P.x,0,P.z);face=0;return}
+ inCS=1;cs.classList.add('on');document.body.classList.add('cs');biome(s.a);document.getElementById('sub').textContent=s.x;girl.visible=!!s.g}
+function cutCam(dt){const s=SC[csI];if(!s)return;csT+=dt;let k=Math.min(1,csT/s.d);k=k*k*(3-2*k);const c=s.c;
+ cam.position.set(c[0]+(c[3]-c[0])*k,c[1]+(c[4]-c[1])*k,c[2]+(c[5]-c[2])*k);cam.lookAt(c[6]+(c[9]-c[6])*k,c[7]+(c[10]-c[7])*k,c[8]+(c[11]-c[8])*k);
+ if(s.g){girl.position.set(s.g[0],0,s.g[1]);girl.rotation.y=s.g[2]}if(csT>s.d)nextCS()}
+function skipCS(){if(inCS){csI=SC.length-1;nextCS()}}
+addEventListener('keydown',e=>{if(e.code==='Enter')skipCS()});document.getElementById('skp').onpointerdown=skipCS;
+function ring(t){const h=26.5,s=53,u=t%s,k=Math.floor(t/s)%4;return k==0?[-h+u,-h,1,0]:k==1?[h,-h+u,0,1]:k==2?[h-u,h,-1,0]:[-h,h-u,0,-1]}
+function life(dt){const tm=performance.now()/1000;missions(dt);audioTick();snowTick(dt);oT2.offset.x=tm*.01;
+ oT.offset.set(cam.position.x*70/4000+tm*.01,-cam.position.z*70/4000);cg.rotation.y+=dt*.004;
+ for(const p of peds){p.pn=Math.max(0,p.pn-dt);p.t=(p.t+p.d*(p.pn?5.5:p.v)*dt+212)%212;const r=ring(p.t);
+  p.g.position.set(p.bx+r[0],.3,p.bz+r[1]);p.g.visible=Math.hypot(p.g.position.x,p.g.position.z)<185;p.a=lerpA(p.a,Math.atan2(r[2]*p.d,r[3]*p.d),Math.min(1,dt*6));p.g.rotation.y=p.a;
+  const w=Math.sin(tm*(p.pn?14:7)+p.t)*.6;p.l[0].rotation.x=w;p.l[1].rotation.x=-w;
+  for(const b of bullets)if(Math.hypot(b.m.position.x-p.g.position.x,b.m.position.z-p.g.position.z)<4){p.pn=5;if(Math.random()<.02)p.d=-p.d}}
+ for(const c of cars){if(c===cur)c.ai=0;if(!c.ai)continue;
+  const np=c.p+c.d*c.v*dt;let turn=0;
+  for(const r of rds)if((c.p-r)*(np-r)<0&&Math.random()<.4){const o=c.ln;c.ax=1-c.ax;c.ln=r;c.p=o;c.d=Math.random()<.5?1:-1;turn=1;break}
+  if(!turn)c.p=np;if(c.p*c.d>0&&(Math.abs(c.p)>182||Math.hypot(c.x,c.z)>180))c.d=-c.d;
+  const tx=c.ax?c.p:c.ln-3.5*c.d,tz=c.ax?c.ln+3.5*c.d:c.p,k=Math.min(1,dt*5);
+  c.x+=(tx-c.x)*k;c.z+=(tz-c.z)*k;c.h=lerpA(c.h,c.ax?(c.d>0?PI/2:-PI/2):(c.d>0?0:PI),Math.min(1,dt*4))}}
+// ---------- state ----------
+const keys={};let yaw=PI,pitch=.35,mode='walk',cur=null,fireT=0,ammo=12,reload=0,got=0,phase=0,face=0,locked=false;
+const P={x:18,z:8};
+const bullets=[],sparks=[],bGeo=new T.BoxGeometry(.06,.06,.9),bMat=new T.MeshBasicMaterial({color:0xfff0a0,fog:false}),spG=new T.SphereGeometry(.12,5,4),spM=new T.MeshBasicMaterial({color:0xffa040,fog:false});
+const $=id=>document.getElementById(id),ov=$('ov'),hud=$('hud');
+function toast(t){const m=$('ms');m.textContent=t;m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.opacity=0,2200)}
+const TOUCH=matchMedia('(pointer:coarse)').matches;const J={x:0,y:0,m:0};
+ov.onclick=()=>{initAudio();setTimeout(startIntro,50);if(!TOUCH){renderer.domElement.requestPointerLock();return}
+ locked=true;ov.style.display='none';hud.style.display='block';
+ try{document.documentElement.requestFullscreen().catch(()=>{});screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};
+if(TOUCH){document.body.classList.add('t');
+ ov.querySelector('p').innerHTML='Тапни, чтобы играть.<br>Поверни телефон горизонтально.<br><br><b>Левый палец</b> — ходьба / руль<br><b>Правый палец</b> — камера<br><b>🔫</b> — стрельба &nbsp;<b>🚗</b> — сесть / выйти<br><br>Собери все цветы 🌸';
+ const jz=$('jz'),lz=$('lz'),jb=$('jb'),jk=$('jk'),R0=55;let jid=null,jx=0,jy=0,lid=null,lx=0,ly=0;
+ const clr=()=>{keys.KeyW=keys.KeyS=keys.KeyA=keys.KeyD=keys.ShiftLeft=0};
+ jz.onpointerdown=e=>{jid=e.pointerId;jz.setPointerCapture(jid);jz.onpointermove(e)};
+ jz.onpointermove=e=>{if(e.pointerId!==jid)return;const rc=jb.getBoundingClientRect();let dx=e.clientX-(rc.left+rc.width/2),dy=e.clientY-(rc.top+rc.height/2);const m=Math.hypot(dx,dy);if(m>R0){dx*=R0/m;dy*=R0/m}
+  jk.style.transform=`translate(${dx}px,${dy}px)`;const nx=dx/R0,ny=dy/R0;
+  const mg=Math.min(1,m/R0);if(mg<.12){J.x=J.y=J.m=0}else{J.x=nx;J.y=ny;J.m=mg}};
+ jz.onpointerup=jz.onpointercancel=e=>{if(e.pointerId!==jid)return;jid=null;jk.style.transform='';J.x=J.y=J.m=0};
+ lz.onpointerdown=e=>{lid=e.pointerId;lz.setPointerCapture(lid);lx=e.clientX;ly=e.clientY};
+ lz.onpointermove=e=>{if(e.pointerId!==lid)return;yaw-=(e.clientX-lx)*.005;pitch=Math.max(-.15,Math.min(1.3,pitch+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY};
+ lz.onpointerup=lz.onpointercancel=()=>{lid=null};
+ const hold=(id,k)=>{const b=$(id);b.onpointerdown=e=>{keys[k]=1;b.setPointerCapture(e.pointerId)};b.onpointerup=b.onpointercancel=()=>{keys[k]=0}};
+ hold('bf','Fire');hold('bH','Space');hold('bL','KeyA');hold('bRt','KeyD');hold('bG','KeyW');hold('bB','KeyS');
+ const tap=(id,c)=>{$(id).onpointerdown=()=>dispatchEvent(new KeyboardEvent('keydown',{code:c}))};
+ tap('bE','KeyF');tap('bR','KeyR');
+ addEventListener('contextmenu',e=>e.preventDefault());ov.querySelector('p').innerHTML='Тапни, чтобы начать.<br>Поверни телефон горизонтально.<br><br>Левый палец — движение, правый — камера.<br>Остальные кнопки откроются по ходу сюжета.'}
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;ov.style.display=locked?'none':'flex';hud.style.display=locked?'block':'none'});
+addEventListener('mousemove',e=>{if(!locked||TOUCH)return;yaw-=e.movementX*.0025;pitch=Math.max(-.15,Math.min(1.3,pitch+e.movementY*.0025))});
+addEventListener('mousedown',e=>{if(locked&&!TOUCH&&e.button===0)keys.Fire=1});addEventListener('mouseup',e=>{if(!TOUCH&&e.button===0)keys.Fire=0});
+addEventListener('keyup',e=>keys[e.code]=0);
+addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='Space')e.preventDefault();if(!locked)return;
+ if(e.code==='KeyR'&&mode==='walk'&&ammo<12&&!reload){reload=1.1;toast('Перезарядка...')}
+ if(e.code==='KeyF'){if(mode==='walk'){const c=nearCar();if(c&&U.car){cur=c;mode='car';girl.visible=false}}else{
+   const c=cur,s=2.6;P.x=c.x+Math.cos(c.h)*s;P.z=c.z-Math.sin(c.h)*s;push(P,.5);mode='walk';girl.visible=true;c.speed=0;cur=null}}});
+function nearCar(){let b=null,d=4.5;for(const c of cars){const k=Math.hypot(c.x-P.x,c.z-P.z);if(k<d){d=k;b=c}}return b}
+function push(p,r){let hit=false;for(const b of boxes){const cx=Math.max(b.x0,Math.min(p.x,b.x1)),cz=Math.max(b.z0,Math.min(p.z,b.z1)),dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);
+  if(d<r){hit=true;if(d<1e-4)p.x=b.x0-r;else{p.x+=dx/d*(r-d);p.z+=dz/d*(r-d)}}}
+ const rr=Math.hypot(p.x,p.z),lm=coastR(Math.atan2(p.z,p.x))-6;if(rr>lm){p.x*=lm/rr;p.z*=lm/rr;hit=true;edge()}return hit}
+function edge(){toast('⚠ Граница карты — дальше океан')}
+function lerpA(a,b,t){let d=(b-a)%(2*PI);if(d>PI)d-=2*PI;if(d<-PI)d+=2*PI;return a+d*t}
+function spark(p){const m=new T.Mesh(spG,spM);m.position.copy(p);scene.add(m);sparks.push({m,l:.15})}
 
-  const pos = [{x:-80,y:-30},{x:-45,y:-70},{x:-15,y:-130},{x:0,y:-60},{x:15,y:-130},{x:45,y:-70},{x:80,y:-30}];
-  
-  FLOWERS.forEach((f,i) => {
-    const p = pos[i];
-    const wrap = document.createElement('div');
-    wrap.style.cssText = `position:absolute;bottom:70px;left:50%;transform:translateX(-50%) translate(${p.x}px,${p.y}px);z-index:2;cursor:pointer;font-size:36px;transition:transform 0.3s;`;
-    wrap.textContent = f.emoji;
-    wrap.addEventListener('click', () => bloomFlower(wrap, i));
-    stage.appendChild(wrap);
-  });
-}
-function bloomFlower(el, idx) {
-  if (bloomedSet.has(idx)) return;
-  bloomedSet.add(idx); bloomedCount++;
-  el.style.transform = 'translateX(-50%) scale(1.4)';
-  const msg = document.getElementById('bouquetMsg');
-  msg.textContent = FLOWERS[idx].msg;
-  msg.classList.remove('show'); void msg.offsetWidth; msg.classList.add('show');
-  spawnHeart();
-  if (bloomedCount === FLOWERS.length) {
-    const btn = document.getElementById('bouquetNext');
-    btn.disabled = false;
-    btn.textContent = 'Все цветы — твои. Дальше →';
+function shoot(){
+ const dir=new T.Vector3();cam.getWorldDirection(dir);const aim=cam.position.clone().addScaledVector(dir,70);
+ const o=new T.Vector3();muzzle.getWorldPosition(o);const v=aim.sub(o).normalize();
+ const m=new T.Mesh(bGeo,bMat);m.position.copy(o);m.lookAt(o.clone().add(v));scene.add(m);bullets.push({m,v,l:1.8});
+ flash.visible=true;setTimeout(()=>flash.visible=false,50);ammo--;sfx('shot');heat=Math.min(5,heat+.35);rec=1;shake=.14;if(!ammo){reload=1.1;toast('Перезарядка...')}}
+
+// ---------- minimap ----------
+const mm=$('mm').getContext('2d'),mst=document.createElement('canvas');mst.width=mst.height=150;
+(()=>{const x=mst.getContext('2d'),s=150/400,f=v=>(v+200)*s;x.fillStyle='#1b9ab5';x.fillRect(0,0,150,150);x.fillStyle='#e9d89c';x.fillRect(f(-200),f(-200),150,150);
+ x.fillStyle='#444';for(const v of[-175,-105,-35,35,105,175]){x.fillRect(f(v)-2.6,0,5.2,150);x.fillRect(0,f(v)-2.6,150,5.2)}
+ x.fillStyle='#3f9440';parks.forEach(k=>{const[i,j]=k.split(',').map(Number);x.fillRect(f(-140+i*70-28),f(-140+j*70-28),56*s,56*s)});
+ x.fillStyle='#8a5a9a';boxes.forEach(b=>x.fillRect(f(b.x0),f(b.z0),20*s,20*s))})();
+function drawMM(){const s=150/400,f=v=>(v+200)*s,px=mode==='car'?cur.x:P.x,pz=mode==='car'?cur.z:P.z;
+ mm.save();mm.clearRect(0,0,150,150);mm.beginPath();mm.arc(75,75,75,0,2*PI);mm.clip();mm.translate(75,75);mm.rotate(yaw);mm.translate(-f(px),-f(pz));mm.drawImage(mst,0,0);
+ mm.fillStyle='#ffe14d';flowers.forEach(q=>mm.fillRect(f(q.x)-1,f(q.z)-1,2.5,2.5));mm.fillStyle='#ff4fa0';cars.forEach(c=>mm.fillRect(f(c.x)-2,f(c.z)-2,4,4));
+ mm.restore();mm.fillStyle='#fff';mm.beginPath();mm.moveTo(75,66);mm.lineTo(70,82);mm.lineTo(80,82);mm.fill()}
+
+// ---------- loop ----------
+let last=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(locked){
+  if(reload>0){reload-=dt;if(reload<=0){ammo=12}}
+  if(inCS){for(const k in keys)keys[k]=0;J.x=J.y=J.m=0}const fw=(keys.KeyW?1:0)-(keys.KeyS?1:0)-J.y,rt=(keys.KeyD?1:0)-(keys.KeyA?1:0)+J.x;
+  if(mode==='walk'){
+   const sp=((keys.ShiftLeft||J.m>.9)&&U.run?8.5:4.6)*(J.m?Math.max(.4,J.m):1),fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
+   let mx=fx*fw+rx*rt,mz=fz*fw+rz*rt;const l=Math.hypot(mx,mz),moving=l>0;
+   if(moving){mx/=l;mz/=l;P.x+=mx*sp*dt;P.z+=mz*sp*dt;push(P,.5)}
+   const shooting=keys.Fire||fireT>0;
+   const tf=shooting?Math.atan2(fx,fz):(moving?Math.atan2(mx,mz):face);face=lerpA(face,tf,Math.min(1,dt*(shooting?20:10)));
+   girl.position.set(P.x,.3-.3+0,P.z);girl.rotation.y=face;
+   phase+=moving?sp*dt*2.2:0;const a=moving?Math.sin(phase)*(sp>6?1:.7):0;
+   legs[0].rotation.x=a;legs[1].rotation.x=-a;armL.rotation.x=-a*.8;rec=Math.max(0,rec-dt*7);armR.rotation.x=-1.45+Math.sin(phase*2)*.03+rec*.4;const lt=rec*-.08+(moving?(sp>6?.2:.07):0);body.rotation.x+=(lt-body.rotation.x)*Math.min(1,dt*12);body.rotation.y+=((moving?Math.sin(phase)*.14:0)-body.rotation.y)*Math.min(1,dt*10);armL.rotation.x=-a*(sp>6?1.2:.8);body.position.y=moving?Math.abs(Math.sin(phase))*.05:0;
+   fireT-=dt;if(keys.Fire&&fireT<=0&&!reload&&U.shoot){fireT=.2;shoot()}
+   for(let i=flowers.length-1;i>=0;i--){const q=flowers[i];q.h.rotation.y+=dt*2;
+    if(Math.hypot(q.x-P.x,q.z-P.z)<1.3){scene.remove(q.g);flowers.splice(i,1);got++;sfx('pick');if(!flowers.length)toast('🌸 Ты собрала все цветы!')}}
+   const nc=nearCar();$('pr').textContent=nc&&U.car?'Кнопка авто — сесть в машину':'';$('sp').textContent='';
+  }else{
+   const c=cur,steer=(keys.KeyA?1:0)-(keys.KeyD?1:0);
+   if(keys.KeyW)c.speed+=24*dt;if(keys.KeyS)c.speed-=(c.speed>0?36:14)*dt;if(!fw)c.speed*=1-1.1*dt;if(keys.Space)c.speed*=1-4*dt;
+   c.speed=Math.max(-10,Math.min(38,c.speed));c.h+=steer*2*dt*Math.max(-1,Math.min(1,c.speed/6));
+   c.x+=Math.sin(c.h)*c.speed*dt;c.z+=Math.cos(c.h)*c.speed*dt;if(push(c,2.2))c.speed*=-.35;
+   c.g.position.set(c.x,0,c.z);c.g.rotation.y=c.h;yaw=lerpA(yaw,c.h+PI,dt*(keys.Fire?0:1.6));
+   P.x=c.x;P.z=c.z;$('pr').textContent=TOUCH?'Кнопка авто — выйти':'F — выйти';$('sp').textContent=Math.abs(c.speed*3.6|0)+' км/ч';
   }
-}
-
-/* ФИНАЛ */
-function accepted() { go(7); for (let i=0;i<10;i++) setTimeout(spawnHeart, i*100); }
-function needTime() {
-  const ov = document.createElement('div');
-  ov.style.cssText = 'position:fixed;inset:0;background:rgba(7,11,22,0.9);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;';
-  ov.innerHTML = `<div class="card" style="text-align:center;animation:fadeIn 0.3s;"><h3 style="color:#f3dfa8;margin-bottom:12px;font-weight:400;">Я понимаю. Правда.</h3><p class="note soft">Ты имеешь полное право на это. Я не буду давить. Когда будешь готова — я рядом. И додстер с бабл ти никуда не денутся 💙</p><button class="btn" onclick="this.closest('div').parentNode.remove()">Спасибо</button></div>`;
-  document.body.appendChild(ov);
-}
-
-/* ИГРЫ */
-function openGame(name) {
-  const area = document.getElementById('gameArea');
-  area.innerHTML = '';
-  if (name === 'ttt') initTTT(area);
-  if (name === 'mem') initMem(area);
-  if (name === 'react') initReact(area);
-  if (name === 'rps') initRPS(area);
-}
-
-/* Крестики */
-function initTTT(area) {
-  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">👧 Кира — 🌸 · 👦 Витя — 🍎</div><div class="ttt-status" id="tttStatus">Ход Киры (🌸)</div><div class="ttt-grid" id="tttGrid"></div><button class="btn ghost" style="margin-top:16px;" onclick="resetTTT()">🔄 Заново</button>`;
-  resetTTT();
-}
-let tttBoard = [], tttTurn = 'kira', tttActive = true;
-const TTT_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-function resetTTT() {
-  tttBoard = Array(9).fill(''); tttTurn = 'kira'; tttActive = true;
-  document.getElementById('tttStatus').textContent = 'Ход Киры (🌸)';
-  const g = document.getElementById('tttGrid'); if (!g) return;
-  g.innerHTML = '';
-  for (let i=0;i<9;i++) {
-    const c = document.createElement('div'); c.className = 'ttt-cell'; c.dataset.idx = i;
-    c.addEventListener('click', () => clickTTT(i, c)); g.appendChild(c);
-  }
-}
-function clickTTT(i, cell) {
-  if (!tttActive || tttBoard[i]) return;
-  tttBoard[i] = tttTurn;
-  cell.textContent = tttTurn === 'kira' ? '🌸' : '🍎';
-  if (checkTTT(tttTurn)) {
-    TTT_WINS.forEach(line => { if (line.every(j => tttBoard[j] === tttTurn)) line.forEach(j => { const c = document.querySelector(`.ttt-cell[data-idx="${j}"]`); if (c) c.classList.add('win'); }); });
-    document.getElementById('tttStatus').textContent = tttTurn === 'kira' ? '🎉 Кира победила! 💙' : '🎉 Витя победил! 🍎';
-    tttActive = false; burstHearts(); return;
-  }
-  if (tttBoard.every(c => c)) { document.getElementById('tttStatus').textContent = '🤝 Ничья!'; tttActive = false; return; }
-  tttTurn = tttTurn === 'kira' ? 'vitya' : 'kira';
-  document.getElementById('tttStatus').textContent = tttTurn === 'kira' ? 'Ход Киры (🌸)' : 'Ход Вити (🍎)';
-}
-function checkTTT(p) { return TTT_WINS.some(l => l.every(i => tttBoard[i] === p)); }
-
-/* ── ВКУСНЫЕ ПАРЫ ── */
-const MEM_EMOJIS = ['🍔','🍕','🌭','🍟','🥤','🍩','🍦','🍫']; // 8 пар = 16 карточек
-function initMem(area) {
-  area.innerHTML = `
-    <div class="divider">✦</div>
-    <div class="turn-banner">Ищите пары по очереди</div>
-    <div class="mem-grid" id="memGrid"></div>
-    <div class="ttt-status" id="memStatus">Ход Киры</div>
-    <button class="btn ghost" style="margin-top:16px;" onclick="resetMem()">🔄 Заново</button>
-  `;
-  resetMem();
-}
-let memDeck = [], memFlipped = [], memMatched = [], memLock = false, memTurn = 'kira';
-
-function resetMem() {
-  const g = document.getElementById('memGrid'); if (!g) return;
-  g.innerHTML = ''; memFlipped = []; memMatched = []; memLock = false; memTurn = 'kira';
-  document.getElementById('memStatus').textContent = 'Ход Киры';
-  
-  // Создаем колоду пар
-  memDeck = [...MEM_EMOJIS, ...MEM_EMOJIS];
-  // Перемешиваем
-  for (let i = memDeck.length-1; i>0; i--) { 
-    const j = Math.floor(Math.random()*(i+1)); 
-    [memDeck[i],memDeck[j]] = [memDeck[j],memDeck[i]]; 
-  }
-
-  // Рендерим карточки
-  memDeck.forEach((e,i) => {
-    const c = document.createElement('div'); 
-    c.className = 'mem-card'; 
-    c.dataset.idx = i; 
-    // Оборачиваем эмодзи в span для управления видимостью
-    c.innerHTML = `<span>${e}</span>`; 
-    c.addEventListener('click', () => flipMem(i, c)); 
-    g.appendChild(c);
-  });
-}
-
-function flipMem(i, c) {
-  if (memLock || memFlipped.includes(i) || memMatched.includes(i)) return;
-  c.classList.add('flipped'); 
-  memFlipped.push(i);
-  
-  if (memFlipped.length === 2) {
-    const [a,b] = memFlipped;
-    // Если нашли пару
-    if (memDeck[a] === memDeck[b]) {
-      memMatched.push(a,b);
-      document.querySelectorAll(`.mem-card[data-idx="${a}"],.mem-card[data-idx="${b}"]`).forEach(el => el.classList.add('matched'));
-      memFlipped = [];
-      
-      if (memMatched.length === 16) { 
-        document.getElementById('memStatus').textContent = '🎉 Все пары найдены! 💙'; 
-        burstHearts(); 
-      } else { 
-        memTurn = memTurn === 'kira' ? 'vitya' : 'kira'; 
-        document.getElementById('memStatus').textContent = memTurn === 'kira' ? 'Ход Киры' : 'Ход Вити'; 
-      }
-    } else {
-      // Если ошиблись
-      memLock = true;
-      setTimeout(() => {
-        document.querySelectorAll(`.mem-card[data-idx="${a}"],.mem-card[data-idx="${b}"]`).forEach(el => el.classList.remove('flipped'));
-        memFlipped = []; 
-        memLock = false; 
-        memTurn = memTurn === 'kira' ? 'vitya' : 'kira';
-        document.getElementById('memStatus').textContent = memTurn === 'kira' ? 'Ход Киры' : 'Ход Вити';
-      }, 800); // Задержка, чтобы успеть запомнить
-    }
-  }
-}
-
-/* Реакция */
-function initReact(area) {
-  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Жмите по очереди. Побеждает реакция ⚡</div><div class="react-stage" id="reactStage"><div class="react-big" id="reactBig">Нажми «Готов» и жди сигнала</div><button class="react-btn" id="reactBtn" onclick="reactGo()">Готов!</button><div class="react-msg" id="reactMsg"></div></div><button class="btn ghost" style="margin-top:16px;" onclick="initReact(document.getElementById('gameArea'))">🔄 Заново</button>`;
-  reactKira = null; reactVitya = null; reactState = 'idle';
-}
-let reactState = 'idle', reactStart = 0, reactKira = null, reactVitya = null;
-function reactGo() {
-  const stage = document.getElementById('reactStage'), big = document.getElementById('reactBig'), btn = document.getElementById('reactBtn'), msg = document.getElementById('reactMsg');
-  if (reactState === 'idle') {
-    reactState = 'waiting'; big.textContent = 'Ждите зелёный... 👀'; btn.textContent = '...'; btn.disabled = true;
-    setTimeout(() => {
-      if (reactState !== 'waiting') return;
-      reactState = 'ready'; stage.classList.add('ready'); big.textContent = 'ЖМИ! ⚡'; btn.textContent = 'ЖМИ!'; btn.disabled = false; reactStart = performance.now();
-    }, 1000 + Math.random()*2000);
-  } else if (reactState === 'ready') {
-    const t = Math.round(performance.now() - reactStart);
-    reactState = 'idle'; stage.classList.remove('ready'); btn.textContent = 'Готов!'; btn.disabled = false;
-    if (reactKira === null) { reactKira = t; big.textContent = 'Кира: ' + t + ' мс'; msg.textContent = 'Теперь Витя — нажми «Готов»'; }
-    else if (reactVitya === null) {
-      reactVitya = t;
-      const win = reactKira < reactVitya ? 'Кира' : reactVitya < reactKira ? 'Витя' : 'Ничья';
-      big.textContent = `Кира: ${reactKira} мс · Витя: ${reactVitya} мс`; msg.textContent = win === 'Ничья' ? '🤝 Ничья!' : `🏆 Победил ${win}!`; burstHearts();
-    }
-  }
-}
-
-/* КНБ */
-const RPS_CHOICES = [ { id: 'rock', emoji: '✊', beats: 'scissors' }, { id: 'scissors', emoji: '✌️', beats: 'paper' }, { id: 'paper', emoji: '✋', beats: 'rock' } ];
-function initRPS(area) {
-  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Кира выбирает, потом Витя 😄</div><div class="rps-battle"><div class="rps-side"><div class="rps-hand" id="rpsKira">❓</div><div style="text-align:center;font-size:12px;color:#b0c4e0;">Кира</div></div><div style="font-size:20px;color:#e8c877;font-weight:bold;">VS</div><div class="rps-side"><div class="rps-hand" id="rpsVitya">❓</div><div style="text-align:center;font-size:12px;color:#b0c4e0;">Витя</div></div></div><div class="rps-result" id="rpsResult">Ход Киры</div><div class="rps-buttons" id="rpsButtons">${RPS_CHOICES.map(c => `<button class="rps-choose" onclick="rpsChoose('${c.id}')">${c.emoji}</button>`).join('')}</div><div style="text-align:center;font-size:13px;color:#b0c4e0;margin-top:10px;" id="rpsScore">Счёт: 0 — 0</div><button class="btn ghost" style="margin-top:16px;" onclick="initRPS(document.getElementById('gameArea'))">🔄 Заново</button>`;
-  rpsTurn = 'kira'; rpsKiraChoice = null; rpsVityaChoice = null; rpsKiraScore = 0; rpsVityaScore = 0;
-}
-let rpsTurn = 'kira', rpsKiraChoice = null, rpsVityaChoice = null, rpsKiraScore = 0, rpsVityaScore = 0;
-function rpsChoose(id) {
-  if (rpsTurn === 'kira') {
-    rpsKiraChoice = id; document.getElementById('rpsKira').textContent = RPS_CHOICES.find(c=>c.id===id).emoji;
-    document.getElementById('rpsResult').textContent = 'Теперь Витя'; rpsTurn = 'vitya';
-  } else if (rpsTurn === 'vitya') {
-    rpsVityaChoice = id; document.getElementById('rpsVitya').textContent = RPS_CHOICES.find(c=>c.id===id).emoji;
-    const k = RPS_CHOICES.find(c=>c.id===rpsKiraChoice), v = RPS_CHOICES.find(c=>c.id===rpsVityaChoice);
-    let res;
-    if (k.id === v.id) res = '🤝 Ничья!';
-    else if (k.beats === v.id) { res = '🌸 Кира победила!'; rpsKiraScore++; }
-    else { res = '🍎 Витя победил!'; rpsVityaScore++; }
-    document.getElementById('rpsResult').textContent = res;
-    document.getElementById('rpsScore').textContent = `Счёт: ${rpsKiraScore} — ${rpsVityaScore}`;
-    if (rpsKiraScore + rpsVityaScore >= 3) {
-      document.getElementById('rpsButtons').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:12px;color:#f3dfa8;font-weight:700;font-size:15px;">${rpsKiraScore > rpsVityaScore ? '🏆 Кира побеждает!' : rpsVityaScore > rpsKiraScore ? '🏆 Витя побеждает!' : '🤝 Ничья!'}</div>`;
-      burstHearts();
-    } else {
-      setTimeout(() => {
-        rpsTurn = 'kira'; rpsKiraChoice = null; rpsVityaChoice = null;
-        document.getElementById('rpsKira').textContent = '❓'; document.getElementById('rpsVitya').textContent = '❓';
-        document.getElementById('rpsResult').textContent = 'Следующий раунд — Кира';
-      }, 1300);
-    }
-  }
-}
-</script>
-</body>
-</html>
+  life(dt);for(const c of cars)if(c!==cur){c.g.position.set(c.x,0,c.z);c.g.rotation.y=c.h}
+  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.m.position.addScaledVector(b.v,110*dt);b.l-=dt;const p=b.m.position;let hit=b.l<=0||p.y<.3;
+   if(!hit)for(const q of boxes)if(p.x>q.x0&&p.x<q.x1&&p.z>q.z0&&p.z<q.z1&&p.y<q.h){hit=true;break}
+   if(!hit)for(const c of cars)if(Math.hypot(c.x-p.x,c.z-p.z)<2.2&&p.y<1.8){hit=true;break}
+   if(hit){if(b.l>0)spark(p);scene.remove(b.m);bullets.splice(i,1)}}
+  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.l-=dt;s.m.scale.multiplyScalar(1.12);if(s.l<=0){scene.remove(s.m);sparks.splice(i,1)}}
+  hset('fl','<i class="fa-solid fa-spa"></i> '+got+' / '+(got+flowers.length));hset('am',reload>0?'RELOAD':'<i class="fa-solid fa-gun"></i> '+ammo+' / 12');$('am').style.display=mode==='walk'&&U.shoot?'':'none';document.body.classList.toggle('car',mode==='car');
+  const dist=mode==='car'?9.5:5,ty=mode==='car'?1.8:1.5,tx=P.x,tz=P.z;
+  cam.position.set(tx+Math.sin(yaw)*Math.cos(pitch)*dist,Math.max(.6,ty+Math.sin(pitch)*dist),tz+Math.cos(yaw)*Math.cos(pitch)*dist);
+  shake*=.8;cam.position.x+=(R()-.5)*shake;cam.position.y+=(R()-.5)*shake;cam.lookAt(tx,ty,tz);if(inCS)cutCam(dt);drawMM();
+ }else{cam.position.set(P.x+Math.sin(now/6000)*30,12,P.z+Math.cos(now/6000)*30);cam.lookAt(P.x,3,P.z);girl.position.set(P.x,0,P.z)}
+ sky.position.copy(cam.position);ocean.position.x=cam.position.x;ocean.position.z=cam.position.z;
+ renderer.render(scene,cam)}
+requestAnimationFrame(frame);
+</script></body></html>
