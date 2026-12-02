@@ -6,20 +6,18 @@
 <meta name="theme-color" content="#0a1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Кире 💙">
-<link rel="manifest" id="manifestPlaceholder">
 <title>Кире — с любовью. 2,5 года 💙</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   :root {
     --ink: #eaf2ff;
-    --ink-soft: #b9cbe8;
+    --ink-soft: #b0c4e0;
     --gold: #e8c877;
     --gold-soft: #f3dfa8;
-    --glass: rgba(20, 32, 58, 0.55);
-    --glass-brd: rgba(160, 200, 255, 0.22);
-    --deep: #0a1020;
+    --card-bg: #141d38;
+    --card-bg-light: #1a2547;
+    --card-brd: #2a3a5e;
     --rose: #f0a5b8;
     --green: #7ed9a0;
   }
@@ -29,173 +27,137 @@
   body {
     min-height: 100vh;
     font-family: 'Georgia', 'Times New Roman', serif;
-    background:
-      radial-gradient(1200px 600px at 20% -10%, #26365e 0%, transparent 60%),
-      radial-gradient(900px 500px at 110% 10%, #2b2450 0%, transparent 55%),
-      linear-gradient(160deg, #070b16 0%, #0d1428 45%, #141d38 100%);
+    background-color: #070b16; /* solid fallback */
+    background-image: radial-gradient(circle at 20% -10%, #26365e 0%, #070b16 60%),
+                      radial-gradient(circle at 110% 10%, #2b2450 0%, transparent 55%);
+    background-attachment: fixed;
     color: var(--ink);
     overflow-x: hidden;
     display: flex;
-    align-items: center;
+    align-items: flex-start; /* top align for scrolling */
     justify-content: center;
-    padding: 18px;
-    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    padding: 16px;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 
-  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-  .glow { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; opacity: .35; }
-  .glow.g1 { width: 420px; height: 420px; background: #2f4a8a; top: -120px; left: -100px; animation: drift 22s ease-in-out infinite; }
-  .glow.g2 { width: 360px; height: 360px; background: #5a3a6e; bottom: -140px; right: -80px; animation: drift 26s ease-in-out infinite reverse; }
-  .glow.g3 { width: 280px; height: 280px; background: #8a6a2f; top: 40%; right: 10%; opacity: .18; animation: drift 30s ease-in-out infinite; }
-  @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-30px) scale(1.08); } }
-
-  .candle { position: fixed; bottom: 18px; right: 18px; z-index: 5; display: flex; flex-direction: column; align-items: center; pointer-events: none; opacity: .85; }
+  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none; }
+  .glow { display: none; } /* remove buggy glows */
+  
+  .candle { position: fixed; bottom: 18px; right: 18px; z-index: 5; display: flex; flex-direction: column; align-items: center; pointer-events: none; opacity: 0.85; }
   .flame { width: 10px; height: 16px; background: radial-gradient(circle at 50% 70%, #fff2b0 0%, #ffcf5a 40%, #ff8a3c 75%, transparent 100%); border-radius: 50% 50% 45% 45%; filter: blur(1px); animation: flicker 1.6s ease-in-out infinite; transform-origin: bottom center; }
   @keyframes flicker { 0%,100% { transform: scale(1) translateX(0); opacity: .95; } 30% { transform: scale(1.08,.92) translateX(1px); opacity: 1; } 60% { transform: scale(.95,1.05) translateX(-1px); opacity: .85; } }
   .wax { width: 7px; height: 26px; background: linear-gradient(180deg,#f5e6c8,#d9c49a); border-radius: 3px; margin-top: -2px; box-shadow: 0 0 18px rgba(255,200,120,.35); }
 
   .screen { position: relative; z-index: 2; width: 100%; max-width: 560px; display: none; }
-  .screen.active { display: block; animation: reveal .9s cubic-bezier(.16,1,.3,1); }
-  @keyframes reveal { from { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(4px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+  .screen.active { display: block; animation: fadeIn 0.6s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-  .card { position: relative; background: var(--glass); backdrop-filter: blur(18px) saturate(120%); -webkit-backdrop-filter: blur(18px) saturate(120%); border: 1px solid var(--glass-brd); border-radius: 26px; padding: 34px 26px 28px; box-shadow: 0 30px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 60px rgba(80,120,200,0.05); overflow: hidden; }
-  .card::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(232,200,119,.7), transparent); }
+  /* SOLID CARD - NO BLUR */
+  .card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-brd);
+    border-radius: 20px;
+    padding: 28px 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .card::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
-  .kicker { text-align: center; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-family: 'Segoe UI', sans-serif; opacity: .85; margin-bottom: 14px; }
-  h1 { font-size: clamp(26px, 6.4vw, 36px); text-align: center; font-weight: 400; line-height: 1.25; color: var(--ink); margin-bottom: 10px; }
+  .kicker { text-align: center; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-family: system-ui, -apple-system, sans-serif; opacity: 0.9; margin-bottom: 12px; }
+  h1 { font-size: clamp(24px, 6vw, 32px); text-align: center; font-weight: 400; line-height: 1.25; color: var(--ink); margin-bottom: 10px; }
   h1 em { font-style: italic; color: var(--gold-soft); }
-  .sub { text-align: center; font-size: clamp(14px, 3.6vw, 15.5px); color: var(--ink-soft); line-height: 1.65; margin-bottom: 22px; font-family: 'Segoe UI', sans-serif; }
+  .sub { text-align: center; font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 20px; font-family: system-ui, -apple-system, sans-serif; }
 
-  .divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--gold); font-size: 13px; }
-  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(232,200,119,.45), transparent); }
+  .divider { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--gold); font-size: 12px; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--card-brd); }
 
-  .note { font-family: 'Segoe UI', sans-serif; font-size: clamp(14px, 3.7vw, 15.5px); line-height: 1.75; color: var(--ink); margin-bottom: 14px; }
+  .note { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.7; color: var(--ink); margin-bottom: 12px; }
   .note strong { color: var(--gold-soft); font-weight: 600; }
   .note.soft { color: var(--ink-soft); }
 
-  .faults { display: flex; flex-direction: column; gap: 12px; margin: 6px 0 4px; }
-  .fault { display: flex; gap: 14px; align-items: flex-start; padding: 15px 16px; background: rgba(255,255,255,0.035); border: 1px solid rgba(160,200,255,0.12); border-radius: 16px; font-family: 'Segoe UI', sans-serif; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
-  .fault .ico { font-size: 24px; line-height: 1; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+  .faults { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+  .fault { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 12px; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+  .fault .ico { font-size: 22px; line-height: 1; flex-shrink: 0; }
   .fault b { color: var(--ink); font-weight: 600; }
 
-  .btn { display: block; width: 100%; padding: 16px 20px; margin-top: 18px; border: none; border-radius: 16px; background: linear-gradient(135deg,#d8b968 0%,#b8923f 100%); color: #1a1408; font-size: clamp(15px,4vw,16.5px); font-weight: 700; font-family: 'Segoe UI', sans-serif; letter-spacing: .3px; cursor: pointer; transition: all .3s; box-shadow: 0 10px 30px rgba(184,146,63,.35), inset 0 1px 0 rgba(255,255,255,.4); text-align: center; text-decoration: none; }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(184,146,63,.5), inset 0 1px 0 rgba(255,255,255,.5); filter: brightness(1.06); }
-  .btn:active { transform: translateY(0) scale(.99); }
-  .btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; filter: none !important; }
-  .btn.ghost { background: transparent; color: var(--ink-soft); border: 1px solid rgba(160,200,255,0.25); box-shadow: none; font-weight: 500; font-size: 14px; margin-top: 12px; }
-  .btn.ghost:hover { color: var(--ink); border-color: rgba(160,200,255,0.5); background: rgba(255,255,255,0.04); }
+  /* SOLID BUTTONS */
+  .btn { display: block; width: 100%; padding: 16px; margin-top: 16px; border: none; border-radius: 12px; background: #d8b968; color: #1a1408; font-size: 16px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; cursor: pointer; transition: transform 0.1s; text-align: center; text-decoration: none; }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; background: #5a4a20; color: #888; }
+  .btn.ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--card-brd); font-weight: 500; font-size: 14px; margin-top: 10px; }
+  .btn.ghost:active { background: var(--card-bg-light); }
 
-  .fix-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 16px 0 6px; }
-  .fix-card { padding: 16px 8px 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(160,200,255,0.14); border-radius: 16px; text-align: center; cursor: pointer; transition: all .35s cubic-bezier(.2,1.4,.4,1); user-select: none; position: relative; overflow: hidden; }
-  .fix-card .fix-ico { font-size: 30px; display: block; margin-bottom: 8px; transition: transform .4s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
-  .fix-card .fix-label { font-family: 'Segoe UI', sans-serif; font-size: 12px; color: var(--ink-soft); line-height: 1.3; transition: color .3s; }
-  .fix-card:hover { border-color: rgba(232,200,119,.5); background: rgba(232,200,119,.06); transform: translateY(-3px); }
-  .fix-card.done { background: rgba(232,200,119,.12); border-color: rgba(232,200,119,.6); cursor: default; }
+  .fix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+  .fix-card { padding: 16px 8px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 14px; text-align: center; cursor: pointer; transition: background 0.2s; user-select: none; position: relative; }
+  .fix-card .fix-ico { font-size: 28px; display: block; margin-bottom: 8px; }
+  .fix-card .fix-label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; color: var(--ink-soft); line-height: 1.3; }
+  .fix-card.done { background-color: rgba(232, 200, 119, 0.15); border-color: var(--gold); }
   .fix-card.done .fix-label { color: var(--gold-soft); }
-  .fix-card.done::after { content: '✓'; position: absolute; top: 6px; right: 8px; font-size: 13px; color: var(--gold); font-weight: 700; animation: popCheck .4s cubic-bezier(.2,1.6,.4,1); }
-  @keyframes popCheck { from { transform: scale(0); } to { transform: scale(1); } }
+  .fix-card.done::after { content: '✓'; position: absolute; top: 6px; right: 8px; font-size: 14px; color: var(--gold); font-weight: bold; }
 
-  .fix-message { min-height: 52px; margin-top: 14px; padding: 13px 16px; background: rgba(232,200,119,.07); border-left: 3px solid var(--gold); border-radius: 12px; font-family: 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.55; color: var(--gold-soft); opacity: 0; transform: translateY(6px); transition: all .4s; }
+  .fix-message { min-height: 50px; margin-top: 12px; padding: 12px 14px; background-color: var(--card-bg-light); border-left: 3px solid var(--gold); border-radius: 8px; font-family: system-ui, -apple-system, sans-serif; font-size: 13.5px; line-height: 1.5; color: var(--gold-soft); opacity: 0; transform: translateY(5px); transition: all 0.3s; }
   .fix-message.show { opacity: 1; transform: translateY(0); }
 
-  .progress { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
-  .progress i { width: 7px; height: 7px; border-radius: 50%; background: rgba(160,200,255,.25); transition: all .4s; }
-  .progress i.on { background: var(--gold); box-shadow: 0 0 10px rgba(232,200,119,.7); transform: scale(1.2); }
+  .progress { display: flex; justify-content: center; gap: 6px; margin-top: 20px; }
+  .progress i { width: 6px; height: 6px; border-radius: 50%; background: var(--card-brd); transition: all 0.3s; }
+  .progress i.on { background: var(--gold); transform: scale(1.2); }
 
-  .heart-particle { position: fixed; pointer-events: none; z-index: 50; font-size: 18px; animation: floatUp 2.4s ease-out forwards; opacity: 0; }
-  @keyframes floatUp { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-140px) scale(1.2); } }
+  .heart-particle { position: fixed; pointer-events: none; z-index: 50; font-size: 18px; animation: floatUp 2s ease-out forwards; opacity: 0; }
+  @keyframes floatUp { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px) scale(1.2); } }
 
-  /* ═══════ ИГРЫ ═══════ */
-  .games-intro { text-align: center; margin-bottom: 16px; }
-  .games-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin: 14px 0; }
-  .game-card { padding: 18px 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(160,200,255,0.16); border-radius: 18px; text-align: center; cursor: pointer; transition: all .3s cubic-bezier(.2,1.4,.4,1); user-select: none; }
-  .game-card .g-ico { font-size: 34px; display: block; margin-bottom: 8px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.45)); transition: transform .35s; }
-  .game-card .g-name { font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
-  .game-card .g-desc { font-family: 'Segoe UI', sans-serif; font-size: 11px; color: var(--ink-soft); margin-top: 4px; line-height: 1.3; }
-  .game-card:hover { border-color: rgba(232,200,119,.5); background: rgba(232,200,119,.06); transform: translateY(-3px); }
-  .game-card:hover .g-ico { transform: scale(1.15) rotate(-5deg); }
+  .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+  .game-card { padding: 16px 10px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 16px; text-align: center; cursor: pointer; transition: background 0.2s; user-select: none; }
+  .game-card .g-ico { font-size: 32px; display: block; margin-bottom: 8px; }
+  .game-card .g-name { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .game-card .g-desc { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; color: var(--ink-soft); margin-top: 4px; line-height: 1.3; }
 
-  /* Крестики */
-  .ttt-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 14px 0; }
-  .ttt-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; width: 100%; max-width: 280px; }
-  .ttt-cell { aspect-ratio: 1; background: rgba(255,255,255,0.05); border: 2px solid rgba(160,200,255,0.25); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: clamp(28px,7vw,40px); cursor: pointer; transition: all .25s; user-select: none; }
-  .ttt-cell:hover:not(.taken) { background: rgba(232,200,119,.1); border-color: rgba(232,200,119,.5); transform: scale(1.03); }
-  .ttt-cell.taken { cursor: default; }
-  .ttt-cell.win { background: rgba(232,200,119,.2); border-color: var(--gold); animation: winPulse .6s ease infinite alternate; }
-  @keyframes winPulse { from { transform: scale(1); } to { transform: scale(1.06); } }
-  .ttt-status { text-align: center; font-family: 'Segoe UI', sans-serif; font-weight: 700; font-size: 16px; min-height: 24px; color: var(--gold-soft); }
+  .ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 260px; margin: 0 auto; }
+  .ttt-cell { aspect-ratio: 1; background-color: var(--card-bg-light); border: 2px solid var(--card-brd); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; cursor: pointer; user-select: none; }
+  .ttt-cell.win { background-color: rgba(232, 200, 119, 0.2); border-color: var(--gold); }
+  .ttt-status { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 15px; min-height: 24px; color: var(--gold-soft); margin: 10px 0; }
 
-  /* Мяу-пары */
-  .mem-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; max-width: 300px; margin: 14px auto; }
-  .mem-card { aspect-ratio: 1; background: linear-gradient(135deg, rgba(124,184,245,.5), rgba(47,111,176,.5)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: clamp(20px,5vw,28px); cursor: pointer; transition: all .35s; user-select: none; color: transparent; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
-  .mem-card.flipped { background: rgba(255,255,255,.9); color: inherit; }
-  .mem-card.matched { background: rgba(232,200,119,.25); cursor: default; opacity: .7; }
+  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 280px; margin: 14px auto; }
+  .mem-card { aspect-ratio: 1; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; color: transparent; transition: background 0.2s; }
+  .mem-card.flipped { background-color: #fff; color: inherit; }
+  .mem-card.matched { background-color: rgba(232, 200, 119, 0.2); opacity: 0.6; cursor: default; }
 
-  /* Реакция */
-  .react-stage { min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(160,200,255,0.16); border-radius: 18px; margin: 14px 0; transition: background .3s; }
-  .react-stage.ready { background: rgba(126,217,160,.15); border-color: rgba(126,217,160,.5); }
-  .react-big { font-size: clamp(22px,5.5vw,28px); font-weight: 700; font-family: 'Segoe UI', sans-serif; text-align: center; line-height: 1.4; color: var(--ink); }
-  .react-btn { padding: 20px 40px; border-radius: 50px; border: none; background: linear-gradient(135deg,#d8b968,#b8923f); color: #1a1408; font-size: 18px; font-weight: 800; font-family: 'Segoe UI', sans-serif; cursor: pointer; transition: all .2s; box-shadow: 0 8px 24px rgba(184,146,63,.4); }
-  .react-btn:active { transform: scale(.96); }
-  .react-msg { font-family: 'Segoe UI', sans-serif; font-size: 15px; color: var(--ink-soft); text-align: center; line-height: 1.5; }
+  .react-stage { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 16px; margin: 14px 0; }
+  .react-stage.ready { background-color: rgba(126, 217, 160, 0.15); border-color: var(--green); }
+  .react-big { font-size: 22px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; text-align: center; color: var(--ink); }
+  .react-btn { padding: 18px 36px; border-radius: 12px; border: none; background: #d8b968; color: #1a1408; font-size: 18px; font-weight: 800; font-family: system-ui, -apple-system, sans-serif; cursor: pointer; }
+  .react-btn:active { transform: scale(0.96); }
+  .react-msg { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--ink-soft); text-align: center; }
 
-  /* КНБ */
-  .rps-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 14px 0; }
-  .rps-battle { display: flex; justify-content: space-around; align-items: center; width: 100%; max-width: 320px; }
-  .rps-side { text-align: center; }
-  .rps-hand { font-size: 56px; line-height: 1; min-height: 64px; display: flex; align-items: center; justify-content: center; transition: transform .3s; }
-  .rps-hand.shake { animation: rpsShake .35s ease infinite; }
-  @keyframes rpsShake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
-  .rps-label { font-family: 'Segoe UI', sans-serif; font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
-  .rps-vs { font-size: 20px; color: var(--gold); font-weight: 700; }
-  .rps-result { font-family: 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: var(--gold-soft); text-align: center; min-height: 26px; }
-  .rps-buttons { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; width: 100%; max-width: 320px; }
-  .rps-choose { padding: 16px 8px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(160,200,255,0.25); font-size: 32px; cursor: pointer; transition: all .2s; }
-  .rps-choose:hover { background: rgba(232,200,119,.12); border-color: rgba(232,200,119,.5); transform: translateY(-2px); }
-  .rps-choose:active { transform: scale(.95); }
-  .rps-score { font-family: 'Segoe UI', sans-serif; font-size: 14px; color: var(--ink-soft); text-align: center; }
+  .rps-battle { display: flex; justify-content: space-around; align-items: center; width: 100%; margin-bottom: 10px; }
+  .rps-hand { font-size: 48px; min-height: 56px; display: flex; align-items: center; justify-content: center; }
+  .rps-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+  .rps-choose { padding: 14px 8px; border-radius: 12px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); font-size: 28px; cursor: pointer; }
+  .rps-choose:active { background-color: rgba(232, 200, 119, 0.2); }
+  .rps-result { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; color: var(--gold-soft); text-align: center; margin: 10px 0; }
 
-  .turn-banner { text-align: center; padding: 10px 16px; background: rgba(232,200,119,.1); border: 1px solid rgba(232,200,119,.3); border-radius: 12px; font-family: 'Segoe UI', sans-serif; font-size: 13.5px; color: var(--gold-soft); margin-bottom: 12px; line-height: 1.5; }
+  .turn-banner { text-align: center; padding: 10px; background-color: rgba(232, 200, 119, 0.1); border: 1px solid var(--card-brd); border-radius: 10px; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; color: var(--gold-soft); margin-bottom: 12px; }
 
-  /* Модалка */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(5,9,18,.8); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; animation: fadeIn .4s; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  .modal-card { background: linear-gradient(160deg,#141d38,#0d1428); border: 1px solid var(--glass-brd); border-radius: 22px; padding: 30px 24px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: reveal .5s; }
-  .modal-card h3 { font-size: 20px; font-weight: 400; color: var(--gold-soft); margin-bottom: 12px; }
-  .modal-card p { font-family: 'Segoe UI', sans-serif; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 20px; }
+  .proposal { text-align: center; padding: 24px 16px; background-color: var(--card-bg-light); border: 1px solid var(--gold); border-radius: 18px; margin: 16px 0; }
+  .proposal .big { font-size: 40px; display: block; margin-bottom: 10px; }
+  .proposal h2 { font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 12px; }
+  .proposal p { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
 
-  /* Финал */
-  .proposal { text-align: center; padding: 26px 18px; background: linear-gradient(160deg, rgba(232,200,119,.1), rgba(201,115,140,.06)); border: 1px dashed rgba(232,200,119,.4); border-radius: 22px; margin: 18px 0 6px; }
-  .proposal .big { font-size: 46px; display: block; margin-bottom: 14px; animation: heartbeat 2.4s ease-in-out infinite; }
-  @keyframes heartbeat { 0%,100% { transform: scale(1); } 20% { transform: scale(1.12); } 35% { transform: scale(1); } 50% { transform: scale(1.08); } }
-  .proposal h2 { font-size: clamp(18px,4.8vw,22px); font-weight: 400; line-height: 1.45; color: var(--ink); margin-bottom: 12px; }
-  .proposal h2 em { font-style: italic; color: var(--gold-soft); }
-  .proposal p { font-family: 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.65; color: var(--ink-soft); }
-  .choice-row { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .choice-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 
-  .thanks { text-align: center; animation: reveal .8s; }
-  .thanks .big { font-size: 54px; display: block; margin-bottom: 14px; animation: heartbeat 2s ease-in-out infinite; }
-  .thanks h2 { font-size: clamp(20px,5vw,24px); font-weight: 400; color: var(--gold-soft); margin-bottom: 12px; line-height: 1.4; }
-  .thanks p { font-family: 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 10px; }
+  .thanks { text-align: center; }
+  .thanks .big { font-size: 48px; display: block; margin-bottom: 12px; }
+  .thanks h2 { font-size: 22px; color: var(--gold-soft); margin-bottom: 12px; }
+  .thanks p { font-family: system-ui, -apple-system, sans-serif; font-size: 15px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 10px; }
 
-  .bouquet-stage { position: relative; height: 330px; margin: 12px 0 6px; }
-
-  @media (max-width: 380px) {
-    .card { padding: 26px 18px 22px; }
-    .fix-grid { gap: 8px; }
-    .fix-card { padding: 13px 6px 12px; }
-  }
+  .bouquet-stage { position: relative; height: 300px; margin: 12px 0; }
 </style>
 </head>
 <body>
 
-<canvas id="stars"></canvas>
-<div class="glow g1"></div>
-<div class="glow g2"></div>
-<div class="glow g3"></div>
 <div class="candle" aria-hidden="true"><div class="flame"></div><div class="wax"></div></div>
 
-<!-- ══════ 1: ПРИЗНАНИЕ ══════ -->
+<!-- ЭКРАН 1 -->
 <div class="screen active" id="s1">
   <div class="card">
     <div class="kicker">2 года 6 месяцев · только для Киры</div>
@@ -215,7 +177,7 @@
   </div>
 </div>
 
-<!-- ══════ 2: ОБЕЩАНИЯ ══════ -->
+<!-- ЭКРАН 2 -->
 <div class="screen" id="s2">
   <div class="card">
     <div class="kicker">шаг второй · по делу</div>
@@ -235,7 +197,7 @@
   </div>
 </div>
 
-<!-- ══════ 3: 2,5 ГОДА ══════ -->
+<!-- ЭКРАН 3 -->
 <div class="screen" id="s3">
   <div class="card">
     <div class="kicker">2 года 6 месяцев · 913 дней</div>
@@ -250,7 +212,7 @@
   </div>
 </div>
 
-<!-- ══════ 4: БУКЕТ ══════ -->
+<!-- ЭКРАН 4 -->
 <div class="screen" id="s4">
   <div class="card">
     <div class="kicker">маленький жест</div>
@@ -264,7 +226,7 @@
   </div>
 </div>
 
-<!-- ══════ 5: ГЛАВНОЕ ══════ -->
+<!-- ЭКРАН 5 -->
 <div class="screen" id="s5">
   <div class="card">
     <div class="kicker">и теперь — главное</div>
@@ -281,28 +243,25 @@
   </div>
 </div>
 
-<!-- ══════ 6: ИГРЫ НА ДВОИХ ══════ -->
+<!-- ЭКРАН 6 (ИГРЫ) -->
 <div class="screen" id="s6">
   <div class="card">
     <div class="kicker">комната для двоих · открыта</div>
     <h1>Поиграем <em>вместе</em>?</h1>
     <p class="sub">Один телефон на двоих. Проходите по очереди — тут всё по-честному 💙</p>
-
     <div class="games-grid" id="gamesGrid">
       <div class="game-card" onclick="openGame('ttt')"><span class="g-ico">⭕</span><span class="g-name">Крестики-нолики</span><span class="g-desc">пони против пони</span></div>
       <div class="game-card" onclick="openGame('mem')"><span class="g-ico">🃏</span><span class="g-name">Мяу-пары</span><span class="g-desc">найди пары вместе</span></div>
       <div class="game-card" onclick="openGame('react')"><span class="g-ico">⚡</span><span class="g-name">Кто быстрее</span><span class="g-desc">тест на реакцию</span></div>
       <div class="game-card" onclick="openGame('rps')"><span class="g-ico">✊</span><span class="g-name">КНБ</span><span class="g-desc">камень-ножницы-бумага</span></div>
     </div>
-
     <div id="gameArea"></div>
-
     <button class="btn ghost" onclick="go(5)" style="margin-top:20px;">← назад к главному</button>
     <div class="progress"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
   </div>
 </div>
 
-<!-- ══════ 7: СПАСИБО ══════ -->
+<!-- ЭКРАН 7 -->
 <div class="screen" id="s7">
   <div class="card">
     <div class="thanks">
@@ -310,7 +269,7 @@
       <h2>Спасибо, Кира. Правда.</h2>
       <p>Ты только что сделала меня самым счастливым. Я не подведу — ни сегодня, ни завтра.</p>
       <p>Выбирай, во что играем. Я в деле. 💙</p>
-      <div style="margin-top:16px;display:inline-block;padding:10px 18px;background:rgba(232,200,119,.1);border:1px solid rgba(232,200,119,.35);border-radius:12px;color:var(--gold-soft);font-family:'Segoe UI',sans-serif;font-size:14px;">🎮 Жду твой выбор в чате</div>
+      <div style="margin-top:16px;display:inline-block;padding:10px 16px;background-color:rgba(232,200,119,.1);border:1px solid var(--gold);border-radius:10px;color:var(--gold-soft);font-family:system-ui;font-size:14px;">🎮 Жду твой выбор в чате</div>
     </div>
     <div class="divider">✦</div>
     <p class="note soft" style="text-align:center;">И не забудь: я всё ещё должен тебе додстер и бабл ти. Это уже не обсуждается 😌</p>
@@ -321,39 +280,7 @@
 </div>
 
 <script>
-/* ═══════ ЗВЁЗДЫ ═══════ */
-(function stars() {
-  const cv = document.getElementById('stars');
-  const ctx = cv.getContext('2d');
-  let starsArr = [], w, h;
-  function resize() {
-    w = cv.width = window.innerWidth;
-    h = cv.height = window.innerHeight;
-    starsArr = [];
-    const count = Math.floor((w * h) / 12000);
-    for (let i = 0; i < count; i++) {
-      starsArr.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.4+0.3, a: Math.random()*0.7+0.2, ph: Math.random()*Math.PI*2 });
-    }
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  let t = 0;
-  function draw() {
-    ctx.clearRect(0,0,w,h);
-    t += 0.016;
-    for (const s of starsArr) {
-      const tw = 0.5 + 0.5*Math.sin(t*1.5+s.ph);
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
-      ctx.fillStyle = `rgba(220,235,255,${s.a*(0.4+tw*0.6)})`;
-      ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-/* ═══════ НАВИГАЦИЯ ═══════ */
+/* НАВИГАЦИЯ */
 function go(n) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('s'+n).classList.add('active');
@@ -363,7 +290,7 @@ function go(n) {
   if (n === 6) { document.getElementById('gameArea').innerHTML = ''; }
 }
 
-/* ═══════ СЕРДЕЧКИ ═══════ */
+/* СЕРДЕЧКИ */
 function spawnHeart() {
   const el = document.createElement('div');
   el.className = 'heart-particle';
@@ -372,11 +299,11 @@ function spawnHeart() {
   el.style.top = (Math.random()*40+50)+'vh';
   el.style.fontSize = (14+Math.random()*14)+'px';
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2500);
+  setTimeout(() => el.remove(), 2000);
 }
-function burstHearts() { for (let i=0;i<10;i++) setTimeout(spawnHeart, i*120); }
+function burstHearts() { for (let i=0;i<8;i++) setTimeout(spawnHeart, i*150); }
 
-/* ═══════ ОБЕЩАНИЯ ═══════ */
+/* ОБЕЩАНИЯ */
 const FIX_MESSAGES = {
   listen: '👂 Обещаю: когда ты говоришь — я кладу телефон, смотрю тебе в глаза и слушаю. По-настоящему. Твои слова — не фон.',
   warm: '🧣 Обещаю: шапка, тёплая куртка, шарф. Больше никакой «мне не холодно». Я берегу себя для тебя — и для нас.',
@@ -402,7 +329,7 @@ document.querySelectorAll('.fix-card').forEach(card => {
   });
 });
 
-/* ═══════ БУКЕТ ═══════ */
+/* БУКЕТ */
 const FLOWERS = [
   { emoji: '🌹', msg: 'Кира, ты — моё самое тёплое место. Спасибо, что ты рядом.' },
   { emoji: '🌸', msg: 'Прости, что не слушал. Ты заслуживаешь большего внимания — и ты его получишь.' },
@@ -419,18 +346,18 @@ function initBouquet() {
   if (stage.dataset.done) return;
   stage.dataset.done = '1';
   stage.innerHTML = '';
-  const paper = document.createElement('div');
-  paper.style.cssText = 'position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:120px;height:100px;background:linear-gradient(180deg,rgba(240,165,184,.35),rgba(201,115,140,.15));clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);border:1px solid rgba(232,200,119,.3);border-radius:0 0 8px 8px;z-index:1;';
-  stage.appendChild(paper);
-  const ribbon = document.createElement('div');
-  ribbon.textContent = '🎀';
-  ribbon.style.cssText = 'position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:32px;z-index:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4));';
-  stage.appendChild(ribbon);
-  const pos = [{x:-100,y:-30,r:-25},{x:-55,y:-75,r:-15},{x:-20,y:-145,r:-6},{x:0,y:-70,r:0},{x:22,y:-145,r:6},{x:58,y:-75,r:15},{x:100,y:-30,r:25}];
+  
+  // Простая ваза
+  const vase = document.createElement('div');
+  vase.style.cssText = 'position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100px;height:80px;background-color:#2a3a5e;border-radius:10px 10px 40px 40px;border:1px solid #e8c877;z-index:1;';
+  stage.appendChild(vase);
+
+  const pos = [{x:-80,y:-30,r:-20},{x:-45,y:-70,r:-10},{x:-15,y:-130,r:-5},{x:0,y:-60,r:0},{x:15,y:-130,r:5},{x:45,y:-70,r:10},{x:80,y:-30,r:20}];
+  
   FLOWERS.forEach((f,i) => {
     const p = pos[i];
     const wrap = document.createElement('div');
-    wrap.style.cssText = `position:absolute;bottom:100px;left:50%;transform:translateX(-50%) translate(${p.x}px,${p.y}px) rotate(${p.r}deg);z-index:2;cursor:pointer;user-select:none;transition:all .4s cubic-bezier(.2,1.5,.4,1);font-size:40px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));`;
+    wrap.style.cssText = `position:absolute;bottom:70px;left:50%;transform:translateX(-50%) translate(${p.x}px,${p.y}px);z-index:2;cursor:pointer;font-size:36px;transition:transform 0.3s;`;
     wrap.textContent = f.emoji;
     wrap.addEventListener('click', () => bloomFlower(wrap, i));
     stage.appendChild(wrap);
@@ -439,8 +366,7 @@ function initBouquet() {
 function bloomFlower(el, idx) {
   if (bloomedSet.has(idx)) return;
   bloomedSet.add(idx); bloomedCount++;
-  el.style.transform = 'translateX(-50%) scale(1.5) rotate(-8deg)';
-  el.style.filter = 'drop-shadow(0 0 20px rgba(232,200,119,.9)) brightness(1.2)';
+  el.style.transform = 'translateX(-50%) scale(1.5)';
   const msg = document.getElementById('bouquetMsg');
   msg.textContent = FLOWERS[idx].msg;
   msg.classList.remove('show'); void msg.offsetWidth; msg.classList.add('show');
@@ -449,21 +375,20 @@ function bloomFlower(el, idx) {
     const btn = document.getElementById('bouquetNext');
     btn.disabled = false;
     btn.textContent = 'Все цветы — твои. Дальше →';
-    for (let i=0;i<6;i++) setTimeout(spawnHeart, i*100);
+    for (let i=0;i<5;i++) setTimeout(spawnHeart, i*100);
   }
 }
 
-/* ═══════ ФИНАЛ ═══════ */
-function accepted() { go(7); for (let i=0;i<14;i++) setTimeout(spawnHeart, i*90); }
+/* ФИНАЛ */
+function accepted() { go(7); for (let i=0;i<10;i++) setTimeout(spawnHeart, i*100); }
 function needTime() {
   const ov = document.createElement('div');
-  ov.className = 'modal-overlay';
-  ov.innerHTML = `<div class="modal-card"><h3>Я понимаю. Правда.</h3><p>Ты имеешь полное право на это. Я не буду давить. Когда будешь готова — я рядом. И додстер с бабл ти никуда не денутся 💙</p><button class="btn" style="margin-top:0;" onclick="this.closest('.modal-overlay').remove()">Спасибо</button></div>`;
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(7,11,22,0.9);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;';
+  ov.innerHTML = `<div class="card" style="text-align:center;animation:fadeIn 0.3s;"><h3 style="color:var(--gold-soft);margin-bottom:12px;font-weight:400;">Я понимаю. Правда.</h3><p class="note soft">Ты имеешь полное право на это. Я не буду давить. Когда будешь готова — я рядом. И додстер с бабл ти никуда не денутся 💙</p><button class="btn" onclick="this.closest('div').parentNode.remove()">Спасибо</button></div>`;
   document.body.appendChild(ov);
-  spawnHeart();
 }
 
-/* ═══════ ИГРЫ ═══════ */
+/* ИГРЫ */
 let activeGame = null;
 function openGame(name) {
   activeGame = name;
@@ -475,89 +400,54 @@ function openGame(name) {
   if (name === 'rps') initRPS(area);
 }
 
-/* ── Крестики-нолики ── */
+/* Крестики */
 function initTTT(area) {
-  area.innerHTML = `
-    <div class="divider">✦</div>
-    <div class="turn-banner">👧 Кира — 🌸 · 👦 Витя — 🍎<br>Ходят по очереди, кто первый — тот и начинает</div>
-    <div class="ttt-wrap">
-      <div class="ttt-status" id="tttStatus">Ход Киры (🌸)</div>
-      <div class="ttt-grid" id="tttGrid"></div>
-      <button class="btn ghost" style="margin-top:6px;" onclick="resetTTT()">🔄 Заново</button>
-    </div>
-  `;
+  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">👧 Кира — 🌸 · 👦 Витя — 🍎</div><div class="ttt-status" id="tttStatus">Ход Киры (🌸)</div><div class="ttt-grid" id="tttGrid"></div><button class="btn ghost" style="margin-top:16px;" onclick="resetTTT()">🔄 Заново</button>`;
   resetTTT();
 }
 let tttBoard = [], tttTurn = 'kira', tttActive = true;
 const TTT_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function resetTTT() {
-  tttBoard = Array(9).fill('');
-  tttTurn = 'kira'; tttActive = true;
+  tttBoard = Array(9).fill(''); tttTurn = 'kira'; tttActive = true;
   document.getElementById('tttStatus').textContent = 'Ход Киры (🌸)';
-  const g = document.getElementById('tttGrid');
-  if (!g) return;
+  const g = document.getElementById('tttGrid'); if (!g) return;
   g.innerHTML = '';
   for (let i=0;i<9;i++) {
-    const c = document.createElement('div');
-    c.className = 'ttt-cell';
-    c.dataset.idx = i;
-    c.addEventListener('click', () => clickTTT(i, c));
-    g.appendChild(c);
+    const c = document.createElement('div'); c.className = 'ttt-cell'; c.dataset.idx = i;
+    c.addEventListener('click', () => clickTTT(i, c)); g.appendChild(c);
   }
 }
 function clickTTT(i, cell) {
   if (!tttActive || tttBoard[i]) return;
   tttBoard[i] = tttTurn;
   cell.textContent = tttTurn === 'kira' ? '🌸' : '🍎';
-  cell.classList.add('taken');
   if (checkTTT(tttTurn)) {
-    TTT_WINS.forEach(line => {
-      if (line.every(j => tttBoard[j] === tttTurn)) line.forEach(j => {
-        const c = document.querySelector(`.ttt-cell[data-idx="${j}"]`);
-        if (c) c.classList.add('win');
-      });
-    });
+    TTT_WINS.forEach(line => { if (line.every(j => tttBoard[j] === tttTurn)) line.forEach(j => { const c = document.querySelector(`.ttt-cell[data-idx="${j}"]`); if (c) c.classList.add('win'); }); });
     document.getElementById('tttStatus').textContent = tttTurn === 'kira' ? '🎉 Кира победила! 💙' : '🎉 Витя победил! 🍎';
     tttActive = false; burstHearts(); return;
   }
-  if (tttBoard.every(c => c)) {
-    document.getElementById('tttStatus').textContent = '🤝 Ничья! Вы оба круты';
-    tttActive = false; return;
-  }
+  if (tttBoard.every(c => c)) { document.getElementById('tttStatus').textContent = '🤝 Ничья!'; tttActive = false; return; }
   tttTurn = tttTurn === 'kira' ? 'vitya' : 'kira';
   document.getElementById('tttStatus').textContent = tttTurn === 'kira' ? 'Ход Киры (🌸)' : 'Ход Вити (🍎)';
 }
 function checkTTT(p) { return TTT_WINS.some(l => l.every(i => tttBoard[i] === p)); }
 
-/* ── Мяу-пары ── */
+/* Мяу-пары */
 const MEM_EMOJIS = ['🐱','😺','😸','😻','😽','🙀','😿','😾'];
 function initMem(area) {
-  area.innerHTML = `
-    <div class="divider">✦</div>
-    <div class="turn-banner">Ищите пары по очереди — открывайте по две карточки</div>
-    <div class="mem-grid" id="memGrid"></div>
-    <div class="ttt-status" id="memStatus">Ход Киры</div>
-    <button class="btn ghost" style="margin-top:10px;" onclick="resetMem()">🔄 Заново</button>
-  `;
+  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Ищите пары по очереди</div><div class="mem-grid" id="memGrid"></div><div class="ttt-status" id="memStatus">Ход Киры</div><button class="btn ghost" style="margin-top:16px;" onclick="resetMem()">🔄 Заново</button>`;
   resetMem();
 }
 let memDeck = [], memFlipped = [], memMatched = [], memLock = false, memTurn = 'kira';
 function resetMem() {
-  const g = document.getElementById('memGrid');
-  if (!g) return;
-  g.innerHTML = '';
-  memFlipped = []; memMatched = []; memLock = false; memTurn = 'kira';
+  const g = document.getElementById('memGrid'); if (!g) return;
+  g.innerHTML = ''; memFlipped = []; memMatched = []; memLock = false; memTurn = 'kira';
   document.getElementById('memStatus').textContent = 'Ход Киры';
   memDeck = [...MEM_EMOJIS, ...MEM_EMOJIS];
-  for (let i = memDeck.length-1; i>0; i--) {
-    const j = Math.floor(Math.random()*(i+1));
-    [memDeck[i],memDeck[j]] = [memDeck[j],memDeck[i]];
-  }
+  for (let i = memDeck.length-1; i>0; i--) { const j = Math.floor(Math.random()*(i+1)); [memDeck[i],memDeck[j]] = [memDeck[j],memDeck[i]]; }
   memDeck.forEach((e,i) => {
-    const c = document.createElement('div');
-    c.className = 'mem-card'; c.dataset.idx = i; c.textContent = e;
-    c.addEventListener('click', () => flipMem(i, c));
-    g.appendChild(c);
+    const c = document.createElement('div'); c.className = 'mem-card'; c.dataset.idx = i; c.textContent = e;
+    c.addEventListener('click', () => flipMem(i, c)); g.appendChild(c);
   });
 }
 function flipMem(i, c) {
@@ -569,115 +459,59 @@ function flipMem(i, c) {
       memMatched.push(a,b);
       document.querySelectorAll(`.mem-card[data-idx="${a}"],.mem-card[data-idx="${b}"]`).forEach(el => el.classList.add('matched'));
       memFlipped = [];
-      if (memMatched.length === 16) {
-        document.getElementById('memStatus').textContent = '🎉 Все пары найдены! Вы лучшая команда 💙';
-        burstHearts();
-      } else {
-        memTurn = memTurn === 'kira' ? 'vitya' : 'kira';
-        document.getElementById('memStatus').textContent = memTurn === 'kira' ? 'Ход Киры' : 'Ход Вити';
-      }
+      if (memMatched.length === 16) { document.getElementById('memStatus').textContent = '🎉 Все пары найдены! 💙'; burstHearts(); }
+      else { memTurn = memTurn === 'kira' ? 'vitya' : 'kira'; document.getElementById('memStatus').textContent = memTurn === 'kira' ? 'Ход Киры' : 'Ход Вити'; }
     } else {
       memLock = true;
       setTimeout(() => {
         document.querySelectorAll(`.mem-card[data-idx="${a}"],.mem-card[data-idx="${b}"]`).forEach(el => el.classList.remove('flipped'));
-        memFlipped = []; memLock = false;
-        memTurn = memTurn === 'kira' ? 'vitya' : 'kira';
+        memFlipped = []; memLock = false; memTurn = memTurn === 'kira' ? 'vitya' : 'kira';
         document.getElementById('memStatus').textContent = memTurn === 'kira' ? 'Ход Киры' : 'Ход Вити';
-      }, 750);
+      }, 700);
     }
   }
 }
 
-/* ── Кто быстрее ── */
+/* Реакция */
 function initReact(area) {
-  area.innerHTML = `
-    <div class="divider">✦</div>
-    <div class="turn-banner">Жмите по кнопке по очереди. Побеждает тот, у кого реакция быстрее ⚡</div>
-    <div class="react-stage" id="reactStage">
-      <div class="react-big" id="reactBig">Нажми «Готов» и жди сигнала</div>
-      <button class="react-btn" id="reactBtn" onclick="reactGo()">Готов!</button>
-      <div class="react-msg" id="reactMsg"></div>
-    </div>
-    <button class="btn ghost" style="margin-top:10px;" onclick="initReact(document.getElementById('gameArea'))">🔄 Заново</button>
-  `;
+  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Жмите по кнопке по очереди. Побеждает тот, у кого реакция быстрее ⚡</div><div class="react-stage" id="reactStage"><div class="react-big" id="reactBig">Нажми «Готов» и жди сигнала</div><button class="react-btn" id="reactBtn" onclick="reactGo()">Готов!</button><div class="react-msg" id="reactMsg"></div></div><button class="btn ghost" style="margin-top:16px;" onclick="initReact(document.getElementById('gameArea'))">🔄 Заново</button>`;
+  reactKira = null; reactVitya = null; reactState = 'idle';
 }
-let reactState = 'idle', reactStart = 0, reactKira = null, reactVitya = null, reactTimer = null;
+let reactState = 'idle', reactStart = 0, reactKira = null, reactVitya = null;
 function reactGo() {
-  const stage = document.getElementById('reactStage');
-  const big = document.getElementById('reactBig');
-  const btn = document.getElementById('reactBtn');
-  const msg = document.getElementById('reactMsg');
+  const stage = document.getElementById('reactStage'), big = document.getElementById('reactBig'), btn = document.getElementById('reactBtn'), msg = document.getElementById('reactMsg');
   if (reactState === 'idle') {
-    reactState = 'waiting';
-    big.textContent = 'Ждите зелёный... 👀';
-    btn.textContent = '...';
-    btn.disabled = true;
-    reactTimer = setTimeout(() => {
-      reactState = 'ready';
-      stage.classList.add('ready');
-      big.textContent = 'ЖМИ! ⚡';
-      btn.textContent = 'ЖМИ!';
-      btn.disabled = false;
-      reactStart = performance.now();
-    }, 1200 + Math.random()*2500);
+    reactState = 'waiting'; big.textContent = 'Ждите зелёный... 👀'; btn.textContent = '...'; btn.disabled = true;
+    setTimeout(() => {
+      if (reactState !== 'waiting') return;
+      reactState = 'ready'; stage.classList.add('ready'); big.textContent = 'ЖМИ! ⚡'; btn.textContent = 'ЖМИ!'; btn.disabled = false; reactStart = performance.now();
+    }, 1000 + Math.random()*2000);
   } else if (reactState === 'ready') {
     const t = Math.round(performance.now() - reactStart);
-    reactState = 'idle';
-    stage.classList.remove('ready');
-    btn.textContent = 'Готов!';
-    btn.disabled = false;
-    if (reactKira === null) {
-      reactKira = t;
-      big.textContent = 'Кира: ' + t + ' мс';
-      msg.textContent = 'Теперь Витя — нажми «Готов»';
-    } else if (reactVitya === null) {
+    reactState = 'idle'; stage.classList.remove('ready'); btn.textContent = 'Готов!'; btn.disabled = false;
+    if (reactKira === null) { reactKira = t; big.textContent = 'Кира: ' + t + ' мс'; msg.textContent = 'Теперь Витя — нажми «Готов»'; }
+    else if (reactVitya === null) {
       reactVitya = t;
       const win = reactKira < reactVitya ? 'Кира' : reactVitya < reactKira ? 'Витя' : 'Ничья';
-      big.textContent = `Кира: ${reactKira} мс · Витя: ${reactVitya} мс`;
-      msg.textContent = win === 'Ничья' ? '🤝 Ничья!' : `🏆 Победил ${win}!`;
-      burstHearts();
+      big.textContent = `Кира: ${reactKira} мс · Витя: ${reactVitya} мс`; msg.textContent = win === 'Ничья' ? '🤝 Ничья!' : `🏆 Победил ${win}!`; burstHearts();
     }
   }
 }
-function initReactReset() { reactKira = null; reactVitya = null; }
 
-/* ── КНБ ── */
-const RPS_CHOICES = [
-  { id: 'rock', emoji: '✊', name: 'Камень', beats: 'scissors' },
-  { id: 'scissors', emoji: '✌️', name: 'Ножницы', beats: 'paper' },
-  { id: 'paper', emoji: '✋', name: 'Бумага', beats: 'rock' }
-];
+/* КНБ */
+const RPS_CHOICES = [ { id: 'rock', emoji: '✊', beats: 'scissors' }, { id: 'scissors', emoji: '✌️', beats: 'paper' }, { id: 'paper', emoji: '✋', beats: 'rock' } ];
 function initRPS(area) {
-  area.innerHTML = `
-    <div class="divider">✦</div>
-    <div class="turn-banner">Кира выбирает, потом Витя. Без подглядываний! 😄</div>
-    <div class="rps-stage">
-      <div class="rps-battle">
-        <div class="rps-side"><div class="rps-hand" id="rpsKira">❓</div><div class="rps-label">Кира</div></div>
-        <div class="rps-vs">VS</div>
-        <div class="rps-side"><div class="rps-hand" id="rpsVitya">❓</div><div class="rps-label">Витя</div></div>
-      </div>
-      <div class="rps-result" id="rpsResult">Ход Киры</div>
-      <div class="rps-buttons" id="rpsButtons">
-        ${RPS_CHOICES.map(c => `<button class="rps-choose" data-id="${c.id}" onclick="rpsChoose('${c.id}')">${c.emoji}</button>`).join('')}
-      </div>
-      <div class="rps-score" id="rpsScore">Счёт: 0 — 0</div>
-    </div>
-    <button class="btn ghost" style="margin-top:10px;" onclick="initRPS(document.getElementById('gameArea'))">🔄 Заново</button>
-  `;
+  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Кира выбирает, потом Витя. Без подглядываний! 😄</div><div class="rps-battle"><div class="rps-side"><div class="rps-hand" id="rpsKira">❓</div><div style="text-align:center;font-size:12px;color:#b0c4e0;">Кира</div></div><div style="font-size:20px;color:#e8c877;font-weight:bold;">VS</div><div class="rps-side"><div class="rps-hand" id="rpsVitya">❓</div><div style="text-align:center;font-size:12px;color:#b0c4e0;">Витя</div></div></div><div class="rps-result" id="rpsResult">Ход Киры</div><div class="rps-buttons" id="rpsButtons">${RPS_CHOICES.map(c => `<button class="rps-choose" onclick="rpsChoose('${c.id}')">${c.emoji}</button>`).join('')}</div><div style="text-align:center;font-size:13px;color:#b0c4e0;margin-top:10px;" id="rpsScore">Счёт: 0 — 0</div><button class="btn ghost" style="margin-top:16px;" onclick="initRPS(document.getElementById('gameArea'))">🔄 Заново</button>`;
+  rpsTurn = 'kira'; rpsKiraChoice = null; rpsVityaChoice = null; rpsKiraScore = 0; rpsVityaScore = 0;
 }
 let rpsTurn = 'kira', rpsKiraChoice = null, rpsVityaChoice = null, rpsKiraScore = 0, rpsVityaScore = 0;
 function rpsChoose(id) {
   if (rpsTurn === 'kira') {
-    rpsKiraChoice = id;
-    document.getElementById('rpsKira').textContent = RPS_CHOICES.find(c=>c.id===id).emoji;
-    document.getElementById('rpsResult').textContent = 'Теперь Витя';
-    rpsTurn = 'vitya';
+    rpsKiraChoice = id; document.getElementById('rpsKira').textContent = RPS_CHOICES.find(c=>c.id===id).emoji;
+    document.getElementById('rpsResult').textContent = 'Теперь Витя'; rpsTurn = 'vitya';
   } else if (rpsTurn === 'vitya') {
-    rpsVityaChoice = id;
-    document.getElementById('rpsVitya').textContent = RPS_CHOICES.find(c=>c.id===id).emoji;
-    const k = RPS_CHOICES.find(c=>c.id===rpsKiraChoice);
-    const v = RPS_CHOICES.find(c=>c.id===rpsVityaChoice);
+    rpsVityaChoice = id; document.getElementById('rpsVitya').textContent = RPS_CHOICES.find(c=>c.id===id).emoji;
+    const k = RPS_CHOICES.find(c=>c.id===rpsKiraChoice), v = RPS_CHOICES.find(c=>c.id===rpsVityaChoice);
     let res;
     if (k.id === v.id) res = '🤝 Ничья!';
     else if (k.beats === v.id) { res = '🌸 Кира победила!'; rpsKiraScore++; }
@@ -685,93 +519,17 @@ function rpsChoose(id) {
     document.getElementById('rpsResult').textContent = res;
     document.getElementById('rpsScore').textContent = `Счёт: ${rpsKiraScore} — ${rpsVityaScore}`;
     if (rpsKiraScore + rpsVityaScore >= 3) {
-      document.getElementById('rpsButtons').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:12px;color:var(--gold-soft);font-weight:700;font-family:'Segoe UI',sans-serif;font-size:16px;">${rpsKiraScore > rpsVityaScore ? '🏆 Кира побеждает в матче!' : rpsVityaScore > rpsKiraScore ? '🏆 Витя побеждает в матче!' : '🤝 Боевая ничья!'}</div>`;
+      document.getElementById('rpsButtons').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:12px;color:var(--gold-soft);font-weight:700;font-size:15px;">${rpsKiraScore > rpsVityaScore ? '🏆 Кира побеждает!' : rpsVityaScore > rpsKiraScore ? '🏆 Витя побеждает!' : '🤝 Ничья!'}</div>`;
       burstHearts();
     } else {
       setTimeout(() => {
-        rpsTurn = 'kira';
-        rpsKiraChoice = null; rpsVityaChoice = null;
-        document.getElementById('rpsKira').textContent = '❓';
-        document.getElementById('rpsVitya').textContent = '❓';
+        rpsTurn = 'kira'; rpsKiraChoice = null; rpsVityaChoice = null;
+        document.getElementById('rpsKira').textContent = '❓'; document.getElementById('rpsVitya').textContent = '❓';
         document.getElementById('rpsResult').textContent = 'Следующий раунд — Кира';
-      }, 1400);
+      }, 1300);
     }
   }
 }
-
-/* ═══════ PWA ═══════ */
-(function initPWA() {
-  // Манифест через Blob
-  const manifest = {
-    name: "Кире — с любовью",
-    short_name: "Кире 💙",
-    description: "2,5 года вместе",
-    start_url: ".",
-    display: "standalone",
-    background_color: "#0a1020",
-    theme_color: "#0a1020",
-    icons: [{
-      src: "data:image/svg+xml;base64," + btoa(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c877"/><stop offset="1" stop-color="#b8923f"/></linearGradient></defs><rect width="192" height="192" rx="40" fill="#0d1428"/><text x="96" y="120" font-size="100" text-anchor="middle" fill="url(#g)">💙</text></svg>`),
-      sizes: "192x192",
-      type: "image/svg+xml",
-      purpose: "any maskable"
-    }]
-  };
-  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-  document.getElementById('manifestPlaceholder').href = URL.createObjectURL(blob);
-
-  // Service Worker
-  if ('serviceWorker' in navigator) {
-    const swCode = `
-      const CACHE = 'kira-love-v1';
-      self.addEventListener('install', e => {
-        self.skipWaiting();
-      });
-      self.addEventListener('activate', e => {
-        e.waitUntil(clients.claim());
-      });
-      self.addEventListener('fetch', e => {
-        e.respondWith(
-          caches.match(e.request).then(r => r || fetch(e.request).then(resp => {
-            if (e.request.method === 'GET') {
-              const clone = resp.clone();
-              caches.open(CACHE).then(c => c.put(e.request, clone));
-            }
-            return resp;
-          }).catch(() => caches.match(e.request)))
-        );
-      });
-    `;
-    const swBlob = new Blob([swCode], { type: 'text/javascript' });
-    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-  }
-
-  // Баннер установки
-  let deferredPrompt = null;
-  window.addEventListener('beforeinstallprompt', e => {
-    e.preventDefault();
-    deferredPrompt = e;
-    setTimeout(() => {
-      if (!document.getElementById('installBanner') && deferredPrompt) {
-        const b = document.createElement('div');
-        b.id = 'installBanner';
-        b.style.cssText = 'position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:200;background:linear-gradient(135deg,#d8b968,#b8923f);color:#1a1408;padding:12px 20px;border-radius:14px;font-family:"Segoe UI",sans-serif;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;animation:reveal .5s;';
-        b.textContent = '📲 Установить на телефон';
-        b.onclick = async () => {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            await deferredPrompt.userChoice;
-            deferredPrompt = null;
-            b.remove();
-          }
-        };
-        document.body.appendChild(b);
-        setTimeout(() => { if (b.parentNode) b.remove(); }, 12000);
-      }
-    }, 3000);
-  });
-})();
 </script>
-
 </body>
 </html>
