@@ -22,7 +22,7 @@ html,body{touch-action:none;user-select:none;-webkit-user-select:none}
 #ov p{display:none!important}#ov #st{padding:16px 52px;border:3px solid #ffe27a;border-radius:12px;background:#0005;font-size:30px!important;margin-top:26px}
 #cs{position:fixed;inset:0;display:none;pointer-events:none;z-index:6}#cs.on{display:block}.bar{position:absolute;left:0;right:0;height:12vh;background:#000}.bar.t{top:0}.bar.b{bottom:0}
 #sub{position:absolute;left:7%;right:7%;bottom:14vh;text-align:center;font-family:Arial,sans-serif;font-size:clamp(15px,2.25vw,23px);text-shadow:0 2px 7px #000;line-height:1.5;background:linear-gradient(90deg,transparent,#080914c9 12%,#080914df 50%,#080914c9 88%,transparent);padding:18px 24px 20px;box-sizing:border-box;border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff25;letter-spacing:.15px}#sub .who{display:block;color:#ffb6dc;font-size:.72em;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;font-weight:bold}#sub .chapter{display:block;color:#ffe27a;font-size:.62em;letter-spacing:3px;margin-bottom:7px}#skp{position:absolute;right:18px;bottom:3vh;font-size:13px;opacity:.82;font-family:Arial,sans-serif;pointer-events:auto;background:#0008;padding:8px 12px;border:1px solid #ffffff35;border-radius:4px}
-body.cs #hud{display:none!important}body.t:not(.us) #bf,body.t:not(.us) #bR{display:none!important}body.t:not(.uc) #bE{display:none!important}
+body.cs #hud{display:none!important}body.t:not(.us) #bf,body.t:not(.us) #bR{display:none!important}
 #st{font-size:26px;letter-spacing:6px;margin:14px 0;animation:bl 1s infinite alternate;color:#ffe27a;text-shadow:0 3px 0 #a0306a}@keyframes bl{to{opacity:.3}}
 #mo{right:18px;top:12px;font-size:28px;color:#9fe870}#mi{left:18px;top:84px;font-size:17px;color:#ffe27a;max-width:46vw;line-height:1.3}body.t #mo{top:150px;font-size:22px}
 #hud::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#2a0a3a77 100%);pointer-events:none}
@@ -44,6 +44,7 @@ body.t #cr{display:none}
 #bL{left:max(24px,env(safe-area-inset-left));bottom:34px}#bRt{left:136px;bottom:34px}
 #bG{right:34px;bottom:150px;background:#30e07088}#bB{right:34px;bottom:40px;background:#ff304088}
 #bH{right:150px;bottom:40px}body.car #bE{right:150px;bottom:150px}
+#bPunch{right:136px;bottom:22px;width:66px;height:66px;font-size:25px;background:#d98b4388}body.car #bPunch{display:none!important}
 #bL,#bRt,#bG,#bB,#bH{user-select:none}
 </style></head><body>
 <div id="hud" class="p" style="display:none">
@@ -51,7 +52,7 @@ body.t #cr{display:none}
 <div class="p" id="pr"></div><div class="p" id="ms"></div><div class="p" id="cr"></div>
 <canvas id="mm" width="150" height="150"></canvas>
 <div id="jz" class="tb"></div><div id="lz" class="tb"></div><div id="jb"><div id="jk"></div></div>
-<div class="tb bt wb" id="bf"><i class="fa-solid fa-gun"></i></div><div class="tb bt wb" id="bR"><i class="fa-solid fa-rotate"></i></div><div class="tb bt" id="bE"><i class="fa-solid fa-car"></i></div><div class="tb bt cb" id="bL"><i class="fa-solid fa-chevron-left"></i></div><div class="tb bt cb" id="bRt"><i class="fa-solid fa-chevron-right"></i></div><div class="tb bt cb" id="bG"><i class="fa-solid fa-chevron-up"></i></div><div class="tb bt cb" id="bB"><i class="fa-solid fa-chevron-down"></i></div><div class="tb bt cb" id="bH">СТОП</div></div>
+<div class="tb bt wb" id="bf"><i class="fa-solid fa-gun"></i></div><div class="tb bt wb" id="bR"><i class="fa-solid fa-rotate"></i></div><div class="tb bt wb" id="bPunch" title="Удар кулаком"><i class="fa-solid fa-hand-fist"></i></div><div class="tb bt" id="bE"><i class="fa-solid fa-car"></i></div><div class="tb bt cb" id="bL"><i class="fa-solid fa-chevron-left"></i></div><div class="tb bt cb" id="bRt"><i class="fa-solid fa-chevron-right"></i></div><div class="tb bt cb" id="bG"><i class="fa-solid fa-chevron-up"></i></div><div class="tb bt cb" id="bB"><i class="fa-solid fa-chevron-down"></i></div><div class="tb bt cb" id="bH">СТОП</div></div>
 <div id="cs"><div class="bar t"></div><div class="bar b"></div><div id="sub"></div><div id="skp">ENTER — пропустить</div></div>
 <div id="ov"><h1>GRAND<br>KIRA AUTO</h1><div id="st"><i class="fa-solid fa-play"></i> ИГРАТЬ</div><p>Кликни, чтобы играть<br><br><b>WASD</b> ходьба &nbsp;<b>Shift</b> бег &nbsp;<b>Мышь</b> камера<br><b>ЛКМ</b> стрельба &nbsp;<b>R</b> перезарядка<br><b>F</b> сесть / выйти из машины &nbsp;<b>Пробел</b> ручник<br><br>Собери все цветы 🌸 и покатайся по городу. За краем карты — океан.</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
@@ -128,24 +129,47 @@ for(const[x,z,r]of[[0,LIM+8,0],[0,-LIM-8,0],[LIM+8,0,PI/2],[-LIM-8,0,PI/2]]){con
 const SKIN=0xe3a98a,mat=c=>new T.MeshLambertMaterial({color:c});
 const girl=new T.Group(),body=new T.Group();girl.add(body);
 function part(g,geo,c,x,y,z){const m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);g.add(m);return m}
-const legs=[-1,1].map(s=>{const l=new T.Group();l.position.set(s*.11,.95,0);
- part(l,new T.CylinderGeometry(.075,.06,.7,8),SKIN,0,-.55,0);part(l,new T.CylinderGeometry(.105,.1,.26,8),0x0c0c0e,0,-.13,0);
- part(l,new T.BoxGeometry(.12,.08,.22),0xf2f2f2,0,-.93,.04);body.add(l);return l});
-part(body,new T.BoxGeometry(.46,.16,.28),0x0c0c0e,0,.98,0);          // шорты
-part(body,new T.BoxGeometry(.38,.1,.22),SKIN,0,1.1,0);                // живот
-part(body,new T.BoxGeometry(.4,.4,.24),0xf4f4f4,0,1.35,0);            // тесная футболка
-part(body,new T.BoxGeometry(.2,.1,.12),0xf4f4f4,0,1.42,.1);
-part(body,new T.CylinderGeometry(.045,.045,.12,8),SKIN,0,1.6,0);
-part(body,new T.SphereGeometry(.13,16,12),SKIN,0,1.73,0);
-const hair=part(body,new T.SphereGeometry(.145,16,12),0x120a08,0,1.76,-.02);hair.scale.set(1,.95,1.05);
-part(body,new T.BoxGeometry(.22,.5,.1),0x120a08,0,1.5,-.15);
-part(body,new T.SphereGeometry(.018,6,6),0x1a0e0a,-.045,1.74,.12);part(body,new T.SphereGeometry(.018,6,6),0x1a0e0a,.045,1.74,.12);part(body,new T.BoxGeometry(.05,.012,.02),0xc4284a,0,1.68,.125);part(body,new T.BoxGeometry(.26,.06,.06),0x120a08,0,1.82,.09);part(body,new T.BoxGeometry(.48,.03,.3),0x3a2a1a,0,1.06,0);part(body,new T.BoxGeometry(.07,.04,.02),0xffd23c,0,1.06,.15);part(body,new T.CylinderGeometry(.11,.09,.1,10),0x120a08,0,1.9,-.14);part(body,new T.TorusGeometry(.12,.008,6,16),0xffd23c,0,1.58,.03).rotation.x=PI/2;
-const armL=new T.Group();armL.position.set(-.26,1.5,0);part(armL,new T.CylinderGeometry(.04,.035,.55,8),SKIN,0,-.27,0);body.add(armL);
-const armR=new T.Group();armR.position.set(.26,1.5,0);part(armR,new T.CylinderGeometry(.04,.035,.55,8),SKIN,0,-.27,0);
-part(armR,new T.BoxGeometry(.05,.2,.08),0x222228,0,-.66,0);part(armR,new T.BoxGeometry(.045,.07,.06),0x222228,0,-.58,.05);
-const muzzle=new T.Object3D();muzzle.position.set(0,-.78,0);armR.add(muzzle);
-const flash=part(armR,new T.SphereGeometry(.09,6,6),0xffe070,0,-.82,0);flash.material.fog=false;flash.visible=false;armR.rotation.x=-1.45;body.add(armR);
+// Legs and arms are pivot groups: animation rotates the whole limb, not just a decorative mesh.
+const legs=[-1,1].map(side=>{const l=new T.Group();l.position.set(side*.115,.98,0);
+ part(l,new T.CylinderGeometry(.075,.06,.68,10),SKIN,0,-.39,0);
+ part(l,new T.CylinderGeometry(.105,.1,.25,10),0x171723,0,-.82,0);
+ part(l,new T.BoxGeometry(.14,.09,.25),0xf2f2f2,0,-.96,.07);body.add(l);return l});
+part(body,new T.BoxGeometry(.47,.17,.3),0x171723,0,.98,0);
+part(body,new T.BoxGeometry(.42,.52,.27),0xf4f4f4,0,1.34,0);
+part(body,new T.CylinderGeometry(.045,.045,.13,10),SKIN,0,1.66,0);
+part(body,new T.SphereGeometry(.145,18,14),SKIN,0,1.81,0);
+const hair=part(body,new T.SphereGeometry(.16,18,14),0x24130f,0,1.85,-.035);hair.scale.set(1.05,1,.98);
+part(body,new T.BoxGeometry(.24,.48,.12),0x24130f,0,1.61,-.14);
+part(body,new T.SphereGeometry(.018,8,6),0x1a0e0a,-.05,1.82,.13);part(body,new T.SphereGeometry(.018,8,6),0x1a0e0a,.05,1.82,.13);
+part(body,new T.BoxGeometry(.05,.012,.02),0x9b304b,0,1.75,.14);
+part(body,new T.BoxGeometry(.28,.07,.07),0x24130f,0,1.94,.08);
+const armL=new T.Group();armL.position.set(-.27,1.52,0);body.add(armL);
+part(armL,new T.CylinderGeometry(.047,.04,.48,10),SKIN,0,-.24,0);
+const fistL=part(armL,new T.SphereGeometry(.075,10,8),SKIN,0,-.49,.015);fistL.scale.set(1,.8,1.1);
+const armR=new T.Group();armR.position.set(.27,1.52,0);body.add(armR);
+part(armR,new T.CylinderGeometry(.047,.04,.48,10),SKIN,0,-.24,0);
+const fistR=part(armR,new T.SphereGeometry(.075,10,8),SKIN,0,-.49,.015);fistR.scale.set(1,.8,1.1);
+// Visible low-poly pistol attached to the right hand.
+const gun=new T.Group();gun.position.set(0,-.52,.08);gun.rotation.x=Math.PI/2;armR.add(gun);
+part(gun,new T.BoxGeometry(.105,.105,.32),0x20232b,0,.015,.11);
+part(gun,new T.BoxGeometry(.075,.17,.105),0x353942,0,-.105,.015).rotation.x=-.18;
+part(gun,new T.BoxGeometry(.07,.045,.2),0x777e89,0,.078,.12);
+part(gun,new T.BoxGeometry(.045,.035,.16),0x111318,0,.02,.31);
+const muzzle=new T.Object3D();muzzle.position.set(0,.02,.4);gun.add(muzzle);
+const flash=part(gun,new T.SphereGeometry(.09,8,6),0xffd66e,0,.02,.43);flash.material.fog=false;flash.visible=false;
+const gunShell=part(gun,new T.BoxGeometry(.12,.025,.13),0x9da4ac,0,.11,.14);
 scene.add(girl);
+// Дядя Макс — отдельная модель, появляется только в сцене встречи.
+const maxGuy=new T.Group();
+const maxBody=new T.Group();maxGuy.add(maxBody);
+const maxPart=(geo,color,x,y,z)=>{const m=new T.Mesh(geo,new T.MeshLambertMaterial({color}));m.position.set(x,y,z);maxBody.add(m);return m};
+maxPart(new T.BoxGeometry(.62,.78,.34),0x344c68,0,1.18,0);
+maxPart(new T.SphereGeometry(.22,14,12),0xd6a27f,0,1.78,0);
+maxPart(new T.SphereGeometry(.23,14,10),0x5b4638,0,1.91,-.025).scale.set(1,.48,1);
+maxPart(new T.BoxGeometry(.3,.08,.08),0x5b4638,0,1.64,.18);
+const maxArms=[-1,1].map(side=>{const a=new T.Group();a.position.set(side*.36,1.48,0);maxBody.add(a);const m=new T.Mesh(new T.CylinderGeometry(.065,.055,.52,8),new T.MeshLambertMaterial({color:0xd6a27f}));m.position.y=-.25;a.add(m);return a});
+[-1,1].forEach(side=>{const leg=new T.Mesh(new T.BoxGeometry(.2,.72,.22),new T.MeshLambertMaterial({color:0x252b37}));leg.position.set(side*.17,.42,0);maxBody.add(leg)});
+maxGuy.position.set(21,0,9);maxGuy.visible=false;scene.add(maxGuy);
 
 // ---------- cars ----------
 function makeCar(x,z,h,c){const g=new T.Group();
@@ -153,7 +177,7 @@ function makeCar(x,z,h,c){const g=new T.Group();
  for(const[a,b]of[[-1,1.4],[1,1.4],[-1,-1.4],[1,-1.4]]){const w=part(g,new T.CylinderGeometry(.42,.42,.3,12),0x111111,a*1.05,.42,b);w.rotation.z=PI/2}
  for(const s of[-.7,.7]){part(g,new T.BoxGeometry(.5,.2,.1),0xfff2b0,s,.8,2.2).material.fog=false;part(g,new T.BoxGeometry(.5,.18,.1),0xff2030,s,.8,-2.2)}
  scene.add(g);const o={g,x,z,h,speed:0};cars.push(o);return o}
-[[35,2,0,0xff3f8e],[-35,-40,PI,0x2fd0ff],[105,60,0,0xffd23c],[-105,-90,0,0x8a5cff],[-60,35,PI/2,0xffffff],[60,-35,-PI/2,0x30e070],[0,105,PI/2,0xff7a2f],[-175,50,0,0xe02040],[140,-105,-PI/2,0x111118],[0,-175,PI/2,0xf0a0ff]].forEach(a=>makeCar(...a));
+[[22,8,0,0xff3f8e],[35,2,0,0xff3f8e],[-35,-40,PI,0x2fd0ff],[105,60,0,0xffd23c],[-105,-90,0,0x8a5cff],[-60,35,PI/2,0xffffff],[60,-35,-PI/2,0x30e070],[0,105,PI/2,0xff7a2f],[-175,50,0,0xe02040],[140,-105,-PI/2,0x111118],[0,-175,PI/2,0xf0a0ff]].forEach(a=>makeCar(...a));
 
 // ---------- living city ----------
 const rds=[-175,-105,-35,35,105,175],dummy=new T.Object3D(),peds=[],cg=new T.Group();sky.add(cg);
@@ -247,7 +271,7 @@ let money=0,heat=0,mI=-1,mS={},mT=0;const tgts=[],MN=['Первый день','�
 const bcn=new T.Mesh(new T.CylinderGeometry(2.5,2.5,60,16,1,true),new T.MeshBasicMaterial({color:0xffe14d,transparent:true,opacity:.35,side:T.DoubleSide,fog:false}));bcn.visible=false;scene.add(bcn);
 function ipt(){const v=[-105,-35,35,105];return[v[R()*4|0],v[R()*4|0]]}
 function msg(a,b){const m=$('ms');m.innerHTML=a+(b?'<br><small>'+b+'</small>':'');m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.opacity=0,3200)}
-function startM(i){mI=i%4;mS={};mT=0;bcn.visible=false;if(mI>=1)U.shoot=1;if(mI>=2)U.car=1;document.body.classList.toggle('us',!!U.shoot);document.body.classList.toggle('uc',!!U.car);tgts.forEach(g=>scene.remove(g));tgts.length=0;
+function startM(i){mI=i%4;mS={};mT=0;bcn.visible=false;if(mI>=1)U.shoot=1;U.car=1;document.body.classList.toggle('us',!!U.shoot);document.body.classList.toggle('uc',!!U.car);tgts.forEach(g=>scene.remove(g));tgts.length=0;
  if(mI==0)mS.g=got;
  if(mI==1){mS.k=0;for(let q=0;q<6;q++){const g=new T.Group();part(g,new T.CylinderGeometry(.08,.08,2.2,6),0x555555,0,1.1,0);part(g,new T.CylinderGeometry(.7,.7,.12,16),0xff2030,0,2.3,0).rotation.x=PI/2;part(g,new T.CylinderGeometry(.35,.35,.14,16),0xffffff,0,2.3,.02).rotation.x=PI/2;
   g.position.set(-70+(R()*3|0)*70+(R()<.5?-1:1)*26.5,.3,-70+(R()*3|0)*70+(R()-.5)*50);scene.add(g);tgts.push(g)}}
@@ -264,7 +288,7 @@ function missions(dt){if(inCS)return;if(mI<0)startM(0);let done=0,txt='';heat=Ma
  if(done){const completed=mI;money+=RW[completed];sfx('ok');const beats=[['ЛАВКА ОТКРЫТА','ДЯДЯ МАКС','«Для первого дня неплохо. Завтра покажу тебе город получше»'],['НОВЫЕ ЗНАКОМСТВА','МЕХАНИК','«У тебя нормальная реакция. Если понадобится машина — заглядывай»'],['ДЕЛО СДЕЛАНО','КИРА','«Коробка на месте. Кажется, здесь у каждого есть свои секреты»'],['ГОРОД СТАНОВИТСЯ БЛИЖЕ','ЗА КАДРОМ','Кира уже узнаёт улицы. Но Вайс-Кей-Сити только начинает открываться']];const b=beats[completed];msg(b[0],b[1]+': «'+b[2].replace(/[«»]/g,'')+'»');startM(completed+1)}
  const s=Math.min(5,heat|0);$('mi').textContent=txt;{const q=hs(s);if(missions.h!==q){missions.h=q;$('mo').innerHTML=q}}function hs(s){return '<i class="fa-solid fa-star"></i> '.repeat(s)+'<i class="fa-regular fa-star"></i> '.repeat(5-s)+' $'+money}}
 // ---------- story, mountains, biomes ----------
-const U={run:0,shoot:0,car:0},AX=3000,AZ=3000,angG=new T.Group(),WV=[];let inCS=0,csI=0,csT=0,shake=0,rec=0,ANG=0;
+const U={run:0,shoot:1,car:1},AX=3000,AZ=3000,angG=new T.Group(),WV=[];let inCS=0,csI=0,csT=0,shake=0,rec=0,ANG=0;
 function hset(id,h){const e=document.getElementById(id);if(e._h!==h){e._h=h;e.innerHTML=h}}
 function pine(x,z){const g=new T.Group(),a=new T.Mesh(new T.ConeGeometry(2.2,7,8),new T.MeshLambertMaterial({color:0x1d4a35})),b=new T.Mesh(new T.ConeGeometry(1.6,3.2,8),new T.MeshLambertMaterial({color:0xf2f6fb}));a.position.y=3.8;b.position.y=5.7;g.add(a,b);g.position.set(x,.3,z);scene.add(g)}
 const _t0=toast;toast=t=>_t0(String(t).replace(/[\u2600-\u27BF\u{1F300}-\u{1FAFF}]\uFE0F?/gu,'').trim());
@@ -286,22 +310,22 @@ function snowTick(dt){snow.visible=!!ANG||P.z<-85;if(!snow.visible)return;snow.p
 function biome(a){ANG=a;angG.visible=!!a;ocean.visible=!a;sky.children[0].material.color.set(a?0x9db4d6:0xffffff);scene.fog.color.set(a?0xc5d3e6:0xf5a27c);scene.fog.near=a?30:90;scene.fog.far=a?260:560;WV.forEach(m=>m.visible=!!a)}
 // Короткие сюжетные сцены: каждый эпизод — отдельный кинематографичный момент.
 const SC=[
-{d:4.8,a:1,g:[AX,AZ,0],c:[AX+22,7,AZ+28,AX+8,3,AZ+9,AX,1.5,AZ,AX,1.5,AZ],title:'АНГАРСК · 06:12',who:'ЗА КАДРОМ',x:'Зимнее утро. Кира Увкина стоит на остановке с одним чемоданом. Автобус снова опаздывает.'},
-{d:4.4,a:1,g:[AX,AZ,0],c:[AX+3,2.8,AZ+5,AX+1,2.1,AZ+2,AX,1.7,AZ,AX,1.7,AZ],title:'НЕОЖИДАННЫЙ ЗВОНОК',who:'ДЯДЯ МАКС · ПО ТЕЛЕФОНУ',x:'«Кир, у меня тут место есть. Комната над мастерской. Приезжай — разберёмся на месте».'},
-{d:4.2,a:1,g:[AX,AZ,0],c:[AX-2,2,AZ+3,AX-1,1.8,AZ+1,AX,1.6,AZ,AX,1.6,AZ],title:'РЕШЕНИЕ',who:'КИРА',x:'«Я ведь ничего не теряю. Хуже, чем стоять здесь и ждать, уже не будет».'},
-{d:4.0,a:1,g:[AX,AZ,0],c:[AX+13,5,AZ+15,AX+4,2.5,AZ+4,AX,1.5,AZ,AX,1.5,AZ],title:'ПОСЛЕДНИЙ ВЗГЛЯД',who:'ЗА КАДРОМ',x:'Она садится в автобус. За окном остаются знакомые дворы, снег и огни родного города.'},
-{d:4.5,a:0,g:0,c:[-520,165,390,-260,100,170,0,12,0,0,10,0],title:'ДОРОГА НА ЮГ',who:'ЗА КАДРОМ',x:'Пересадка, самолёт и почти сутки в пути. В кармане — адрес мастерской и немного наличных.'},
-{d:4.2,a:0,g:0,c:[-215,32,120,-80,15,62,0,5,0,10,4,10],title:'ВАЙС-КЕЙ-СИТИ',who:'ЗА КАДРОМ',x:'Жаркий воздух, шум порта и пальмы вдоль дороги. Кира впервые видит океан.'},
-{d:4.5,a:0,g:[18,8,0],c:[31,9,25,21,4,14,18,1.6,8,18,1.6,8],title:'НОВЫЙ ГОРОД',who:'КИРА',x:'«Так. Сначала найти мастерскую. Потом жильё. А там посмотрим».'},
-{d:5.0,a:0,g:[18,8,0],c:[21,3,13,18.8,2,10.5,18,1.6,8,18,1.6,8],title:'ВСТРЕЧА',who:'ДЯДЯ МАКС',x:'«Добралась! Комната наверху, ключи у меня. Заодно поможешь с лавкой — начнём потихоньку».'},
-{d:3.8,a:0,g:[18,8,0],c:[20,2.5,12,18.5,1.8,10,18,1.6,8,18,1.6,8],title:'ГЛАВА 1 · С ЧИСТОГО ЛИСТА',who:'КИРА',x:'«Ладно, Вайс-Кей-Сити. Посмотрим, что ты мне приготовил».'}
+{d:5.2,a:1,g:[AX,AZ,0],c:[AX+25,9,AZ+30,AX+8,4,AZ+10,AX,1.55,AZ,AX,1.55,AZ],title:'АНГАРСК · 06:12',who:'ЗА КАДРОМ',x:'Зимнее утро. Кира Увкина стоит на пустой остановке с одним чемоданом. Автобус задерживается, а на телефоне уже третье пропущенное сообщение от дяди Макса.'},
+{d:5.0,a:1,g:[AX,AZ,0],c:[AX+4,3.2,AZ+6,AX+1.5,2.1,AZ+2,AX,1.7,AZ,AX,1.7,AZ],title:'НЕОЖИДАННЫЙ ЗВОНОК',who:'ДЯДЯ МАКС · ПО ТЕЛЕФОНУ',x:'«Кир, помнишь мою мастерскую у набережной? Я расширяюсь и ищу человека, которому могу доверять. Комната над мастерской свободна. Приезжай — помогу начать заново».'},
+{d:4.8,a:1,g:[AX,AZ,0],c:[AX-2,2.4,AZ+4,AX-1,1.9,AZ+1,AX,1.65,AZ,AX,1.65,AZ],title:'РЕШЕНИЕ',who:'КИРА',x:'«Я устала откладывать всё на потом. Если там действительно есть шанс, я должна хотя бы попробовать. Ладно, дядь Макс. Скоро буду».'},
+{d:4.8,a:1,g:[AX,AZ,0],c:[AX+15,6,AZ+18,AX+4,2.5,AZ+4,AX,1.5,AZ,AX,1.5,AZ],title:'ПОСЛЕДНИЙ ВЗГЛЯД',who:'ЗА КАДРОМ',x:'Автобус трогается. Кира смотрит на знакомые пятиэтажки и понимает: обратный билет она не купила. В этот раз она решила не возвращаться к прежней жизни.'},
+{d:5.0,a:0,g:0,c:[-520,165,390,-260,100,170,0,12,0,0,10,0],title:'ДОРОГА НА ЮГ',who:'ЗА КАДРОМ',x:'Долгая дорога, пересадка и почти бессонная ночь. Кира несколько раз перечитывает адрес мастерской, чтобы не потерять единственную зацепку в незнакомом городе.'},
+{d:5.0,a:0,g:0,c:[-215,32,120,-80,15,62,0,5,0,10,4,10],title:'ВАЙС-КЕЙ-СИТИ',who:'ЗА КАДРОМ',x:'Двери автобуса открываются. Вместо снега — горячий асфальт, пальмы и запах солёной воды. Город кажется огромным и чужим, но Кира впервые за долгое время улыбается.'},
+{d:4.8,a:0,g:[18,8,0],c:[31,9,25,21,4,14,18,1.6,8,18,1.6,8],title:'НОВЫЙ ГОРОД',who:'КИРА',x:'«Номер дома совпадает… улица тоже. Значит, где-то здесь. Главное — не потерять чемодан и не выглядеть совсем уж туристкой».'},
+{d:5.4,a:0,g:[18,8,0],c:[21,3,13,18.8,2,10.5,18,1.6,8,18,1.6,8],title:'ВСТРЕЧА У МАСТЕРСКОЙ',who:'ДЯДЯ МАКС',max:true,x:'«Кира! Ну наконец-то. Дорога, наверное, вымотала. Давай чемодан, покажу комнату. Тут не курорт, зато крыша над головой есть. А с работой разберёмся вместе».'},
+{d:4.6,a:0,g:[18,8,0],c:[20,2.5,12,18.5,1.8,10,18,1.6,8,18,1.6,8],title:'ГЛАВА 1 · С ЧИСТОГО ЛИСТА',who:'КИРА',x:'«Новый город, новая работа и ни одного знакомого лица. Страшновато? Немного. Но я сюда не просто так приехала. Начнём с малого».'}
 ]
 function startIntro(){csI=-1;nextCS()}
-function nextCS(){csI++;csT=0;const s=SC[csI],cs=document.getElementById('cs');if(!s){inCS=0;cs.classList.remove('on');document.body.classList.remove('cs');biome(0);girl.visible=true;girl.position.set(P.x,0,P.z);face=0;return}
- inCS=1;cs.classList.add('on');document.body.classList.add('cs');biome(s.a);document.getElementById('sub').innerHTML='<span class="chapter">'+s.title+'</span><span class="who">'+s.who+'</span>'+s.x;girl.visible=!!s.g}
+function nextCS(){csI++;csT=0;const s=SC[csI],cs=document.getElementById('cs');if(!s){inCS=0;cs.classList.remove('on');document.body.classList.remove('cs');biome(0);girl.visible=true;maxGuy.visible=false;girl.position.set(P.x,0,P.z);face=0;return}
+ inCS=1;cs.classList.add('on');document.body.classList.add('cs');biome(s.a);document.getElementById('sub').innerHTML='<span class="chapter">'+s.title+'</span><span class="who">'+s.who+'</span>'+s.x;girl.visible=!!s.g;maxGuy.visible=!!s.max}
 function cutCam(dt){const s=SC[csI];if(!s)return;csT+=dt;let k=Math.min(1,csT/s.d);k=k*k*(3-2*k);const c=s.c;
  cam.position.set(c[0]+(c[3]-c[0])*k,c[1]+(c[4]-c[1])*k,c[2]+(c[5]-c[2])*k);cam.lookAt(c[6]+(c[9]-c[6])*k,c[7]+(c[10]-c[7])*k,c[8]+(c[11]-c[8])*k);
- if(s.g){girl.position.set(s.g[0],0,s.g[1]);girl.rotation.y=s.g[2]}if(csT>s.d)nextCS()}
+ if(s.g){girl.position.set(s.g[0],0,s.g[1]);girl.rotation.y=s.g[2];body.position.y=Math.sin(csT*2.4)*.018;armL.rotation.x=Math.sin(csT*1.7)*.08;armR.rotation.x=-.12+Math.sin(csT*1.4)*.06}if(s.max){maxGuy.position.set(21,0,9);maxGuy.rotation.y=-.5;maxArms[1].rotation.x=-.45+Math.sin(csT*2)*.12;maxArms[0].rotation.x=.12}if(csT>s.d)nextCS()}
 function skipCS(){if(inCS){csI=SC.length-1;nextCS()}}
 addEventListener('keydown',e=>{if(e.code==='Enter')skipCS()});document.getElementById('skp').onpointerdown=skipCS;
 function ring(t){const h=26.5,s=53,u=t%s,k=Math.floor(t/s)%4;return k==0?[-h+u,-h,1,0]:k==1?[h,-h+u,0,1]:k==2?[h-u,h,-1,0]:[-h,h-u,0,-1]}
@@ -318,7 +342,7 @@ function life(dt){const tm=performance.now()/1000;missions(dt);audioTick();snowT
   const tx=c.ax?c.p:c.ln-3.5*c.d,tz=c.ax?c.ln+3.5*c.d:c.p,k=Math.min(1,dt*5);
   c.x+=(tx-c.x)*k;c.z+=(tz-c.z)*k;c.h=lerpA(c.h,c.ax?(c.d>0?PI/2:-PI/2):(c.d>0?0:PI),Math.min(1,dt*4))}}
 // ---------- state ----------
-const keys={};let yaw=PI,pitch=.35,mode='walk',cur=null,fireT=0,ammo=12,reload=0,got=0,phase=0,face=0,locked=false;
+const keys={};let yaw=PI,pitch=.35,mode='walk',cur=null,fireT=0,ammo=12,reload=0,got=0,phase=0,face=0,locked=false,punchT=0,punchCd=0,shotKick=0,walkBob=0;
 const P={x:18,z:8};
 const bullets=[],sparks=[],bGeo=new T.BoxGeometry(.06,.06,.9),bMat=new T.MeshBasicMaterial({color:0xfff0a0,fog:false}),spG=new T.SphereGeometry(.12,5,4),spM=new T.MeshBasicMaterial({color:0xffa040,fog:false});
 const $=id=>document.getElementById(id),ov=$('ov'),hud=$('hud');
@@ -328,7 +352,7 @@ ov.onclick=()=>{initAudio();setTimeout(startIntro,50);if(!TOUCH){renderer.domEle
  locked=true;ov.style.display='none';hud.style.display='block';
  try{document.documentElement.requestFullscreen().catch(()=>{});screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};
 if(TOUCH){document.body.classList.add('t');
- ov.querySelector('p').innerHTML='Тапни, чтобы играть.<br>Поверни телефон горизонтально.<br><br><b>Левый палец</b> — ходьба / руль<br><b>Правый палец</b> — камера<br><b>🔫</b> — стрельба &nbsp;<b>🚗</b> — сесть / выйти<br><br>Собери все цветы 🌸';
+ ov.querySelector('p').innerHTML='Тапни, чтобы играть.<br>Поверни телефон горизонтально.<br><br><b>Левый палец</b> — ходьба / руль<br><b>Правый палец</b> — камера<br><b>Q / кнопка кулака</b> — удар<br><b>🔫</b> — стрельба &nbsp;<b>🚗</b> — сесть / выйти<br><br>Собери все цветы 🌸';
  const jz=$('jz'),lz=$('lz'),jb=$('jb'),jk=$('jk'),R0=55;let jid=null,jx=0,jy=0,lid=null,lx=0,ly=0;
  const clr=()=>{keys.KeyW=keys.KeyS=keys.KeyA=keys.KeyD=keys.ShiftLeft=0};
  jz.onpointerdown=e=>{jid=e.pointerId;jz.setPointerCapture(jid);jz.onpointermove(e)};
@@ -341,8 +365,8 @@ if(TOUCH){document.body.classList.add('t');
  lz.onpointerup=lz.onpointercancel=()=>{lid=null};
  const hold=(id,k)=>{const b=$(id);b.onpointerdown=e=>{keys[k]=1;b.setPointerCapture(e.pointerId)};b.onpointerup=b.onpointercancel=()=>{keys[k]=0}};
  hold('bf','Fire');hold('bH','Space');hold('bL','KeyA');hold('bRt','KeyD');hold('bG','KeyW');hold('bB','KeyS');
- const tap=(id,c)=>{$(id).onpointerdown=()=>dispatchEvent(new KeyboardEvent('keydown',{code:c}))};
- tap('bE','KeyF');tap('bR','KeyR');
+ const tap=(id,c)=>{$(id).onpointerdown=()=>{const e=new KeyboardEvent('keydown',{code:c,bubbles:true});dispatchEvent(e)}};
+ tap('bE','KeyF');tap('bR','KeyR');tap('bPunch','KeyQ');
  addEventListener('contextmenu',e=>e.preventDefault());ov.querySelector('p').innerHTML='Тапни, чтобы начать.<br>Поверни телефон горизонтально.<br><br>Левый палец — движение, правый — камера.<br>Остальные кнопки откроются по ходу сюжета.'}
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;ov.style.display=locked?'none':'flex';hud.style.display=locked?'block':'none'});
 addEventListener('mousemove',e=>{if(!locked||TOUCH)return;yaw-=e.movementX*.0025;pitch=Math.max(-.15,Math.min(1.3,pitch+e.movementY*.0025))});
@@ -350,9 +374,10 @@ addEventListener('mousedown',e=>{if(locked&&!TOUCH&&e.button===0)keys.Fire=1});a
 addEventListener('keyup',e=>keys[e.code]=0);
 addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='Space')e.preventDefault();if(!locked)return;
  if(e.code==='KeyR'&&mode==='walk'&&ammo<12&&!reload){reload=1.1;toast('Перезарядка...')}
- if(e.code==='KeyF'){if(mode==='walk'){const c=nearCar();if(c&&U.car){cur=c;mode='car';girl.visible=false}}else{
-   const c=cur,s=2.6;P.x=c.x+Math.cos(c.h)*s;P.z=c.z-Math.sin(c.h)*s;push(P,.5);mode='walk';girl.visible=true;c.speed=0;cur=null}}});
-function nearCar(){let b=null,d=4.5;for(const c of cars){const k=Math.hypot(c.x-P.x,c.z-P.z);if(k<d){d=k;b=c}}return b}
+ if(e.code==='KeyQ'&&mode==='walk'&&punchCd<=0){punchT=.42;punchCd=.72}
+ if(e.code==='KeyF'){if(mode==='walk'){const c=nearCar();if(c&&U.car){cur=c;mode='car';girl.visible=false;c.speed=0;toast('Вы сели в машину · WASD — управление')}}else{
+   const c=cur,s=3.1;P.x=c.x+Math.cos(c.h)*s;P.z=c.z-Math.sin(c.h)*s;push(P,.55);mode='walk';girl.visible=true;girl.position.set(P.x,0,P.z);c.speed=0;cur=null;toast('Вы вышли из машины')}}});
+function nearCar(){let b=null,d=6.8;for(const c of cars){const k=Math.hypot(c.x-P.x,c.z-P.z);if(k<d){d=k;b=c}}return b}
 function push(p,r){let hit=false;for(const b of boxes){const cx=Math.max(b.x0,Math.min(p.x,b.x1)),cz=Math.max(b.z0,Math.min(p.z,b.z1)),dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);
   if(d<r){hit=true;if(d<1e-4)p.x=b.x0-r;else{p.x+=dx/d*(r-d);p.z+=dz/d*(r-d)}}}
  const rr=Math.hypot(p.x,p.z),lm=coastR(Math.atan2(p.z,p.x))-6;if(rr>lm){p.x*=lm/rr;p.z*=lm/rr;hit=true;edge()}return hit}
@@ -364,7 +389,7 @@ function shoot(){
  const dir=new T.Vector3();cam.getWorldDirection(dir);const aim=cam.position.clone().addScaledVector(dir,70);
  const o=new T.Vector3();muzzle.getWorldPosition(o);const v=aim.sub(o).normalize();
  const m=new T.Mesh(bGeo,bMat);m.position.copy(o);m.lookAt(o.clone().add(v));scene.add(m);bullets.push({m,v,l:1.8});
- flash.visible=true;setTimeout(()=>flash.visible=false,50);ammo--;sfx('shot');heat=Math.min(5,heat+.35);rec=1;shake=.14;if(!ammo){reload=1.1;toast('Перезарядка...')}}
+ flash.visible=true;shotKick=.9;gun.position.z=.08-.045;gunShell.position.z=.14;setTimeout(()=>{flash.visible=false;gun.position.z=.08;},75);ammo--;sfx('shot');heat=Math.min(5,heat+.35);rec=1;shake=.14;if(!ammo){reload=1.1;toast('Перезарядка...')}}
 
 // ---------- minimap ----------
 const mm=$('mm').getContext('2d'),mst=document.createElement('canvas');mst.width=mst.height=150;
@@ -381,7 +406,8 @@ function drawMM(){const s=150/400,f=v=>(v+200)*s,px=mode==='car'?cur.x:P.x,pz=mo
 let last=performance.now();
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
  if(locked){
-  if(reload>0){reload-=dt;if(reload<=0){ammo=12}}
+  if(reload>0){reload-=dt;if(reload<=0){ammo=12;toast('Магазин заряжен')}}
+ if(mode==='walk'&&punchT>0&&punchT<.12&&punchCd>.6){tone(115,.08,'triangle',.12);}
   if(inCS){for(const k in keys)keys[k]=0;J.x=J.y=J.m=0}const fw=(keys.KeyW?1:0)-(keys.KeyS?1:0)-J.y,rt=(keys.KeyD?1:0)-(keys.KeyA?1:0)+J.x;
   if(mode==='walk'){
    const sp=((keys.ShiftLeft||J.m>.9)&&U.run?8.5:4.6)*(J.m?Math.max(.4,J.m):1),fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
@@ -390,15 +416,28 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
    const shooting=keys.Fire||fireT>0;
    const tf=shooting?Math.atan2(fx,fz):(moving?Math.atan2(mx,mz):face);face=lerpA(face,tf,Math.min(1,dt*(shooting?20:10)));
    girl.position.set(P.x,.3-.3+0,P.z);girl.rotation.y=face;
-   phase+=moving?sp*dt*2.2:0;const a=moving?Math.sin(phase)*(sp>6?1:.7):0;
-   legs[0].rotation.x=a;legs[1].rotation.x=-a;armL.rotation.x=-a*.8;rec=Math.max(0,rec-dt*7);armR.rotation.x=-1.45+Math.sin(phase*2)*.03+rec*.4;const lt=rec*-.08+(moving?(sp>6?.2:.07):0);body.rotation.x+=(lt-body.rotation.x)*Math.min(1,dt*12);body.rotation.y+=((moving?Math.sin(phase)*.14:0)-body.rotation.y)*Math.min(1,dt*10);armL.rotation.x=-a*(sp>6?1.2:.8);body.position.y=moving?Math.abs(Math.sin(phase))*.05:0;
+   walkBob+=dt*(moving?(sp>6?15:10):2.2);phase+=moving?sp*dt*2.7:0;
+   const gait=moving?Math.sin(phase)*(sp>6?1.05:.78):0, opposite=moving?Math.cos(phase)*.11:0;
+   legs[0].rotation.x=gait;legs[1].rotation.x=-gait;
+   const aiming=keys.Fire||fireT>0,aimBlend=aiming?1:0;
+   punchCd=Math.max(0,punchCd-dt);punchT=Math.max(0,punchT-dt);shotKick=Math.max(0,shotKick-dt*5);
+   const punch= punchT>0 ? Math.sin((1-punchT/.42)*Math.PI)*1.25 : 0;
+   armL.rotation.x=-gait*(sp>6?1.05:.72)-aimBlend*.75-punch;
+   armL.rotation.z=-.12+aimBlend*.16;
+   armR.rotation.x=reload>0?(-.55+Math.sin((1.1-reload)*9)*.35):(aiming?-Math.PI/2-shotKick*.45:((punchT>0)?-.45: -.18-gait*.55));
+   armR.rotation.z=reload>0?-.5:(aiming?-.12:((punchT>0)?-.28:.08));
+   rec=Math.max(0,rec-dt*5);
+   const idle=Math.sin(walkBob)*.018;
+   body.rotation.x+=( (moving?(sp>6?-.10:-.035):idle) -body.rotation.x)*Math.min(1,dt*9);
+   body.rotation.z+=((moving?Math.sin(phase)*.045:Math.sin(walkBob*.5)*.008)-body.rotation.z)*Math.min(1,dt*9);
+   body.position.y=(moving?Math.abs(Math.sin(phase*2))*(sp>6?.075:.045):Math.sin(walkBob)*.012);
    fireT-=dt;if(keys.Fire&&fireT<=0&&!reload&&U.shoot){fireT=.2;shoot()}
    for(let i=flowers.length-1;i>=0;i--){const q=flowers[i];q.h.rotation.y+=dt*2;
     if(Math.hypot(q.x-P.x,q.z-P.z)<1.3){scene.remove(q.g);flowers.splice(i,1);got++;sfx('pick');if(!flowers.length)toast('🌸 Ты собрала все цветы!')}}
-   const nc=nearCar();$('pr').textContent=nc&&U.car?'Кнопка авто — сесть в машину':'';$('sp').textContent='';
+   const nc=nearCar();$('pr').textContent=nc&&U.car?(TOUCH?'🚗 Нажми кнопку авто — сесть':'F — сесть в машину'):'';$('sp').textContent='';
   }else{
    const c=cur,steer=(keys.KeyA?1:0)-(keys.KeyD?1:0);
-   if(keys.KeyW)c.speed+=24*dt;if(keys.KeyS)c.speed-=(c.speed>0?36:14)*dt;if(!fw)c.speed*=1-1.1*dt;if(keys.Space)c.speed*=1-4*dt;
+   if(keys.KeyW)c.speed+=30*dt;if(keys.KeyS)c.speed-=(c.speed>0?42:18)*dt;if(!fw)c.speed*=1-1.1*dt;if(keys.Space)c.speed*=1-4*dt;
    c.speed=Math.max(-10,Math.min(38,c.speed));c.h+=steer*2*dt*Math.max(-1,Math.min(1,c.speed/6));
    c.x+=Math.sin(c.h)*c.speed*dt;c.z+=Math.cos(c.h)*c.speed*dt;if(push(c,2.2))c.speed*=-.35;
    c.g.position.set(c.x,0,c.z);c.g.rotation.y=c.h;yaw=lerpA(yaw,c.h+PI,dt*(keys.Fire?0:1.6));
@@ -411,7 +450,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
    if(hit){if(b.l>0)spark(p);scene.remove(b.m);bullets.splice(i,1)}}
   for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.l-=dt;s.m.scale.multiplyScalar(1.12);if(s.l<=0){scene.remove(s.m);sparks.splice(i,1)}}
   hset('fl','<i class="fa-solid fa-spa"></i> '+got+' / '+(got+flowers.length));hset('am',reload>0?'RELOAD':'<i class="fa-solid fa-gun"></i> '+ammo+' / 12');$('am').style.display=mode==='walk'&&U.shoot?'':'none';document.body.classList.toggle('car',mode==='car');
-  const dist=mode==='car'?9.5:5,ty=mode==='car'?1.8:1.5,tx=P.x,tz=P.z;
+  const dist=mode==='car'?11:5,ty=mode==='car'?2.0:1.5,tx=P.x,tz=P.z;
   cam.position.set(tx+Math.sin(yaw)*Math.cos(pitch)*dist,Math.max(.6,ty+Math.sin(pitch)*dist),tz+Math.cos(yaw)*Math.cos(pitch)*dist);
   shake*=.8;cam.position.x+=(R()-.5)*shake;cam.position.y+=(R()-.5)*shake;cam.lookAt(tx,ty,tz);if(inCS)cutCam(dt);drawMM();
  }else{cam.position.set(P.x+Math.sin(now/6000)*30,12,P.z+Math.cos(now/6000)*30);cam.lookAt(P.x,3,P.z);girl.position.set(P.x,0,P.z)}
