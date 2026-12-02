@@ -39,18 +39,17 @@
     background-image: radial-gradient(circle at 20% -10%, #1c2747 0%, #070b16 60%) !important;
     background-attachment: fixed;
     color: var(--ink) !important;
-    -webkit-text-fill-color: var(--ink); /* Принудительный цвет текста */
+    -webkit-text-fill-color: var(--ink);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center; /* Центрирование по вертикали */
+    justify-content: center;
     min-height: 100vh;
     overflow-x: hidden;
     padding: 16px;
     padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 
-  /* Защита карточек от инверсии цветов Safari */
   .card, .fault, .btn, h1, h2, p, div, span {
     -webkit-text-fill-color: currentColor;
   }
@@ -61,7 +60,7 @@
     width: 100%; 
     max-width: 500px; 
     display: none; 
-    margin: auto; /* Идеальное центрирование */
+    margin: auto; 
   }
   
   .screen.active { 
@@ -82,7 +81,7 @@
     padding: 30px 24px;
     box-shadow: 0 15px 40px rgba(0,0,0,0.6);
     width: 100%;
-    text-align: center; /* Центрирование текста внутри */
+    text-align: center;
   }
 
   .kicker { 
@@ -127,7 +126,7 @@
     color: var(--ink-soft) !important; 
   }
 
-  /* Карточки косяков (слева выравнивание для читаемости) */
+  /* Карточки косяков */
   .faults { 
     display: flex; 
     flex-direction: column; 
@@ -138,7 +137,7 @@
   .fault { 
     display: flex; 
     gap: 12px; 
-    align-items: center; /* Центрирование иконки и текста */
+    align-items: center; 
     padding: 14px; 
     background-color: var(--card-bg-light) !important; 
     border: 1px solid var(--card-brd); 
@@ -147,7 +146,7 @@
     font-size: 13.5px; 
     line-height: 1.5; 
     color: var(--ink-soft) !important; 
-    text-align: left; /* Текст читается слева */
+    text-align: left; 
   }
   
   .fault b { 
@@ -219,6 +218,7 @@
     cursor: pointer; 
     transition: background 0.2s; 
     text-align: center;
+    position: relative;
   }
   
   .fix-card .fix-ico { font-size: 28px; display: block; margin-bottom: 6px; }
@@ -292,10 +292,52 @@
   .ttt-cell.win { background-color: #3a4a7e !important; border-color: var(--gold); }
   .ttt-status { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 15px; color: var(--gold-soft) !important; margin: 10px 0; }
 
-  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 260px; margin: 14px auto; }
-  .mem-card { aspect-ratio: 1; background-color: var(--card-bg-light) !important; border: 1px solid var(--card-brd); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; color: transparent; }
-  .mem-card.flipped { background-color: #fff !important; color: #000 !important; -webkit-text-fill-color: #000 !important; }
-  .mem-card.matched { background-color: #2a3a5e !important; opacity: 0.6; cursor: default; }
+  /* ── ИСПРАВЛЕННЫЕ ПАРЫ ── */
+  .mem-grid { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 8px; 
+    max-width: 260px; 
+    margin: 14px auto; 
+  }
+  .mem-card { 
+    aspect-ratio: 1; 
+    background-color: var(--card-bg-light) !important; 
+    border: 1px solid var(--card-brd); 
+    border-radius: 10px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 26px; 
+    cursor: pointer; 
+    transition: transform 0.2s, background 0.2s; 
+    position: relative;
+  }
+  /* Скрываем эмодзи, пока карта не перевернута */
+  .mem-card span {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s;
+  }
+  /* Открытая карта: белый фон и видимая эмодзи */
+  .mem-card.flipped { 
+    background-color: #fff !important; 
+    border-color: #fff;
+  }
+  .mem-card.flipped span {
+    opacity: 1;
+    transform: scale(1);
+  }
+  /* Найденная пара: затухает */
+  .mem-card.matched { 
+    background-color: #2a3a5e !important; 
+    border-color: var(--gold);
+    opacity: 0.7; 
+    cursor: default; 
+  }
+  .mem-card.matched span {
+    opacity: 0.5;
+  }
 
   .react-stage { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; background-color: var(--card-bg-light) !important; border: 1px solid var(--card-brd); border-radius: 16px; margin: 14px 0; }
   .react-stage.ready { background-color: #1a3a2e !important; border-color: #7ed9a0; }
@@ -350,9 +392,9 @@
     <p class="sub">Нажми на каждую карточку — это то, что я реально сделаю.</p>
     
     <div class="fix-grid" id="fixGrid">
-      <div class="fix-card" style="position:relative;" data-fix="listen"><span class="fix-ico">👂</span><span class="fix-label">Буду<br>слушать</span></div>
-      <div class="fix-card" style="position:relative;" data-fix="warm"><span class="fix-ico">🧣</span><span class="fix-label">Оденусь<br>тепло</span></div>
-      <div class="fix-card" style="position:relative;" data-fix="food"><span class="fix-ico">🥙</span><span class="fix-label">Додстер<br>и бабл ти</span></div>
+      <div class="fix-card" data-fix="listen"><span class="fix-ico">👂</span><span class="fix-label">Буду<br>слушать</span></div>
+      <div class="fix-card" data-fix="warm"><span class="fix-ico">🧣</span><span class="fix-label">Оденусь<br>тепло</span></div>
+      <div class="fix-card" data-fix="food"><span class="fix-ico">🥙</span><span class="fix-label">Додстер<br>и бабл ти</span></div>
     </div>
     
     <div class="fix-message" id="fixMsg">Коснись карточки — там моё обещание.</div>
@@ -419,7 +461,7 @@
     <p class="sub">Один телефон на двоих. Проходите по очереди — тут всё по-честному 💙</p>
     <div class="games-grid" id="gamesGrid">
       <div class="game-card" onclick="openGame('ttt')"><span class="g-ico">⭕</span><span class="g-name">Крестики-нолики</span><span class="g-desc">пони против пони</span></div>
-      <div class="game-card" onclick="openGame('mem')"><span class="g-ico">🃏</span><span class="g-name">Мяу-пары</span><span class="g-desc">найди пары вместе</span></div>
+      <div class="game-card" onclick="openGame('mem')"><span class="g-ico">🍔</span><span class="g-name">Вкусные пары</span><span class="g-desc">найди еду вместе</span></div>
       <div class="game-card" onclick="openGame('react')"><span class="g-ico">⚡</span><span class="g-name">Кто быстрее</span><span class="g-desc">тест на реакцию</span></div>
       <div class="game-card" onclick="openGame('rps')"><span class="g-ico">✊</span><span class="g-name">КНБ</span><span class="g-desc">камень-ножницы-бумага</span></div>
     </div>
@@ -591,42 +633,75 @@ function clickTTT(i, cell) {
 }
 function checkTTT(p) { return TTT_WINS.some(l => l.every(i => tttBoard[i] === p)); }
 
-/* Мяу-пары */
-const MEM_EMOJIS = ['🐱','😺','😸','😻','😽','🙀','😿','😾'];
+/* ── ВКУСНЫЕ ПАРЫ ── */
+const MEM_EMOJIS = ['🍔','🍕','🌭','🍟','🥤','🍩','🍦','🍫']; // 8 пар = 16 карточек
 function initMem(area) {
-  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Ищите пары по очереди</div><div class="mem-grid" id="memGrid"></div><div class="ttt-status" id="memStatus">Ход Киры</div><button class="btn ghost" style="margin-top:16px;" onclick="resetMem()">🔄 Заново</button>`;
+  area.innerHTML = `
+    <div class="divider">✦</div>
+    <div class="turn-banner">Ищите пары по очереди</div>
+    <div class="mem-grid" id="memGrid"></div>
+    <div class="ttt-status" id="memStatus">Ход Киры</div>
+    <button class="btn ghost" style="margin-top:16px;" onclick="resetMem()">🔄 Заново</button>
+  `;
   resetMem();
 }
 let memDeck = [], memFlipped = [], memMatched = [], memLock = false, memTurn = 'kira';
+
 function resetMem() {
   const g = document.getElementById('memGrid'); if (!g) return;
   g.innerHTML = ''; memFlipped = []; memMatched = []; memLock = false; memTurn = 'kira';
   document.getElementById('memStatus').textContent = 'Ход Киры';
+  
+  // Создаем колоду пар
   memDeck = [...MEM_EMOJIS, ...MEM_EMOJIS];
-  for (let i = memDeck.length-1; i>0; i--) { const j = Math.floor(Math.random()*(i+1)); [memDeck[i],memDeck[j]] = [memDeck[j],memDeck[i]]; }
+  // Перемешиваем
+  for (let i = memDeck.length-1; i>0; i--) { 
+    const j = Math.floor(Math.random()*(i+1)); 
+    [memDeck[i],memDeck[j]] = [memDeck[j],memDeck[i]]; 
+  }
+
+  // Рендерим карточки
   memDeck.forEach((e,i) => {
-    const c = document.createElement('div'); c.className = 'mem-card'; c.dataset.idx = i; c.textContent = e;
-    c.addEventListener('click', () => flipMem(i, c)); g.appendChild(c);
+    const c = document.createElement('div'); 
+    c.className = 'mem-card'; 
+    c.dataset.idx = i; 
+    // Оборачиваем эмодзи в span для управления видимостью
+    c.innerHTML = `<span>${e}</span>`; 
+    c.addEventListener('click', () => flipMem(i, c)); 
+    g.appendChild(c);
   });
 }
+
 function flipMem(i, c) {
   if (memLock || memFlipped.includes(i) || memMatched.includes(i)) return;
-  c.classList.add('flipped'); memFlipped.push(i);
+  c.classList.add('flipped'); 
+  memFlipped.push(i);
+  
   if (memFlipped.length === 2) {
     const [a,b] = memFlipped;
+    // Если нашли пару
     if (memDeck[a] === memDeck[b]) {
       memMatched.push(a,b);
       document.querySelectorAll(`.mem-card[data-idx="${a}"],.mem-card[data-idx="${b}"]`).forEach(el => el.classList.add('matched'));
       memFlipped = [];
-      if (memMatched.length === 16) { document.getElementById('memStatus').textContent = '🎉 Все пары найдены! 💙'; burstHearts(); }
-      else { memTurn = memTurn === 'kira' ? 'vitya' : 'kira'; document.getElementById('memStatus').textContent = memTurn === 'kira' ? 'Ход Киры' : 'Ход Вити'; }
+      
+      if (memMatched.length === 16) { 
+        document.getElementById('memStatus').textContent = '🎉 Все пары найдены! 💙'; 
+        burstHearts(); 
+      } else { 
+        memTurn = memTurn === 'kira' ? 'vitya' : 'kira'; 
+        document.getElementById('memStatus').textContent = memTurn === 'kira' ? 'Ход Киры' : 'Ход Вити'; 
+      }
     } else {
+      // Если ошиблись
       memLock = true;
       setTimeout(() => {
         document.querySelectorAll(`.mem-card[data-idx="${a}"],.mem-card[data-idx="${b}"]`).forEach(el => el.classList.remove('flipped'));
-        memFlipped = []; memLock = false; memTurn = memTurn === 'kira' ? 'vitya' : 'kira';
+        memFlipped = []; 
+        memLock = false; 
+        memTurn = memTurn === 'kira' ? 'vitya' : 'kira';
         document.getElementById('memStatus').textContent = memTurn === 'kira' ? 'Ход Киры' : 'Ход Вити';
-      }, 700);
+      }, 800); // Задержка, чтобы успеть запомнить
     }
   }
 }
