@@ -3,12 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0a1020">
+<meta name="theme-color" content="#070b16">
+<meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Кире — с любовью. 2,5 года 💙</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  /* Глобальный сброс и защита от авто-тем Safari */
+  * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent; 
+    -webkit-text-size-adjust: 100%;
+  }
 
   :root {
     --ink: #eaf2ff;
@@ -18,144 +26,299 @@
     --card-bg: #141d38;
     --card-bg-light: #1a2547;
     --card-brd: #2a3a5e;
-    --rose: #f0a5b8;
-    --green: #7ed9a0;
   }
 
-  html, body { height: 100%; }
+  html, body { 
+    height: 100%; 
+    width: 100%;
+  }
 
   body {
-    min-height: 100vh;
     font-family: 'Georgia', 'Times New Roman', serif;
-    background-color: #070b16; /* solid fallback */
-    background-image: radial-gradient(circle at 20% -10%, #26365e 0%, #070b16 60%),
-                      radial-gradient(circle at 110% 10%, #2b2450 0%, transparent 55%);
+    background-color: #070b16 !important;
+    background-image: radial-gradient(circle at 20% -10%, #1c2747 0%, #070b16 60%) !important;
     background-attachment: fixed;
-    color: var(--ink);
-    overflow-x: hidden;
+    color: var(--ink) !important;
+    -webkit-text-fill-color: var(--ink); /* Принудительный цвет текста */
     display: flex;
-    align-items: flex-start; /* top align for scrolling */
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Центрирование по вертикали */
+    min-height: 100vh;
+    overflow-x: hidden;
     padding: 16px;
-    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 
-  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none; }
-  .glow { display: none; } /* remove buggy glows */
+  /* Защита карточек от инверсии цветов Safari */
+  .card, .fault, .btn, h1, h2, p, div, span {
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .screen { 
+    position: relative; 
+    z-index: 2; 
+    width: 100%; 
+    max-width: 500px; 
+    display: none; 
+    margin: auto; /* Идеальное центрирование */
+  }
   
-  .candle { position: fixed; bottom: 18px; right: 18px; z-index: 5; display: flex; flex-direction: column; align-items: center; pointer-events: none; opacity: 0.85; }
-  .flame { width: 10px; height: 16px; background: radial-gradient(circle at 50% 70%, #fff2b0 0%, #ffcf5a 40%, #ff8a3c 75%, transparent 100%); border-radius: 50% 50% 45% 45%; filter: blur(1px); animation: flicker 1.6s ease-in-out infinite; transform-origin: bottom center; }
-  @keyframes flicker { 0%,100% { transform: scale(1) translateX(0); opacity: .95; } 30% { transform: scale(1.08,.92) translateX(1px); opacity: 1; } 60% { transform: scale(.95,1.05) translateX(-1px); opacity: .85; } }
-  .wax { width: 7px; height: 26px; background: linear-gradient(180deg,#f5e6c8,#d9c49a); border-radius: 3px; margin-top: -2px; box-shadow: 0 0 18px rgba(255,200,120,.35); }
-
-  .screen { position: relative; z-index: 2; width: 100%; max-width: 560px; display: none; }
-  .screen.active { display: block; animation: fadeIn 0.6s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* SOLID CARD - NO BLUR */
-  .card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--card-brd);
-    border-radius: 20px;
-    padding: 28px 20px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
-    margin-bottom: 20px;
-    position: relative;
+  .screen.active { 
+    display: flex; 
+    flex-direction: column; 
+    animation: fadeIn 0.5s ease; 
   }
-  .card::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
-  .kicker { text-align: center; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-family: system-ui, -apple-system, sans-serif; opacity: 0.9; margin-bottom: 12px; }
-  h1 { font-size: clamp(24px, 6vw, 32px); text-align: center; font-weight: 400; line-height: 1.25; color: var(--ink); margin-bottom: 10px; }
-  h1 em { font-style: italic; color: var(--gold-soft); }
-  .sub { text-align: center; font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 20px; font-family: system-ui, -apple-system, sans-serif; }
+  @keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(10px); } 
+    to { opacity: 1; transform: translateY(0); } 
+  }
 
-  .divider { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--gold); font-size: 12px; }
-  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--card-brd); }
+  .card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--card-brd);
+    border-radius: 24px;
+    padding: 30px 24px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    width: 100%;
+    text-align: center; /* Центрирование текста внутри */
+  }
 
-  .note { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.7; color: var(--ink); margin-bottom: 12px; }
-  .note strong { color: var(--gold-soft); font-weight: 600; }
-  .note.soft { color: var(--ink-soft); }
+  .kicker { 
+    font-size: 11px; 
+    letter-spacing: 3px; 
+    text-transform: uppercase; 
+    color: var(--gold) !important; 
+    font-family: system-ui, -apple-system, sans-serif; 
+    margin-bottom: 12px; 
+  }
 
-  .faults { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
-  .fault { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 12px; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
-  .fault .ico { font-size: 22px; line-height: 1; flex-shrink: 0; }
-  .fault b { color: var(--ink); font-weight: 600; }
+  h1 { 
+    font-size: clamp(24px, 6vw, 30px); 
+    font-weight: 400; 
+    line-height: 1.3; 
+    color: var(--ink) !important; 
+    margin-bottom: 12px; 
+  }
+  
+  h1 em { 
+    font-style: italic; 
+    color: var(--gold-soft) !important; 
+  }
 
-  /* SOLID BUTTONS */
-  .btn { display: block; width: 100%; padding: 16px; margin-top: 16px; border: none; border-radius: 12px; background: #d8b968; color: #1a1408; font-size: 16px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; cursor: pointer; transition: transform 0.1s; text-align: center; text-decoration: none; }
+  .sub { 
+    font-size: 14px; 
+    color: var(--ink-soft) !important; 
+    line-height: 1.5; 
+    margin-bottom: 20px; 
+    font-family: system-ui, -apple-system, sans-serif; 
+  }
+
+  .note { 
+    font-family: system-ui, -apple-system, sans-serif; 
+    font-size: 14px; 
+    line-height: 1.6; 
+    color: var(--ink) !important; 
+    margin-bottom: 12px; 
+  }
+  
+  .note.soft { 
+    color: var(--ink-soft) !important; 
+  }
+
+  /* Карточки косяков (слева выравнивание для читаемости) */
+  .faults { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    margin: 15px 0; 
+  }
+  
+  .fault { 
+    display: flex; 
+    gap: 12px; 
+    align-items: center; /* Центрирование иконки и текста */
+    padding: 14px; 
+    background-color: var(--card-bg-light) !important; 
+    border: 1px solid var(--card-brd); 
+    border-radius: 16px; 
+    font-family: system-ui, -apple-system, sans-serif; 
+    font-size: 13.5px; 
+    line-height: 1.5; 
+    color: var(--ink-soft) !important; 
+    text-align: left; /* Текст читается слева */
+  }
+  
+  .fault b { 
+    color: var(--ink) !important; 
+    font-weight: 600; 
+  }
+
+  .divider { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    margin: 20px 0; 
+    color: var(--gold) !important; 
+    font-size: 12px; 
+  }
+  
+  .divider::before, .divider::after { 
+    content: ''; 
+    flex: 1; 
+    height: 1px; 
+    background: var(--card-brd); 
+  }
+
+  /* Кнопки */
+  .btn { 
+    display: block; 
+    width: 100%; 
+    padding: 16px; 
+    margin-top: 14px; 
+    border: none; 
+    border-radius: 14px; 
+    background: var(--gold) !important; 
+    color: #1a1408 !important; 
+    font-size: 16px; 
+    font-weight: 700; 
+    font-family: system-ui, -apple-system, sans-serif; 
+    cursor: pointer; 
+    transition: transform 0.1s; 
+    text-align: center; 
+  }
+  
   .btn:active { transform: scale(0.98); }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; background: #5a4a20; color: #888; }
-  .btn.ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--card-brd); font-weight: 500; font-size: 14px; margin-top: 10px; }
-  .btn.ghost:active { background: var(--card-bg-light); }
+  .btn:disabled { opacity: 0.4; background: #5a4a20 !important; color: #888 !important; }
+  
+  .btn.ghost { 
+    background: transparent !important; 
+    color: var(--ink-soft) !important; 
+    border: 1px solid var(--card-brd); 
+    font-weight: 500; 
+    font-size: 14px; 
+    margin-top: 10px; 
+  }
+  
+  .btn.ghost:active { background: var(--card-bg-light) !important; }
 
-  .fix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
-  .fix-card { padding: 16px 8px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 14px; text-align: center; cursor: pointer; transition: background 0.2s; user-select: none; position: relative; }
-  .fix-card .fix-ico { font-size: 28px; display: block; margin-bottom: 8px; }
-  .fix-card .fix-label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; color: var(--ink-soft); line-height: 1.3; }
-  .fix-card.done { background-color: rgba(232, 200, 119, 0.15); border-color: var(--gold); }
-  .fix-card.done .fix-label { color: var(--gold-soft); }
-  .fix-card.done::after { content: '✓'; position: absolute; top: 6px; right: 8px; font-size: 14px; color: var(--gold); font-weight: bold; }
+  /* Сетка обещаний */
+  .fix-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 8px; 
+    margin: 16px 0; 
+  }
+  
+  .fix-card { 
+    padding: 16px 6px; 
+    background-color: var(--card-bg-light) !important; 
+    border: 1px solid var(--card-brd); 
+    border-radius: 16px; 
+    cursor: pointer; 
+    transition: background 0.2s; 
+    text-align: center;
+  }
+  
+  .fix-card .fix-ico { font-size: 28px; display: block; margin-bottom: 6px; }
+  .fix-card .fix-label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; color: var(--ink-soft) !important; line-height: 1.2; }
+  
+  .fix-card.done { 
+    background-color: #2a3a5e !important; 
+    border-color: var(--gold); 
+  }
+  
+  .fix-card.done .fix-label { color: var(--gold-soft) !important; }
+  .fix-card.done::after { content: '✓'; position: absolute; top: 8px; right: 10px; font-size: 14px; color: var(--gold) !important; font-weight: bold; }
 
-  .fix-message { min-height: 50px; margin-top: 12px; padding: 12px 14px; background-color: var(--card-bg-light); border-left: 3px solid var(--gold); border-radius: 8px; font-family: system-ui, -apple-system, sans-serif; font-size: 13.5px; line-height: 1.5; color: var(--gold-soft); opacity: 0; transform: translateY(5px); transition: all 0.3s; }
+  .fix-message { 
+    min-height: 50px; 
+    margin-top: 12px; 
+    padding: 14px; 
+    background-color: var(--card-bg-light) !important; 
+    border-left: 3px solid var(--gold); 
+    border-radius: 10px; 
+    font-family: system-ui, -apple-system, sans-serif; 
+    font-size: 13.5px; 
+    line-height: 1.5; 
+    color: var(--gold-soft) !important; 
+    opacity: 0; 
+    transform: translateY(5px); 
+    transition: all 0.3s; 
+    text-align: left;
+  }
+  
   .fix-message.show { opacity: 1; transform: translateY(0); }
 
-  .progress { display: flex; justify-content: center; gap: 6px; margin-top: 20px; }
-  .progress i { width: 6px; height: 6px; border-radius: 50%; background: var(--card-brd); transition: all 0.3s; }
-  .progress i.on { background: var(--gold); transform: scale(1.2); }
+  /* Прогресс-бар */
+  .progress { 
+    display: flex; 
+    justify-content: center; 
+    gap: 6px; 
+    margin-top: 20px; 
+  }
+  
+  .progress i { 
+    width: 6px; 
+    height: 6px; 
+    border-radius: 50%; 
+    background: var(--card-brd); 
+  }
+  
+  .progress i.on { 
+    background: var(--gold) !important; 
+    transform: scale(1.3); 
+  }
 
-  .heart-particle { position: fixed; pointer-events: none; z-index: 50; font-size: 18px; animation: floatUp 2s ease-out forwards; opacity: 0; }
-  @keyframes floatUp { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px) scale(1.2); } }
+  /* Букет по центру */
+  .bouquet-stage { 
+    position: relative; 
+    height: 280px; 
+    margin: 10px auto; 
+    width: 100%; 
+    max-width: 300px; 
+  }
 
+  /* Игры */
   .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
-  .game-card { padding: 16px 10px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 16px; text-align: center; cursor: pointer; transition: background 0.2s; user-select: none; }
+  .game-card { padding: 16px 10px; background-color: var(--card-bg-light) !important; border: 1px solid var(--card-brd); border-radius: 16px; cursor: pointer; text-align: center; }
   .game-card .g-ico { font-size: 32px; display: block; margin-bottom: 8px; }
-  .game-card .g-name { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
-  .game-card .g-desc { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; color: var(--ink-soft); margin-top: 4px; line-height: 1.3; }
+  .game-card .g-name { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; color: var(--ink) !important; }
+  .game-card .g-desc { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; color: var(--ink-soft) !important; margin-top: 4px; }
 
-  .ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 260px; margin: 0 auto; }
-  .ttt-cell { aspect-ratio: 1; background-color: var(--card-bg-light); border: 2px solid var(--card-brd); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; cursor: pointer; user-select: none; }
-  .ttt-cell.win { background-color: rgba(232, 200, 119, 0.2); border-color: var(--gold); }
-  .ttt-status { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 15px; min-height: 24px; color: var(--gold-soft); margin: 10px 0; }
+  .ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 260px; margin: 10px auto; }
+  .ttt-cell { aspect-ratio: 1; background-color: var(--card-bg-light) !important; border: 2px solid var(--card-brd); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; cursor: pointer; }
+  .ttt-cell.win { background-color: #3a4a7e !important; border-color: var(--gold); }
+  .ttt-status { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 15px; color: var(--gold-soft) !important; margin: 10px 0; }
 
-  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 280px; margin: 14px auto; }
-  .mem-card { aspect-ratio: 1; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; color: transparent; transition: background 0.2s; }
-  .mem-card.flipped { background-color: #fff; color: inherit; }
-  .mem-card.matched { background-color: rgba(232, 200, 119, 0.2); opacity: 0.6; cursor: default; }
+  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 260px; margin: 14px auto; }
+  .mem-card { aspect-ratio: 1; background-color: var(--card-bg-light) !important; border: 1px solid var(--card-brd); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; color: transparent; }
+  .mem-card.flipped { background-color: #fff !important; color: #000 !important; -webkit-text-fill-color: #000 !important; }
+  .mem-card.matched { background-color: #2a3a5e !important; opacity: 0.6; cursor: default; }
 
-  .react-stage { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); border-radius: 16px; margin: 14px 0; }
-  .react-stage.ready { background-color: rgba(126, 217, 160, 0.15); border-color: var(--green); }
-  .react-big { font-size: 22px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; text-align: center; color: var(--ink); }
-  .react-btn { padding: 18px 36px; border-radius: 12px; border: none; background: #d8b968; color: #1a1408; font-size: 18px; font-weight: 800; font-family: system-ui, -apple-system, sans-serif; cursor: pointer; }
-  .react-btn:active { transform: scale(0.96); }
-  .react-msg { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--ink-soft); text-align: center; }
+  .react-stage { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; background-color: var(--card-bg-light) !important; border: 1px solid var(--card-brd); border-radius: 16px; margin: 14px 0; }
+  .react-stage.ready { background-color: #1a3a2e !important; border-color: #7ed9a0; }
+  .react-big { font-size: 22px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; color: var(--ink) !important; text-align: center; }
+  .react-btn { padding: 18px 36px; border-radius: 12px; border: none; background: var(--gold) !important; color: #1a1408 !important; font-size: 18px; font-weight: 800; font-family: system-ui, -apple-system, sans-serif; cursor: pointer; }
+  .react-msg { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--ink-soft) !important; text-align: center; }
 
   .rps-battle { display: flex; justify-content: space-around; align-items: center; width: 100%; margin-bottom: 10px; }
   .rps-hand { font-size: 48px; min-height: 56px; display: flex; align-items: center; justify-content: center; }
   .rps-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
-  .rps-choose { padding: 14px 8px; border-radius: 12px; background-color: var(--card-bg-light); border: 1px solid var(--card-brd); font-size: 28px; cursor: pointer; }
-  .rps-choose:active { background-color: rgba(232, 200, 119, 0.2); }
-  .rps-result { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; color: var(--gold-soft); text-align: center; margin: 10px 0; }
+  .rps-choose { padding: 14px 8px; border-radius: 12px; background-color: var(--card-bg-light) !important; border: 1px solid var(--card-brd); font-size: 28px; cursor: pointer; }
+  .rps-result { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; color: var(--gold-soft) !important; text-align: center; margin: 10px 0; }
 
-  .turn-banner { text-align: center; padding: 10px; background-color: rgba(232, 200, 119, 0.1); border: 1px solid var(--card-brd); border-radius: 10px; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; color: var(--gold-soft); margin-bottom: 12px; }
+  .turn-banner { text-align: center; padding: 10px; background-color: #2a3a5e !important; border-radius: 10px; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; color: var(--ink) !important; margin-bottom: 12px; }
 
-  .proposal { text-align: center; padding: 24px 16px; background-color: var(--card-bg-light); border: 1px solid var(--gold); border-radius: 18px; margin: 16px 0; }
+  .proposal { text-align: center; padding: 24px 16px; background-color: var(--card-bg-light) !important; border: 1px solid var(--gold); border-radius: 20px; margin: 16px 0; }
   .proposal .big { font-size: 40px; display: block; margin-bottom: 10px; }
-  .proposal h2 { font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 12px; }
-  .proposal p { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
-
+  .proposal h2 { font-size: 18px; font-weight: 400; color: var(--ink) !important; margin-bottom: 12px; line-height: 1.4; }
+  .proposal p { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--ink-soft) !important; line-height: 1.6; }
   .choice-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-
-  .thanks { text-align: center; }
-  .thanks .big { font-size: 48px; display: block; margin-bottom: 12px; }
-  .thanks h2 { font-size: 22px; color: var(--gold-soft); margin-bottom: 12px; }
-  .thanks p { font-family: system-ui, -apple-system, sans-serif; font-size: 15px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 10px; }
-
-  .bouquet-stage { position: relative; height: 300px; margin: 12px 0; }
 </style>
 </head>
 <body>
-
-<div class="candle" aria-hidden="true"><div class="flame"></div><div class="wax"></div></div>
 
 <!-- ЭКРАН 1 -->
 <div class="screen active" id="s1">
@@ -164,11 +327,13 @@
     <h1>Кира, мне очень <em>стыдно</em>.</h1>
     <p class="sub">Не хочу оправдываться. Хочу сказать как есть — и попробовать всё исправить.</p>
     <div class="note">Я знаю, что вчера был не прав. И сегодня тоже. Ты обиделась — и я это заслужил. Вот три вещи, за которые мне правда стыдно:</div>
+    
     <div class="faults">
-      <div class="fault"><span class="ico">👂</span><span><b>Я тебя не слушал.</b> Ты говорила — а я был где-то в своих мыслях. Это несправедливо по отношению к тебе.</span></div>
-      <div class="fault"><span class="ico">🧥</span><span><b>Пошёл без шапки и в осенней куртке зимой.</b> Глупо и по-детски. Ты переживала, а я отмахнулся.</span></div>
-      <div class="fault"><span class="ico">🥙</span><span><b>Не купил додстер и бабл ти.</b> Ты просила — а я забыл. Хотя знаю, как ты это любишь.</span></div>
+      <div class="fault"><span class="ico">👂</span><span><b>Я тебя не слушал.</b> Ты говорила — а я был в своих мыслях.</span></div>
+      <div class="fault"><span class="ico">🧥</span><span><b>Без шапки и в осенней куртке зимой.</b> Ты переживала, а я отмахнулся.</span></div>
+      <div class="fault"><span class="ico">🥙</span><span><b>Не купил додстер и бабл ти.</b> Ты просила — а я забыл.</span></div>
     </div>
+
     <div class="divider">✦</div>
     <div class="note soft">Я не прошу забыть это сразу. Просто дай мне шанс показать, что я услышал.</div>
     <button class="btn" onclick="go(2)">Я хочу исправить →</button>
@@ -182,15 +347,18 @@
   <div class="card">
     <div class="kicker">шаг второй · по делу</div>
     <h1>Не словами, а <em>делами</em></h1>
-    <p class="sub">Нажми на каждую карточку — это то, что я реально сделаю. Без «потом».</p>
+    <p class="sub">Нажми на каждую карточку — это то, что я реально сделаю.</p>
+    
     <div class="fix-grid" id="fixGrid">
-      <div class="fix-card" data-fix="listen"><span class="fix-ico">👂</span><span class="fix-label">Буду слушать</span></div>
-      <div class="fix-card" data-fix="warm"><span class="fix-ico">🧣</span><span class="fix-label">Оденусь тепло</span></div>
-      <div class="fix-card" data-fix="food"><span class="fix-ico">🥙</span><span class="fix-label">Додстер и бабл ти</span></div>
+      <div class="fix-card" style="position:relative;" data-fix="listen"><span class="fix-ico">👂</span><span class="fix-label">Буду<br>слушать</span></div>
+      <div class="fix-card" style="position:relative;" data-fix="warm"><span class="fix-ico">🧣</span><span class="fix-label">Оденусь<br>тепло</span></div>
+      <div class="fix-card" style="position:relative;" data-fix="food"><span class="fix-ico">🥙</span><span class="fix-label">Додстер<br>и бабл ти</span></div>
     </div>
+    
     <div class="fix-message" id="fixMsg">Коснись карточки — там моё обещание.</div>
     <div class="divider">✦</div>
-    <div class="note soft">И это не «на один раз». Это то, что я буду делать дальше — потому что ты важнее моего упрямства.</div>
+    <div class="note soft">Это то, что я буду делать дальше — потому что ты важнее моего упрямства.</div>
+    
     <button class="btn" id="fixNext" onclick="go(3)" disabled>Открой все три →</button>
     <button class="btn ghost" onclick="go(5)">пропустить</button>
     <div class="progress"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -203,7 +371,7 @@
     <div class="kicker">2 года 6 месяцев · 913 дней</div>
     <h1>Ты — <em>не «просто»</em>.</h1>
     <p class="sub">За это время было всякое. Но я ни разу не пожалел, что выбрал тебя.</p>
-    <div class="note">2,5 года — это не «привычка». Это сотни разговоров до утра, твои любимые шутки, которые я выучил наизусть, и то, как ты злишься, когда я туплю. Я всё это люблю. Даже когда ты обижаешься — я люблю тебя ещё сильнее и хочу быть лучше.</div>
+    <div class="note">2,5 года — это не «привычка». Это сотни разговоров до утра, твои любимые шутки, которые я выучил наизусть. Я всё это люблю. Даже когда ты обижаешься — я люблю тебя ещё сильнее и хочу быть лучше.</div>
     <div class="note soft">Я не идеальный. Но я твой. И я готов расти — ради нас.</div>
     <div class="divider">✦</div>
     <button class="btn" onclick="go(4)">Дальше →</button>
@@ -233,7 +401,7 @@
     <div class="proposal">
       <span class="big">💙</span>
       <h2>Кира, я не прошу забыть всё сразу.<br>Я прошу <em>дать мне шанс</em>.</h2>
-      <p>Давай просто проведём время вместе — как ты захочешь. Ты выбираешь игру, я иду за тобой. Без обид, без «я знаю лучше». Только ты и я.</p>
+      <p>Давай просто проведём время вместе — как ты захочешь. Ты выбираешь игру, я иду за тобой.</p>
     </div>
     <div class="choice-row">
       <button class="btn" onclick="accepted()">💙 Хорошо. Давай попробуем</button>
@@ -264,15 +432,12 @@
 <!-- ЭКРАН 7 -->
 <div class="screen" id="s7">
   <div class="card">
-    <div class="thanks">
-      <span class="big">🥹</span>
-      <h2>Спасибо, Кира. Правда.</h2>
-      <p>Ты только что сделала меня самым счастливым. Я не подведу — ни сегодня, ни завтра.</p>
-      <p>Выбирай, во что играем. Я в деле. 💙</p>
-      <div style="margin-top:16px;display:inline-block;padding:10px 16px;background-color:rgba(232,200,119,.1);border:1px solid var(--gold);border-radius:10px;color:var(--gold-soft);font-family:system-ui;font-size:14px;">🎮 Жду твой выбор в чате</div>
-    </div>
+    <div class="kicker">спасибо</div>
+    <h1>Ты <em>лучшая</em>.</h1>
+    <p class="sub">Спасибо, что дала шанс. Я не подведу.</p>
+    <div class="note">Выбирай, во что играем. Я в деле. 💙</div>
     <div class="divider">✦</div>
-    <p class="note soft" style="text-align:center;">И не забудь: я всё ещё должен тебе додстер и бабл ти. Это уже не обсуждается 😌</p>
+    <div class="note soft">И не забудь: я всё ещё должен тебе додстер и бабл ти. Это уже не обсуждается 😌</div>
     <button class="btn" onclick="go(6)" style="margin-top:10px;">🎮 Открыть комнату игр</button>
     <button class="btn ghost" onclick="location.reload()">пройти заново</button>
     <div class="progress"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
@@ -295,9 +460,7 @@ function spawnHeart() {
   const el = document.createElement('div');
   el.className = 'heart-particle';
   el.textContent = ['💙','🤍','💛','💐'][Math.floor(Math.random()*4)];
-  el.style.left = (Math.random()*80+10)+'vw';
-  el.style.top = (Math.random()*40+50)+'vh';
-  el.style.fontSize = (14+Math.random()*14)+'px';
+  el.style.cssText = `position:fixed;left:${Math.random()*80+10}vw;top:${Math.random()*40+50}vh;font-size:${14+Math.random()*14}px;pointer-events:none;z-index:50;animation:floatUp 2s ease-out forwards;`;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2000);
 }
@@ -305,9 +468,9 @@ function burstHearts() { for (let i=0;i<8;i++) setTimeout(spawnHeart, i*150); }
 
 /* ОБЕЩАНИЯ */
 const FIX_MESSAGES = {
-  listen: '👂 Обещаю: когда ты говоришь — я кладу телефон, смотрю тебе в глаза и слушаю. По-настоящему. Твои слова — не фон.',
-  warm: '🧣 Обещаю: шапка, тёплая куртка, шарф. Больше никакой «мне не холодно». Я берегу себя для тебя — и для нас.',
-  food: '🥙 Обещаю: додстер и бабл ти — уже в списке. И не «когда-нибудь». Скоро. Ты только скажи какой вкус бабл ти.'
+  listen: '👂 Обещаю: когда ты говоришь — я кладу телефон, смотрю тебе в глаза и слушаю.',
+  warm: '🧣 Обещаю: шапка, тёплая куртка, шарф. Я берегу себя для тебя — и для нас.',
+  food: '🥙 Обещаю: додстер и бабл ти — уже в списке. Ты только скажи какой вкус бабл ти.'
 };
 let fixedCount = 0;
 const fixedSet = new Set();
@@ -332,10 +495,10 @@ document.querySelectorAll('.fix-card').forEach(card => {
 /* БУКЕТ */
 const FLOWERS = [
   { emoji: '🌹', msg: 'Кира, ты — моё самое тёплое место. Спасибо, что ты рядом.' },
-  { emoji: '🌸', msg: 'Прости, что не слушал. Ты заслуживаешь большего внимания — и ты его получишь.' },
-  { emoji: '🌷', msg: 'Ты переживала за меня зимой — а я отмахнулся. Больше так не будет, обещаю.' },
+  { emoji: '🌸', msg: 'Прости, что не слушал. Ты заслуживаешь большего внимания.' },
+  { emoji: '🌷', msg: 'Ты переживала за меня зимой — а я отмахнулся. Больше так не будет.' },
   { emoji: '🌻', msg: 'Додстер и бабл ти — уже в планах. А ты — в сердце. Всегда.' },
-  { emoji: '🌼', msg: '2,5 года — это только начало. Я хочу ещё много-много лет с тобой.' },
+  { emoji: '🌼', msg: '2,5 года — это только начало. Я хочу ещё много лет с тобой.' },
   { emoji: '💐', msg: 'Ты — лучшая. Даже когда обижаешься. Особенно когда обижаешься 💙' },
   { emoji: '🥀', msg: 'Прости, если был резок. Я учусь быть мягче — ради тебя.' }
 ];
@@ -347,12 +510,11 @@ function initBouquet() {
   stage.dataset.done = '1';
   stage.innerHTML = '';
   
-  // Простая ваза
   const vase = document.createElement('div');
   vase.style.cssText = 'position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100px;height:80px;background-color:#2a3a5e;border-radius:10px 10px 40px 40px;border:1px solid #e8c877;z-index:1;';
   stage.appendChild(vase);
 
-  const pos = [{x:-80,y:-30,r:-20},{x:-45,y:-70,r:-10},{x:-15,y:-130,r:-5},{x:0,y:-60,r:0},{x:15,y:-130,r:5},{x:45,y:-70,r:10},{x:80,y:-30,r:20}];
+  const pos = [{x:-80,y:-30},{x:-45,y:-70},{x:-15,y:-130},{x:0,y:-60},{x:15,y:-130},{x:45,y:-70},{x:80,y:-30}];
   
   FLOWERS.forEach((f,i) => {
     const p = pos[i];
@@ -366,7 +528,7 @@ function initBouquet() {
 function bloomFlower(el, idx) {
   if (bloomedSet.has(idx)) return;
   bloomedSet.add(idx); bloomedCount++;
-  el.style.transform = 'translateX(-50%) scale(1.5)';
+  el.style.transform = 'translateX(-50%) scale(1.4)';
   const msg = document.getElementById('bouquetMsg');
   msg.textContent = FLOWERS[idx].msg;
   msg.classList.remove('show'); void msg.offsetWidth; msg.classList.add('show');
@@ -375,7 +537,6 @@ function bloomFlower(el, idx) {
     const btn = document.getElementById('bouquetNext');
     btn.disabled = false;
     btn.textContent = 'Все цветы — твои. Дальше →';
-    for (let i=0;i<5;i++) setTimeout(spawnHeart, i*100);
   }
 }
 
@@ -384,14 +545,12 @@ function accepted() { go(7); for (let i=0;i<10;i++) setTimeout(spawnHeart, i*100
 function needTime() {
   const ov = document.createElement('div');
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(7,11,22,0.9);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;';
-  ov.innerHTML = `<div class="card" style="text-align:center;animation:fadeIn 0.3s;"><h3 style="color:var(--gold-soft);margin-bottom:12px;font-weight:400;">Я понимаю. Правда.</h3><p class="note soft">Ты имеешь полное право на это. Я не буду давить. Когда будешь готова — я рядом. И додстер с бабл ти никуда не денутся 💙</p><button class="btn" onclick="this.closest('div').parentNode.remove()">Спасибо</button></div>`;
+  ov.innerHTML = `<div class="card" style="text-align:center;animation:fadeIn 0.3s;"><h3 style="color:#f3dfa8;margin-bottom:12px;font-weight:400;">Я понимаю. Правда.</h3><p class="note soft">Ты имеешь полное право на это. Я не буду давить. Когда будешь готова — я рядом. И додстер с бабл ти никуда не денутся 💙</p><button class="btn" onclick="this.closest('div').parentNode.remove()">Спасибо</button></div>`;
   document.body.appendChild(ov);
 }
 
 /* ИГРЫ */
-let activeGame = null;
 function openGame(name) {
-  activeGame = name;
   const area = document.getElementById('gameArea');
   area.innerHTML = '';
   if (name === 'ttt') initTTT(area);
@@ -474,7 +633,7 @@ function flipMem(i, c) {
 
 /* Реакция */
 function initReact(area) {
-  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Жмите по кнопке по очереди. Побеждает тот, у кого реакция быстрее ⚡</div><div class="react-stage" id="reactStage"><div class="react-big" id="reactBig">Нажми «Готов» и жди сигнала</div><button class="react-btn" id="reactBtn" onclick="reactGo()">Готов!</button><div class="react-msg" id="reactMsg"></div></div><button class="btn ghost" style="margin-top:16px;" onclick="initReact(document.getElementById('gameArea'))">🔄 Заново</button>`;
+  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Жмите по очереди. Побеждает реакция ⚡</div><div class="react-stage" id="reactStage"><div class="react-big" id="reactBig">Нажми «Готов» и жди сигнала</div><button class="react-btn" id="reactBtn" onclick="reactGo()">Готов!</button><div class="react-msg" id="reactMsg"></div></div><button class="btn ghost" style="margin-top:16px;" onclick="initReact(document.getElementById('gameArea'))">🔄 Заново</button>`;
   reactKira = null; reactVitya = null; reactState = 'idle';
 }
 let reactState = 'idle', reactStart = 0, reactKira = null, reactVitya = null;
@@ -501,7 +660,7 @@ function reactGo() {
 /* КНБ */
 const RPS_CHOICES = [ { id: 'rock', emoji: '✊', beats: 'scissors' }, { id: 'scissors', emoji: '✌️', beats: 'paper' }, { id: 'paper', emoji: '✋', beats: 'rock' } ];
 function initRPS(area) {
-  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Кира выбирает, потом Витя. Без подглядываний! 😄</div><div class="rps-battle"><div class="rps-side"><div class="rps-hand" id="rpsKira">❓</div><div style="text-align:center;font-size:12px;color:#b0c4e0;">Кира</div></div><div style="font-size:20px;color:#e8c877;font-weight:bold;">VS</div><div class="rps-side"><div class="rps-hand" id="rpsVitya">❓</div><div style="text-align:center;font-size:12px;color:#b0c4e0;">Витя</div></div></div><div class="rps-result" id="rpsResult">Ход Киры</div><div class="rps-buttons" id="rpsButtons">${RPS_CHOICES.map(c => `<button class="rps-choose" onclick="rpsChoose('${c.id}')">${c.emoji}</button>`).join('')}</div><div style="text-align:center;font-size:13px;color:#b0c4e0;margin-top:10px;" id="rpsScore">Счёт: 0 — 0</div><button class="btn ghost" style="margin-top:16px;" onclick="initRPS(document.getElementById('gameArea'))">🔄 Заново</button>`;
+  area.innerHTML = `<div class="divider">✦</div><div class="turn-banner">Кира выбирает, потом Витя 😄</div><div class="rps-battle"><div class="rps-side"><div class="rps-hand" id="rpsKira">❓</div><div style="text-align:center;font-size:12px;color:#b0c4e0;">Кира</div></div><div style="font-size:20px;color:#e8c877;font-weight:bold;">VS</div><div class="rps-side"><div class="rps-hand" id="rpsVitya">❓</div><div style="text-align:center;font-size:12px;color:#b0c4e0;">Витя</div></div></div><div class="rps-result" id="rpsResult">Ход Киры</div><div class="rps-buttons" id="rpsButtons">${RPS_CHOICES.map(c => `<button class="rps-choose" onclick="rpsChoose('${c.id}')">${c.emoji}</button>`).join('')}</div><div style="text-align:center;font-size:13px;color:#b0c4e0;margin-top:10px;" id="rpsScore">Счёт: 0 — 0</div><button class="btn ghost" style="margin-top:16px;" onclick="initRPS(document.getElementById('gameArea'))">🔄 Заново</button>`;
   rpsTurn = 'kira'; rpsKiraChoice = null; rpsVityaChoice = null; rpsKiraScore = 0; rpsVityaScore = 0;
 }
 let rpsTurn = 'kira', rpsKiraChoice = null, rpsVityaChoice = null, rpsKiraScore = 0, rpsVityaScore = 0;
@@ -519,7 +678,7 @@ function rpsChoose(id) {
     document.getElementById('rpsResult').textContent = res;
     document.getElementById('rpsScore').textContent = `Счёт: ${rpsKiraScore} — ${rpsVityaScore}`;
     if (rpsKiraScore + rpsVityaScore >= 3) {
-      document.getElementById('rpsButtons').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:12px;color:var(--gold-soft);font-weight:700;font-size:15px;">${rpsKiraScore > rpsVityaScore ? '🏆 Кира побеждает!' : rpsVityaScore > rpsKiraScore ? '🏆 Витя побеждает!' : '🤝 Ничья!'}</div>`;
+      document.getElementById('rpsButtons').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:12px;color:#f3dfa8;font-weight:700;font-size:15px;">${rpsKiraScore > rpsVityaScore ? '🏆 Кира побеждает!' : rpsVityaScore > rpsKiraScore ? '🏆 Витя побеждает!' : '🤝 Ничья!'}</div>`;
       burstHearts();
     } else {
       setTimeout(() => {
