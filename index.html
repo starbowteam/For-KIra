@@ -3,1090 +3,795 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Кирусе от Вити — Роблокс? 💙</title>
+<title>Кире — с любовью. 2,5 года 💙</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+  :root {
+    --ink: #eaf2ff;
+    --ink-soft: #b9cbe8;
+    --gold: #e8c877;
+    --gold-soft: #f3dfa8;
+    --glass: rgba(20, 32, 58, 0.55);
+    --glass-brd: rgba(160, 200, 255, 0.22);
+    --deep: #0a1020;
+    --deep2: #131c33;
+    --rose: #f0a5b8;
+  }
+
+  html, body { height: 100%; }
+
   body {
     min-height: 100vh;
-    font-family: 'Segoe UI', 'Comic Sans MS', sans-serif;
-    background: linear-gradient(160deg, #d6ecff 0%, #a8d4ff 45%, #7cb8f5 100%);
-    padding: 16px;
-    color: #1e5c99;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, #26365e 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, #2b2450 0%, transparent 55%),
+      linear-gradient(160deg, #070b16 0%, #0d1428 45%, #141d38 100%);
+    color: var(--ink);
     overflow-x: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 18px;
   }
 
-  .bubble {
+  /* ── звёзды и свечение ── */
+  #stars {
+    position: fixed; inset: 0;
+    z-index: 0; pointer-events: none;
+  }
+  .glow {
     position: fixed;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.75), rgba(255,255,255,0.05));
-    animation: float 14s infinite ease-in-out;
+    filter: blur(80px);
     pointer-events: none;
     z-index: 0;
+    opacity: .35;
   }
-  @keyframes float {
-    0%,100% { transform: translateY(0) translateX(0); opacity: .5; }
-    50% { transform: translateY(-55px) translateX(35px); opacity: 1; }
+  .glow.g1 { width: 420px; height: 420px; background: #2f4a8a; top: -120px; left: -100px; animation: drift 22s ease-in-out infinite; }
+  .glow.g2 { width: 360px; height: 360px; background: #5a3a6e; bottom: -140px; right: -80px; animation: drift 26s ease-in-out infinite reverse; }
+  .glow.g3 { width: 280px; height: 280px; background: #8a6a2f; top: 40%; right: 10%; opacity: .18; animation: drift 30s ease-in-out infinite; }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.08); }
   }
 
+  /* ── свеча ── */
+  .candle {
+    position: fixed;
+    bottom: 18px; right: 18px;
+    z-index: 5;
+    display: flex; flex-direction: column; align-items: center;
+    pointer-events: none;
+    opacity: .85;
+  }
+  .flame {
+    width: 10px; height: 16px;
+    background: radial-gradient(circle at 50% 70%, #fff2b0 0%, #ffcf5a 40%, #ff8a3c 75%, transparent 100%);
+    border-radius: 50% 50% 45% 45%;
+    filter: blur(1px);
+    animation: flicker 1.6s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes flicker {
+    0%,100% { transform: scale(1) translateX(0); opacity: .95; }
+    30% { transform: scale(1.08, .92) translateX(1px); opacity: 1; }
+    60% { transform: scale(.95, 1.05) translateX(-1px); opacity: .85; }
+  }
+  .wax {
+    width: 7px; height: 26px;
+    background: linear-gradient(180deg, #f5e6c8, #d9c49a);
+    border-radius: 3px;
+    margin-top: -2px;
+    box-shadow: 0 0 18px rgba(255, 200, 120, .35);
+  }
+
+  /* ── экраны ── */
   .screen {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 520px;
+    max-width: 560px;
     display: none;
-    animation: slideUp .5s cubic-bezier(.2,1.2,.5,1);
   }
-  .screen.active { display: block; }
-
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(30px) scale(.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+  .screen.active { display: block; animation: reveal .9s cubic-bezier(.16,1,.3,1); }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(4px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
   }
 
   .card {
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(14px);
-    border-radius: 30px;
-    padding: 28px 22px;
-    box-shadow: 0 24px 60px rgba(30,92,153,0.3), inset 0 0 0 2px rgba(255,255,255,0.9);
+    position: relative;
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    border: 1px solid var(--glass-brd);
+    border-radius: 26px;
+    padding: 34px 26px 28px;
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.08),
+      inset 0 0 60px rgba(80,120,200,0.05);
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,200,119,.7), transparent);
+  }
+
+  .kicker {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Segoe UI', sans-serif;
+    opacity: .85;
+    margin-bottom: 14px;
   }
 
   h1 {
-    font-size: clamp(24px, 6vw, 32px);
+    font-size: clamp(26px, 6.4vw, 36px);
     text-align: center;
-    margin-bottom: 8px;
-    text-shadow: 1px 1px 0 #fff;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 10px;
   }
+  h1 em {
+    font-style: italic;
+    color: var(--gold-soft);
+  }
+
   .sub {
     text-align: center;
-    font-size: clamp(14px, 3.6vw, 16px);
-    color: #4a92d6;
-    margin-bottom: 16px;
-    line-height: 1.5;
+    font-size: clamp(14px, 3.6vw, 15.5px);
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 22px;
+    font-family: 'Segoe UI', sans-serif;
   }
 
-  .box {
-    border-radius: 20px;
-    padding: 14px 18px;
-    margin-bottom: 12px;
-    font-size: clamp(14px, 3.8vw, 16px);
-    line-height: 1.6;
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 18px 0;
+    color: var(--gold);
+    font-size: 13px;
   }
-  .box.blue { background: #eaf6ff; border-left: 6px solid #4a92d6; }
-  .box.yellow { background: #fff7b0; border-left: 6px solid #ffd93b; }
-  .box.pink { background: #ffe8f0; border-left: 6px solid #ff9ec4; }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,200,119,.45), transparent);
+  }
 
+  .note {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: clamp(14px, 3.7vw, 15.5px);
+    line-height: 1.75;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .note strong { color: var(--gold-soft); font-weight: 600; }
+  .note.soft { color: var(--ink-soft); }
+
+  /* ── три косяка ── */
+  .faults {
+    display: flex; flex-direction: column; gap: 12px;
+    margin: 6px 0 4px;
+  }
+  .fault {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 15px 16px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(160,200,255,0.12);
+    border-radius: 16px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    transition: all .3s;
+  }
+  .fault .ico {
+    font-size: 24px; line-height: 1;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.4));
+  }
+  .fault b { color: var(--ink); font-weight: 600; }
+
+  /* ── кнопки ── */
   .btn {
     display: block;
     width: 100%;
-    padding: 15px;
-    margin-top: 16px;
+    padding: 16px 20px;
+    margin-top: 18px;
     border: none;
-    border-radius: 50px;
-    background: linear-gradient(135deg, #7cb8f5, #2f6fb0);
-    color: #fff;
-    font-size: clamp(15px, 4vw, 17px);
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all .25s;
-    box-shadow: 0 8px 22px rgba(47,111,176,0.4);
-    letter-spacing: .5px;
-    text-align: center;
-    text-decoration: none;
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(47,111,176,0.55); filter: brightness(1.08); }
-  .btn:active { transform: translateY(0); }
-  .btn.secondary {
-    background: linear-gradient(135deg, #a8d4ff, #6aa9dd);
-    box-shadow: 0 8px 22px rgba(106,169,221,0.4);
-  }
-  .btn.small { padding: 11px 18px; font-size: 14px; width: auto; display: inline-block; margin: 6px 4px 0; }
-
-  .skip-link {
-    display: block;
-    text-align: center;
-    margin-top: 14px;
-    font-size: 13px;
-    color: #8fb9dd;
-    text-decoration: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    transition: color .2s;
-    width: 100%;
-    padding: 6px;
-  }
-  .skip-link:hover { color: #4a92d6; }
-
-  .meow26 {
-    text-align: center;
-    background: linear-gradient(135deg, #fff7b0, #ffe27a);
-    color: #7a5c00;
-    padding: 10px 14px;
-    border-radius: 14px;
-    font-weight: 700;
-    font-size: clamp(13px, 3.4vw, 14px);
-    margin-top: 16px;
-    box-shadow: 0 6px 18px rgba(255,215,60,0.35);
-    animation: pulseNote 1.8s ease-in-out infinite;
-  }
-  @keyframes pulseNote { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
-
-  /* ═══════ БУКЕТ ═══════ */
-  .bouquet-stage {
-    position: relative;
-    height: 360px;
-    margin: 16px 0 8px;
-  }
-  .bouquet-wrap-paper {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 130px;
-    height: 110px;
-    background: linear-gradient(180deg, #ffe4ec, #ffb6c9);
-    clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
-    z-index: 1;
-    box-shadow: inset 0 -30px 40px rgba(255,120,150,0.3);
-  }
-  .bouquet-ribbon {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 38px;
-    z-index: 3;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.15));
-  }
-  .flower-wrap {
-    position: absolute;
-    bottom: 110px;
-    left: 50%;
-    transform: translateX(-50%) translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0));
-    z-index: 2;
-  }
-  .flower {
-    font-size: 42px;
-    cursor: pointer;
-    transition: transform .35s cubic-bezier(.2,1.5,.5,1), filter .3s;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.2));
-    animation: sway 3.2s ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-    display: block;
-    user-select: none;
-  }
-  @keyframes sway {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: rotate(4deg); }
-  }
-  .flower:hover { filter: drop-shadow(0 3px 8px rgba(0,0,0,0.3)) brightness(1.15); }
-  .flower.bloomed {
-    transform: scale(1.55) rotate(-8deg);
-    filter: drop-shadow(0 0 20px gold) brightness(1.2);
-    animation: none;
-  }
-
-  .bouquet-message {
-    min-height: 56px;
-    text-align: center;
-    font-size: clamp(14px, 3.8vw, 16px);
-    font-weight: 700;
-    color: #2f6fb0;
-    padding: 12px 16px;
-    background: #eaf6ff;
     border-radius: 16px;
+    background: linear-gradient(135deg, #d8b968 0%, #b8923f 100%);
+    color: #1a1408;
+    font-size: clamp(15px, 4vw, 16.5px);
+    font-weight: 700;
+    font-family: 'Segoe UI', sans-serif;
+    letter-spacing: .3px;
+    cursor: pointer;
     transition: all .3s;
-    line-height: 1.5;
-  }
-  .bouquet-message.pop {
-    animation: msgPop .5s cubic-bezier(.2,1.5,.5,1);
-  }
-  @keyframes msgPop {
-    0% { transform: scale(.9); opacity: .5; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-
-  /* ═══════ ИГРА "ЛОВИМ РОБУКСЫ" ═══════ */
-  .catch-hud {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 6px;
-    margin-bottom: 8px;
-    font-weight: 700;
-    font-size: 15px;
-  }
-  .catch-hud .score { color: #2f6fb0; }
-  .catch-hud .time { color: #e0567e; }
-
-  .catch-stage {
-    position: relative;
-    height: 340px;
-    background: linear-gradient(180deg, #c3e1ff 0%, #eaf6ff 70%, #fff 100%);
-    border-radius: 20px;
-    overflow: hidden;
-    border: 3px solid #a8d4ff;
-    margin-bottom: 12px;
-    box-shadow: inset 0 -10px 30px rgba(47,111,176,0.15);
-    touch-action: manipulation;
-  }
-  .catch-item {
-    position: absolute;
-    font-size: 36px;
-    cursor: pointer;
-    z-index: 2;
-    transition: transform .1s;
-    user-select: none;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-    line-height: 1;
-  }
-  .catch-item:active { transform: scale(1.15); }
-  .catch-item.popped {
-    animation: catchPop .3s forwards;
-    pointer-events: none;
-  }
-  @keyframes catchPop {
-    to { transform: scale(1.8); opacity: 0; }
-  }
-  .catch-popup {
-    position: absolute;
-    font-weight: 800;
-    font-size: 18px;
-    color: #2f9150;
-    pointer-events: none;
-    z-index: 5;
-    animation: popupFloat .8s forwards;
-    text-shadow: 0 1px 3px rgba(255,255,255,0.9);
-  }
-  @keyframes popupFloat {
-    to { transform: translateY(-40px); opacity: 0; }
-  }
-  .catch-result {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255,255,255,0.94);
-    z-index: 10;
-    font-weight: 800;
-    font-size: 22px;
-    color: #2f6fb0;
+    box-shadow: 0 10px 30px rgba(184,146,63,.35), inset 0 1px 0 rgba(255,255,255,.4);
     text-align: center;
-    padding: 20px;
-    animation: slideUp .4s;
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(184,146,63,.5), inset 0 1px 0 rgba(255,255,255,.5); filter: brightness(1.06); }
+  .btn:active { transform: translateY(0) scale(.99); }
+
+  .btn.ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid rgba(160,200,255,0.25);
+    box-shadow: none;
+    font-weight: 500;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  .btn.ghost:hover { color: var(--ink); border-color: rgba(160,200,255,0.5); background: rgba(255,255,255,0.04); }
+
+  .btn.rose {
+    background: linear-gradient(135deg, #f0a5b8, #c9738c);
+    color: #2a0f18;
+    box-shadow: 0 10px 30px rgba(201,115,140,.35), inset 0 1px 0 rgba(255,255,255,.35);
   }
 
-  /* ═══════ ДИНОЗАВРИК ═══════ */
-  .dino-hud {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 6px;
-    margin-bottom: 8px;
-    font-weight: 700;
-    font-size: 15px;
-  }
-  .dino-hud .score { color: #2f6fb0; }
-  .dino-hud .best { color: #ffb800; }
-
-  #dinoCanvas {
-    width: 100%;
-    max-width: 480px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-    border-radius: 18px;
-    border: 3px solid #a8d4ff;
-    box-shadow: inset 0 -10px 30px rgba(47,111,176,0.15), 0 6px 18px rgba(47,111,176,0.15);
-    background: #eaf6ff;
-    touch-action: manipulation;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  /* ═══════ QUIZ ═══════ */
-  .quiz-progress {
-    text-align: center;
-    font-size: 13px;
-    color: #8fb9dd;
-    margin-bottom: 10px;
-    font-weight: 600;
-  }
-  .quiz-q {
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    text-align: center;
-    line-height: 1.4;
-  }
-  .quiz-answers {
-    display: flex;
-    flex-direction: column;
+  /* ── интерактивные «исправления» ── */
+  .fix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
+    margin: 16px 0 6px;
   }
-  .quiz-btn {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 16px;
-    background: #eaf6ff;
-    border: 2px solid #a8d4ff;
+  .fix-card {
+    padding: 16px 8px 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(160,200,255,0.14);
     border-radius: 16px;
-    font-family: inherit;
-    font-size: 15px;
-    color: #1e5c99;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all .2s;
-    text-align: left;
-    width: 100%;
-  }
-  .quiz-btn:hover {
-    background: #d6ecff;
-    transform: translateX(4px);
-    border-color: #4a92d6;
-  }
-  .quiz-btn:active { transform: scale(.98); }
-  .quiz-emoji { font-size: 26px; line-height: 1; }
-  .quiz-result { text-align: center; animation: slideUp .4s; }
-
-  /* ═══════ ФИНАЛ ═══════ */
-  .big-question {
     text-align: center;
-    padding: 24px 16px;
-    background: linear-gradient(135deg, #eaf6ff, #d6ecff);
-    border-radius: 24px;
-    margin: 16px 0;
-    border: 2px dashed #7cb8f5;
+    cursor: pointer;
+    transition: all .35s cubic-bezier(.2,1.4,.4,1);
+    user-select: none;
+    position: relative;
+    overflow: hidden;
   }
-  .big-question h2 {
-    font-size: clamp(19px, 5vw, 23px);
-    color: #2f6fb0;
-    line-height: 1.35;
-    margin-bottom: 10px;
+  .fix-card .fix-ico { font-size: 30px; display: block; margin-bottom: 8px; transition: transform .4s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+  .fix-card .fix-label {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.3;
+    transition: color .3s;
   }
-  .big-question p {
-    font-size: clamp(13px, 3.6vw, 15px);
-    color: #4a92d6;
+  .fix-card:hover { border-color: rgba(232,200,119,.5); background: rgba(232,200,119,.06); transform: translateY(-3px); }
+  .fix-card:hover .fix-ico { transform: scale(1.15) rotate(-4deg); }
+  .fix-card.done {
+    background: rgba(232,200,119,.12);
+    border-color: rgba(232,200,119,.6);
+    cursor: default;
+  }
+  .fix-card.done .fix-ico { transform: scale(1.1); }
+  .fix-card.done .fix-label { color: var(--gold-soft); }
+  .fix-card.done::after {
+    content: '✓';
+    position: absolute;
+    top: 6px; right: 8px;
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 700;
+    animation: popCheck .4s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes popCheck { from { transform: scale(0); } to { transform: scale(1); } }
+
+  .fix-message {
+    min-height: 52px;
+    margin-top: 14px;
+    padding: 13px 16px;
+    background: rgba(232,200,119,.07);
+    border-left: 3px solid var(--gold);
+    border-radius: 12px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
     line-height: 1.55;
+    color: var(--gold-soft);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all .4s;
+  }
+  .fix-message.show { opacity: 1; transform: translateY(0); }
+
+  /* ── финал ── */
+  .proposal {
+    text-align: center;
+    padding: 26px 18px;
+    background: linear-gradient(160deg, rgba(232,200,119,.1), rgba(201,115,140,.06));
+    border: 1px dashed rgba(232,200,119,.4);
+    border-radius: 22px;
+    margin: 18px 0 6px;
+  }
+  .proposal .big {
+    font-size: 46px;
+    display: block;
+    margin-bottom: 14px;
+    animation: heartbeat 2.4s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    20% { transform: scale(1.12); }
+    35% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .proposal h2 {
+    font-size: clamp(18px, 4.8vw, 22px);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .proposal h2 em { font-style: italic; color: var(--gold-soft); }
+  .proposal p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-soft);
   }
 
-  /* ═══════ КОНФЕТТИ ═══════ */
-  .confetti {
+  .choice-row {
+    display: flex; flex-direction: column; gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* ── финальное «спасибо» ── */
+  .thanks {
+    text-align: center;
+    animation: reveal .8s;
+  }
+  .thanks .big { font-size: 54px; display: block; margin-bottom: 14px; animation: heartbeat 2s ease-in-out infinite; }
+  .thanks h2 { font-size: clamp(20px, 5vw, 24px); font-weight: 400; color: var(--gold-soft); margin-bottom: 12px; line-height: 1.4; }
+  .thanks p { font-family: 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 10px; }
+  .thanks .what { display: inline-block; margin-top: 8px; padding: 10px 18px; background: rgba(232,200,119,.1); border: 1px solid rgba(232,200,119,.35); border-radius: 12px; color: var(--gold-soft); font-family: 'Segoe UI', sans-serif; font-size: 14px; }
+
+  /* ── прогресс ── */
+  .progress {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 22px;
+  }
+  .progress i {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(160,200,255,.25);
+    transition: all .4s;
+  }
+  .progress i.on { background: var(--gold); box-shadow: 0 0 10px rgba(232,200,119,.7); transform: scale(1.2); }
+
+  /* ── частицы-сердечки ── */
+  .heart-particle {
     position: fixed;
-    width: 10px; height: 10px;
-    z-index: 100;
     pointer-events: none;
-    animation: confettiFall 2.5s linear forwards;
+    z-index: 50;
+    font-size: 18px;
+    animation: floatUp 2.4s ease-out forwards;
+    opacity: 0;
   }
-  @keyframes confettiFall {
-    to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) scale(.6); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-140px) scale(1.2); }
   }
 
-  /* ═══════ МОДАЛКА ═══════ */
+  /* ── модалка времени ── */
   .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(30,92,153,0.75);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    padding: 20px;
-    animation: fadeIn .3s;
+    position: fixed; inset: 0;
+    background: rgba(5,9,18,.8);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; padding: 20px;
+    animation: fadeIn .4s;
   }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   .modal-card {
-    background: white;
-    border-radius: 24px;
-    padding: 28px 22px;
-    max-width: 400px;
-    width: 100%;
+    background: linear-gradient(160deg, #141d38, #0d1428);
+    border: 1px solid var(--glass-brd);
+    border-radius: 22px;
+    padding: 30px 24px;
+    max-width: 400px; width: 100%;
     text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    animation: slideUp .4s;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    animation: reveal .5s;
+  }
+  .modal-card h3 { font-size: 20px; font-weight: 400; color: var(--gold-soft); margin-bottom: 12px; }
+  .modal-card p { font-family: 'Segoe UI', sans-serif; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 20px; }
+
+  @media (max-width: 380px) {
+    .card { padding: 26px 18px 22px; }
+    .fix-grid { gap: 8px; }
+    .fix-card { padding: 13px 6px 12px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ═══════ ЭКРАН 1: БУКЕТ ═══════ -->
-<div class="screen active" id="scr-1">
+<canvas id="stars"></canvas>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+<div class="glow g3"></div>
+
+<div class="candle" aria-hidden="true">
+  <div class="flame"></div>
+  <div class="wax"></div>
+</div>
+
+<!-- ══════ ЭКРАН 1: ПРИЗНАНИЕ ══════ -->
+<div class="screen active" id="s1">
   <div class="card">
-    <h1>Кирусе 💙</h1>
-    <p class="sub">от Вити — с букетом и играми 🎮💐</p>
+    <div class="kicker">2 года 6 месяцев · только для Киры</div>
+    <h1>Кира, мне очень <em>стыдно</em>.</h1>
+    <p class="sub">Не хочу оправдываться. Хочу сказать как есть — и попробовать всё исправить.</p>
 
-    <div class="box blue">
-      <strong>Кируся, привет!</strong> 💙<br>
-      Я приготовил для тебя сюрприз: букет, игры и кое-что очень важное в конце. Досмотри до финала — там самое главное 🥺
-    </div>
+    <div class="note">Я знаю, что вчера был не прав. И сегодня тоже. Ты обиделась — и я это заслужил. Вот три вещи, за которые мне правда стыдно:</div>
 
-    <div class="bouquet-stage">
-      <div class="bouquet-wrap-paper"></div>
-      <div class="bouquet-ribbon">🎀</div>
-
-      <div class="flower-wrap" style="--x:-100px;--y:-30px;--r:-25deg;--delay:0.1s">
-        <div class="flower" data-msg="Ты — самый красивый цветок в моём мире 💙">🌸</div>
+    <div class="faults">
+      <div class="fault">
+        <span class="ico">👂</span>
+        <span><b>Я тебя не слушал.</b> Ты говорила — а я был где-то в своих мыслях. Это несправедливо по отношению к тебе.</span>
       </div>
-      <div class="flower-wrap" style="--x:-55px;--y:-70px;--r:-15deg;--delay:0.3s">
-        <div class="flower" data-msg="Спасибо, что ты есть, Кирусь 🌷">🌷</div>
+      <div class="fault">
+        <span class="ico">🧥</span>
+        <span><b>Пошёл без шапки и в осенней куртке зимой.</b> Глупо и по-детски. Ты переживала, а я отмахнулся.</span>
       </div>
-      <div class="flower-wrap" style="--x:-25px;--y:-150px;--r:-8deg;--delay:0.5s">
-        <div class="flower" data-msg="Прости меня, пожалуйста. Я очень стараюсь 💐">🌻</div>
-      </div>
-      <div class="flower-wrap" style="--x:0px;--y:-70px;--r:0deg;--delay:0.2s">
-        <div class="flower" data-msg="Ты — моё солнышко ☀️">🌹</div>
-      </div>
-      <div class="flower-wrap" style="--x:25px;--y:-150px;--r:8deg;--delay:0.4s">
-        <div class="flower" data-msg="С тобой каждый день — праздник 🎉">🌼</div>
-      </div>
-      <div class="flower-wrap" style="--x:55px;--y:-70px;--r:15deg;--delay:0.6s">
-        <div class="flower" data-msg="Ты делаешь меня по-настоящему счастливым 💙">🌷</div>
-      </div>
-      <div class="flower-wrap" style="--x:100px;--y:-30px;--r:25deg;--delay:0.7s">
-        <div class="flower" data-msg="Этот букет — для самой лучшей девочки на свете 💐">🌸</div>
+      <div class="fault">
+        <span class="ico">🥙</span>
+        <span><b>Не купил додстер и бабл ти.</b> Ты просила — а я забыл. Хотя знаю, как ты это любишь.</span>
       </div>
     </div>
 
-    <div class="bouquet-message" id="bouquetMsg">Коснись цветочка — там спрятано послание ✨</div>
+    <div class="divider">✦</div>
 
-    <button class="btn" onclick="goTo(2)">Дальше →</button>
-    <div class="meow26">Не забудь сказать Вите «мяу26» 💙</div>
+    <div class="note soft">Я не прошу забыть это сразу. Просто дай мне шанс показать, что я услышал.</div>
+
+    <button class="btn" onclick="go(2)">Я хочу исправить →</button>
+    <button class="btn ghost" onclick="go(5)">сразу к главному</button>
+
+    <div class="progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </div>
 </div>
 
-<!-- ═══════ ЭКРАН 2: ЛОВИМ РОБУКСЫ ═══════ -->
-<div class="screen" id="scr-2">
+<!-- ══════ ЭКРАН 2: ИСПРАВЛЕНИЕ ══════ -->
+<div class="screen" id="s2">
   <div class="card">
-    <h1>💎 Ловим Робуксы</h1>
-    <p class="sub">Тапай по падающим сокровищам Роблокса!</p>
+    <div class="kicker">шаг второй · по делу</div>
+    <h1>Не словами, а <em>делами</em></h1>
+    <p class="sub">Нажми на каждую карточку — это то, что я реально сделаю. Без «потом».</p>
 
-    <div class="catch-hud">
-      <span class="score">Счёт: <span id="catchScore">0</span></span>
-      <span class="time">Время: <span id="catchTime">30</span>с</span>
+    <div class="fix-grid" id="fixGrid">
+      <div class="fix-card" data-fix="listen">
+        <span class="fix-ico">👂</span>
+        <span class="fix-label">Буду слушать</span>
+      </div>
+      <div class="fix-card" data-fix="warm">
+        <span class="fix-ico">🧣</span>
+        <span class="fix-label">Оденусь тепло</span>
+      </div>
+      <div class="fix-card" data-fix="food">
+        <span class="fix-ico">🥙</span>
+        <span class="fix-label">Додстер и бабл ти</span>
+      </div>
     </div>
 
-    <div class="catch-stage" id="catchStage"></div>
+    <div class="fix-message" id="fixMsg">Коснись карточки — там моё обещание.</div>
 
-    <button class="btn" id="catchStartBtn" onclick="startCatchGame()">🎮 Начать!</button>
-    <button class="btn secondary" id="catchNextBtn" style="display:none;" onclick="goTo(3)">Дальше →</button>
-    <button class="skip-link" onclick="goTo(3)">пропустить игру</button>
+    <div class="divider">✦</div>
 
-    <div class="meow26">Не забудь сказать Вите «мяу26» 💙</div>
+    <div class="note soft">И это не «на один раз». Это то, что я буду делать дальше — потому что ты важнее моего упрямства.</div>
+
+    <button class="btn" id="fixNext" onclick="go(3)" disabled style="opacity:.4;">Открой все три →</button>
+    <button class="btn ghost" onclick="go(5)">пропустить</button>
+
+    <div class="progress"><i></i><i class="on"></i><i></i><i></i><i></i></div>
   </div>
 </div>
 
-<!-- ═══════ ЭКРАН 3: ДИНОЗАВРИК ═══════ -->
-<div class="screen" id="scr-3">
+<!-- ══════ ЭКРАН 3: ЧТО ЗНАЧИТ 2,5 ГОДА ══════ -->
+<div class="screen" id="s3">
   <div class="card">
-    <h1>🦖 Роблокс-динозаврик</h1>
-    <p class="sub">Тапай по динозаврику или жми, чтобы прыгать!<br>Продержись как можно дольше 🚀</p>
+    <div class="kicker">2 года 6 месяцев · 913 дней</div>
+    <h1>Ты — <em>не «просто»</em>.</h1>
+    <p class="sub">За это время было всякое. Но я ни разу не пожалел, что выбрал тебя.</p>
 
-    <div class="dino-hud">
-      <span class="score">Счёт: <span id="dinoScore">0</span></span>
-      <span class="best">Рекорд: <span id="dinoBest">0</span></span>
-    </div>
+    <div class="note">2,5 года — это не «привычка». Это сотни разговоров до утра, твои любимые шутки, которые я выучил наизусть, и то, как ты злишься, когда я туплю. Я всё это люблю. Даже когда ты обижаешься — я люблю тебя ещё сильнее и хочу быть лучше.</div>
 
-    <canvas id="dinoCanvas" width="480" height="200"></canvas>
+    <div class="note soft">Я не идеальный. Но я твой. И я готов расти — ради нас.</div>
 
-    <button class="btn" id="dinoBtn" onclick="startDino()">🎮 Начать!</button>
-    <button class="btn secondary" id="dinoNextBtn" style="display:none;" onclick="goTo(4)">Дальше →</button>
-    <button class="skip-link" onclick="goTo(4)">пропустить игру</button>
+    <div class="divider">✦</div>
 
-    <div class="meow26">Не забудь сказать Вите «мяу26» 💙</div>
+    <button class="btn" onclick="go(4)">Дальше →</button>
+    <button class="btn ghost" onclick="go(5)">к главному</button>
+
+    <div class="progress"><i></i><i></i><i class="on"></i><i></i><i></i></div>
   </div>
 </div>
 
-<!-- ═══════ ЭКРАН 4: QUIZ ═══════ -->
-<div class="screen" id="scr-4">
+<!-- ══════ ЭКРАН 4: БУКЕТ ══════ -->
+<div class="screen" id="s4">
   <div class="card">
-    <h1>🎮 Ты в Роблоксе</h1>
-    <p class="sub">Мини-тест: узнаем твой стиль игры 💙</p>
+    <div class="kicker">маленький жест</div>
+    <h1>Букет, который <em>говорит</em></h1>
+    <p class="sub">Каждый цветок — то, что я хочу тебе сказать. Коснись каждого 💐</p>
 
-    <div id="quizContainer"></div>
+    <div class="bouquet-stage" id="bouquetStage" style="position:relative;height:330px;margin:12px 0 6px;"></div>
 
-    <button class="btn" id="quizNextBtn" style="display:none;" onclick="goTo(5)">Финал →</button>
-    <button class="skip-link" onclick="goTo(5)">пропустить квест</button>
+    <div class="fix-message show" id="bouquetMsg" style="opacity:1;transform:none;">Коснись цветка — там послание ✨</div>
 
-    <div class="meow26">Не забудь сказать Вите «мяу26» 💙</div>
+    <button class="btn" id="bouquetNext" onclick="go(5)" disabled style="opacity:.4;">Дальше →</button>
+    <button class="btn ghost" onclick="go(5)">пропустить</button>
+
+    <div class="progress"><i></i><i></i><i></i><i class="on"></i><i></i></div>
   </div>
 </div>
 
-<!-- ═══════ ЭКРАН 5: ФИНАЛ ═══════ -->
-<div class="screen" id="scr-5">
+<!-- ══════ ЭКРАН 5: ГЛАВНОЕ ══════ -->
+<div class="screen" id="s5">
   <div class="card">
-    <h1>💙 Кирусь...</h1>
-    <p class="sub">Осталось самое главное</p>
+    <div class="kicker">и теперь — главное</div>
 
-    <div class="box blue">
-      Ты классно справилась со всеми играми! 🎮✨<br>
-      А теперь — то, ради чего всё это затевалось:
+    <div class="proposal">
+      <span class="big">💙</span>
+      <h2>Кира, я не прошу забыть всё сразу.<br>Я прошу <em>дать мне шанс</em>.</h2>
+      <p>Давай просто проведём время вместе — как ты захочешь. Ты выбираешь игру, я иду за тобой. Без обид, без «я знаю лучше». Только ты и я.</p>
     </div>
 
-    <div class="big-question">
-      <div style="font-size: 44px; margin-bottom: 10px;">🎮</div>
-      <h2>Кируся, пойдём<br>поиграем в Роблокс вместе?</h2>
-      <p>Я очень хочу провести с тобой время в игре. Без обид, без ссор — просто весело поиграть 💙</p>
+    <div class="choice-row">
+      <button class="btn" onclick="accepted()">💙 Хорошо. Давай попробуем</button>
+      <button class="btn ghost" onclick="needTime()">мне нужно время…</button>
     </div>
 
-    <a href="#" id="robloxBtn" target="_blank" class="btn">🎮 Пойдём в Роблокс!</a>
-    <button class="skip-link" onclick="showFinalMessage()">или нажми сюда 💙</button>
+    <div class="progress"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+  </div>
+</div>
 
-    <div class="meow26">Не забудь сказать Вите «мяу26» 💙</div>
+<!-- ══════ ЭКРАН 6: ПРИНЯТО ══════ -->
+<div class="screen" id="s6">
+  <div class="card">
+    <div class="thanks">
+      <span class="big">🥹</span>
+      <h2>Спасибо, Кира. Правда.</h2>
+      <p>Ты только что сделала меня самым счастливым. Я не подведу — ни сегодня, ни завтра.</p>
+      <p>Выбирай, во что играем. Я в деле. 💙</p>
+      <span class="what">🎮 Жду твой выбор в чате</span>
+    </div>
+    <div class="divider">✦</div>
+    <p class="note soft" style="text-align:center;">И не забудь: я всё ещё должен тебе додстер и бабл ти. Это уже не обсуждается 😌</p>
+    <button class="btn ghost" onclick="location.reload()">пройти заново</button>
   </div>
 </div>
 
 <script>
-/* ══════════════════════════════════════════════════════════════
-   👇 ЗАМЕНИ ЭТУ ССЫЛКУ НА СВОЮ (профиль Роблокс или игра) 👇
-   ══════════════════════════════════════════════════════════════ */
-const ROBLOX_LINK = "https://www.roblox.com/home";
-/* ══════════════════════════════════════════════════════════════ */
+/* ═══════ ЗВЁЗДЫ ═══════ */
+(function stars() {
+  const cv = document.getElementById('stars');
+  const ctx = cv.getContext('2d');
+  let starsArr = [];
+  let w, h;
 
-/* ---------- НАВИГАЦИЯ ---------- */
-function goTo(n) {
-  if (n !== 2) stopCatchSilently();
-  if (n !== 3) stopDino();
+  function resize() {
+    w = cv.width = window.innerWidth;
+    h = cv.height = window.innerHeight;
+    starsArr = [];
+    const count = Math.floor((w * h) / 12000);
+    for (let i = 0; i < count; i++) {
+      starsArr.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.4 + 0.3,
+        a: Math.random() * 0.7 + 0.2,
+        sp: Math.random() * 0.015 + 0.005,
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
 
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    t += 0.016;
+    for (const s of starsArr) {
+      const tw = 0.5 + 0.5 * Math.sin(t * 1.5 + s.ph);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(220,235,255,${s.a * (0.4 + tw * 0.6)})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ═══════ НАВИГАЦИЯ ═══════ */
+function go(n) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('scr-' + n).classList.add('active');
-  window.scrollTo(0, 0);
-
-  if (n === 2) resetCatchScreen();
-  if (n === 3) initDino();
-  if (n === 4) initQuiz();
-  if (n === 5) spawnConfetti();
-
-  if (n === 5) {
-    document.getElementById('robloxBtn').href = ROBLOX_LINK;
-  }
+  document.getElementById('s' + n).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n === 4) initBouquet();
+  if (n === 5) burstHearts();
 }
 
-function spawnConfetti() {
-  const colors = ['#7cb8f5','#a8d4ff','#fff7b0','#ff9ec4','#4a92d6','#ffd93b'];
-  for (let i = 0; i < 26; i++) {
-    const c = document.createElement('div');
-    c.className = 'confetti';
-    c.style.left = Math.random() * 100 + 'vw';
-    c.style.top = '-20px';
-    c.style.background = colors[Math.floor(Math.random() * colors.length)];
-    c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
-    c.style.animationDelay = Math.random() * 0.8 + 's';
-    c.style.animationDuration = (1.8 + Math.random() * 1.5) + 's';
-    document.body.appendChild(c);
-    setTimeout(() => c.remove(), 4200);
-  }
+/* ═══════ СЕРДЕЧКИ ═══════ */
+function spawnHeart() {
+  const el = document.createElement('div');
+  el.className = 'heart-particle';
+  el.textContent = ['💙','🤍','💛','💐'][Math.floor(Math.random()*4)];
+  el.style.left = (Math.random() * 80 + 10) + 'vw';
+  el.style.top = (Math.random() * 40 + 50) + 'vh';
+  el.style.fontSize = (14 + Math.random() * 14) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+function burstHearts() {
+  for (let i = 0; i < 10; i++) setTimeout(spawnHeart, i * 120);
 }
 
-/* ---------- ПУЗЫРЬКИ ---------- */
-for (let i = 0; i < 10; i++) {
-  const b = document.createElement('div');
-  b.className = 'bubble';
-  const s = 12 + Math.random() * 40;
-  b.style.width = s + 'px'; b.style.height = s + 'px';
-  b.style.left = Math.random() * 100 + '%';
-  b.style.top = Math.random() * 100 + '%';
-  b.style.animationDuration = (10 + Math.random() * 8) + 's';
-  b.style.animationDelay = (-Math.random() * 10) + 's';
-  document.body.appendChild(b);
-}
+/* ═══════ ИСПРАВЛЕНИЯ ═══════ */
+const FIX_MESSAGES = {
+  listen: '👂 Обещаю: когда ты говоришь — я кладу телефон, смотрю тебе в глаза и слушаю. По-настоящему. Твои слова — не фон.',
+  warm: '🧣 Обещаю: шапка, тёплая куртка, шарф. Больше никакой «мне не холодно». Я берегу себя для тебя — и для нас.',
+  food: '🥙 Обещаю: додстер и бабл ти — уже в списке. И не «когда-нибудь». Скоро. Ты только скажи какой вкус бабл ти.'
+};
 
-/* ---------- БУКЕТ ---------- */
-document.querySelectorAll('.flower').forEach(flower => {
-  flower.addEventListener('click', () => {
-    flower.classList.add('bloomed');
-    const msg = flower.dataset.msg;
-    const msgEl = document.getElementById('bouquetMsg');
-    msgEl.textContent = msg;
-    msgEl.classList.remove('pop');
-    void msgEl.offsetWidth;
-    msgEl.classList.add('pop');
+let fixedCount = 0;
+const fixedSet = new Set();
+
+document.querySelectorAll('.fix-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const key = card.dataset.fix;
+    if (fixedSet.has(key)) return;
+    fixedSet.add(key);
+    fixedCount++;
+    card.classList.add('done');
+
+    const msg = document.getElementById('fixMsg');
+    msg.textContent = FIX_MESSAGES[key];
+    msg.classList.remove('show');
+    void msg.offsetWidth;
+    msg.classList.add('show');
+
+    spawnHeart();
+
+    if (fixedCount === 3) {
+      const btn = document.getElementById('fixNext');
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.textContent = 'Все три — приняты. Дальше →';
+    }
   });
 });
 
-/* ---------- ИГРА "ЛОВИМ РОБУКСЫ" ---------- */
-let catchActive = false;
-let catchRAF = null;
-let catchItems = [];
-let catchScoreVal = 0;
-let catchTimeLeft = 30;
-let catchTimerInt = null;
-let catchSpawnInt = null;
-
-function resetCatchScreen() {
-  stopCatchSilently();
-  const stage = document.getElementById('catchStage');
-  stage.innerHTML = '';
-  document.getElementById('catchScore').textContent = '0';
-  document.getElementById('catchTime').textContent = '30';
-  document.getElementById('catchStartBtn').style.display = 'block';
-  document.getElementById('catchStartBtn').textContent = '🎮 Начать!';
-  document.getElementById('catchNextBtn').style.display = 'none';
-}
-
-function startCatchGame() {
-  stopCatchSilently();
-  const stage = document.getElementById('catchStage');
-  stage.innerHTML = '';
-  catchScoreVal = 0;
-  catchTimeLeft = 30;
-  document.getElementById('catchScore').textContent = '0';
-  document.getElementById('catchTime').textContent = '30';
-  document.getElementById('catchStartBtn').style.display = 'none';
-  document.getElementById('catchNextBtn').style.display = 'none';
-  catchActive = true;
-
-  catchSpawnInt = setInterval(spawnCatchItem, 700);
-  catchTimerInt = setInterval(() => {
-    catchTimeLeft--;
-    document.getElementById('catchTime').textContent = catchTimeLeft;
-    if (catchTimeLeft <= 0) endCatchGame();
-  }, 1000);
-
-  function loop() {
-    if (!catchActive) return;
-    const h = stage.getBoundingClientRect().height;
-    for (let i = catchItems.length - 1; i >= 0; i--) {
-      const it = catchItems[i];
-      if (it.caught) { if (it.el.parentNode) it.el.remove(); catchItems.splice(i, 1); continue; }
-      it.y += it.speed;
-      it.el.style.top = it.y + 'px';
-      if (it.y > h) {
-        if (it.el.parentNode) it.el.remove();
-        catchItems.splice(i, 1);
-      }
-    }
-    catchRAF = requestAnimationFrame(loop);
-  }
-  loop();
-}
-
-function spawnCatchItem() {
-  if (!catchActive) return;
-  const stage = document.getElementById('catchStage');
-  const items = ['💎','💰','🪙','🏆','👑','🎮','💵','⭐'];
-  const emoji = items[Math.floor(Math.random() * items.length)];
-  const el = document.createElement('div');
-  el.className = 'catch-item';
-  el.textContent = emoji;
-  const x = Math.random() * 82 + 4;
-  el.style.left = x + '%';
-  el.style.top = '-40px';
-  el.addEventListener('click', () => catchItem(el));
-  el.addEventListener('touchstart', (e) => { e.preventDefault(); catchItem(el); }, { passive: false });
-  stage.appendChild(el);
-  catchItems.push({ el, x, y: -40, speed: 1.6 + Math.random() * 2.2, caught: false });
-}
-
-function catchItem(el) {
-  const it = catchItems.find(i => i.el === el);
-  if (!it || it.caught) return;
-  it.caught = true;
-  catchScoreVal += 10;
-  document.getElementById('catchScore').textContent = catchScoreVal;
-  el.classList.add('popped');
-
-  const stage = document.getElementById('catchStage');
-  const popup = document.createElement('div');
-  popup.className = 'catch-popup';
-  popup.textContent = '+10';
-  popup.style.left = el.style.left;
-  popup.style.top = el.style.top;
-  stage.appendChild(popup);
-  setTimeout(() => popup.remove(), 800);
-}
-
-function endCatchGame() {
-  catchActive = false;
-  clearInterval(catchTimerInt);
-  clearInterval(catchSpawnInt);
-  if (catchRAF) cancelAnimationFrame(catchRAF);
-  catchItems.forEach(i => i.el && i.el.parentNode && i.el.remove());
-  catchItems = [];
-
-  const stage = document.getElementById('catchStage');
-  const result = document.createElement('div');
-  result.className = 'catch-result';
-  let extra = catchScoreVal >= 200 ? 'Невероятно! 🏆' : catchScoreVal >= 100 ? 'Ты настоящая охотница за сокровищами! ✨' : 'Отличный результат! 💙';
-  result.innerHTML = `🎉 Собрано ${catchScoreVal} 💎<br><span style="font-size:14px;font-weight:400;margin-top:10px;display:block;color:#4a92d6;">${extra}</span>`;
-  stage.appendChild(result);
-
-  document.getElementById('catchStartBtn').style.display = 'block';
-  document.getElementById('catchStartBtn').textContent = '🔁 Играть снова';
-  document.getElementById('catchNextBtn').style.display = 'block';
-
-  if (catchScoreVal >= 150) spawnConfetti();
-}
-
-function stopCatchSilently() {
-  catchActive = false;
-  clearInterval(catchTimerInt);
-  clearInterval(catchSpawnInt);
-  if (catchRAF) { cancelAnimationFrame(catchRAF); catchRAF = null; }
-  catchItems.forEach(i => i.el && i.el.parentNode && i.el.remove());
-  catchItems = [];
-}
-
-/* ═══════ ДИНОЗАВРИК (гугл-аркада) ═══════ */
-const dinoCanvas = document.getElementById('dinoCanvas');
-const dinoCtx = dinoCanvas.getContext('2d');
-const DINO_GROUND_Y = 160;
-const DINO_GRAVITY = 0.8;
-const DINO_JUMP_V = -13;
-const DINO_H = 42;
-const DINO_W = 42;
-
-let dino = { x: 40, y: DINO_GROUND_Y, vy: 0, jumping: false };
-let dinoObstacles = [];
-let dinoScoreVal = 0;
-let dinoBestVal = 0;
-let dinoRunning = false;
-let dinoRAF = null;
-let dinoSpeed = 6;
-let dinoSpawnTimer = 0;
-let dinoSpawnInterval = 80;
-let dinoFrame = 0;
-
-function initDino() {
-  stopDino();
-  dinoReset();
-  drawDinoScene();
-
-  document.getElementById('dinoScore').textContent = '0';
-  document.getElementById('dinoBest').textContent = dinoBestVal;
-  document.getElementById('dinoBtn').style.display = 'block';
-  document.getElementById('dinoBtn').textContent = '🎮 Начать!';
-  document.getElementById('dinoNextBtn').style.display = 'none';
-}
-
-function dinoReset() {
-  dinoScoreVal = 0;
-  dinoObstacles = [];
-  dino.y = DINO_GROUND_Y;
-  dino.vy = 0;
-  dino.jumping = false;
-  dinoSpeed = 6;
-  dinoSpawnTimer = 0;
-  dinoSpawnInterval = 80;
-  dinoFrame = 0;
-}
-
-function drawDinoScene() {
-  const w = dinoCanvas.width;
-  const h = dinoCanvas.height;
-
-  // Небо
-  const grad = dinoCtx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, '#c3e1ff');
-  grad.addColorStop(0.7, '#eaf6ff');
-  grad.addColorStop(1, '#ffffff');
-  dinoCtx.fillStyle = grad;
-  dinoCtx.fillRect(0, 0, w, h);
-
-  // Облака
-  dinoCtx.font = '22px serif';
-  dinoCtx.textAlign = 'left';
-  dinoCtx.textBaseline = 'middle';
-  dinoCtx.fillText('☁️', 70, 40);
-  dinoCtx.fillText('☁️', 280, 28);
-  dinoCtx.fillText('☁️', 400, 55);
-
-  // Земля
-  dinoCtx.fillStyle = '#d6ecff';
-  dinoCtx.fillRect(0, DINO_GROUND_Y, w, h - DINO_GROUND_Y);
-
-  // Линия земли
-  dinoCtx.strokeStyle = '#4a92d6';
-  dinoCtx.lineWidth = 3;
-  dinoCtx.beginPath();
-  dinoCtx.moveTo(0, DINO_GROUND_Y);
-  dinoCtx.lineTo(w, DINO_GROUND_Y);
-  dinoCtx.stroke();
-
-  // Текстурки на земле
-  dinoCtx.fillStyle = '#a8d4ff';
-  for (let i = 0; i < w; i += 30) {
-    dinoCtx.fillRect(i + 6, DINO_GROUND_Y + 10, 8, 3);
-    dinoCtx.fillRect(i + 18, DINO_GROUND_Y + 22, 6, 3);
-  }
-
-  // Динозаврик
-  dinoCtx.font = '42px serif';
-  dinoCtx.textAlign = 'center';
-  dinoCtx.textBaseline = 'bottom';
-  dinoCtx.fillText('🦖', dino.x + DINO_W / 2, dino.y);
-
-  // Препятствия
-  dinoCtx.font = '34px serif';
-  dinoCtx.textAlign = 'left';
-  for (const obs of dinoObstacles) {
-    dinoCtx.fillText(obs.emoji, obs.x, DINO_GROUND_Y);
-  }
-}
-
-function startDino() {
-  stopDino();
-  dinoReset();
-  dinoRunning = true;
-  document.getElementById('dinoBtn').style.display = 'none';
-  document.getElementById('dinoNextBtn').style.display = 'none';
-
-  let lastTime = 0;
-  dinoLoop(lastTime);
-}
-
-function dinoLoop(now) {
-  if (!dinoRunning) return;
-
-  dinoFrame++;
-  dinoScoreVal = Math.floor(dinoFrame / 4);
-  document.getElementById('dinoScore').textContent = dinoScoreVal;
-
-  // Физика прыжка
-  dino.vy += DINO_GRAVITY;
-  dino.y += dino.vy;
-  if (dino.y >= DINO_GROUND_Y) {
-    dino.y = DINO_GROUND_Y;
-    dino.vy = 0;
-    dino.jumping = false;
-  }
-
-  // Спавн препятствий
-  dinoSpawnTimer++;
-  if (dinoSpawnTimer > dinoSpawnInterval) {
-    dinoSpawnTimer = 0;
-    const emojis = ['🌵', '📦', '🤖', '🪨', '⚡'];
-    dinoObstacles.push({
-      x: dinoCanvas.width + 10,
-      emoji: emojis[Math.floor(Math.random() * emojis.length)],
-      w: 30,
-      h: 34
-    });
-    dinoSpawnInterval = 75 + Math.floor(Math.random() * 55);
-  }
-
-  // Движение и коллизии
-  const dinoBox = {
-    x: dino.x + 10,
-    y: dino.y - DINO_H + 10,
-    w: DINO_W - 20,
-    h: DINO_H - 12
-  };
-
-  for (let i = dinoObstacles.length - 1; i >= 0; i--) {
-    const obs = dinoObstacles[i];
-    obs.x -= dinoSpeed;
-
-    if (obs.x + obs.w < 0) {
-      dinoObstacles.splice(i, 1);
-      continue;
-    }
-
-    const obsBox = {
-      x: obs.x + 6,
-      y: DINO_GROUND_Y - obs.h + 6,
-      w: obs.w - 12,
-      h: obs.h - 10
-    };
-
-    if (dinoBox.x < obsBox.x + obsBox.w && dinoBox.x + dinoBox.w > obsBox.x &&
-        dinoBox.y < obsBox.y + obsBox.h && dinoBox.y + dinoBox.h > obsBox.y) {
-      dinoGameOver();
-      return;
-    }
-  }
-
-  // Ускорение
-  if (dinoFrame % 300 === 0) dinoSpeed = Math.min(dinoSpeed + 0.5, 14);
-
-  drawDinoScene();
-  dinoRAF = requestAnimationFrame(dinoLoop);
-}
-
-function dinoTap() {
-  if (!dinoRunning) return;
-  if (!dino.jumping) {
-    dino.jumping = true;
-    dino.vy = DINO_JUMP_V;
-  }
-}
-
-function dinoGameOver() {
-  dinoRunning = false;
-  if (dinoRAF) { cancelAnimationFrame(dinoRAF); dinoRAF = null; }
-
-  if (dinoScoreVal > dinoBestVal) dinoBestVal = dinoScoreVal;
-  document.getElementById('dinoBest').textContent = dinoBestVal;
-
-  drawDinoScene();
-
-  // Оверлей
-  const w = dinoCanvas.width;
-  const h = dinoCanvas.height;
-  dinoCtx.fillStyle = 'rgba(255,255,255,0.85)';
-  dinoCtx.fillRect(0, 0, w, h);
-  dinoCtx.fillStyle = '#2f6fb0';
-  dinoCtx.font = 'bold 26px "Segoe UI", sans-serif';
-  dinoCtx.textAlign = 'center';
-  dinoCtx.textBaseline = 'middle';
-  dinoCtx.fillText('🦖 Бум!', w / 2, h / 2 - 30);
-  dinoCtx.font = '18px "Segoe UI", sans-serif';
-  dinoCtx.fillStyle = '#4a92d6';
-  dinoCtx.fillText('Счёт: ' + dinoScoreVal, w / 2, h / 2 + 10);
-  if (dinoScoreVal >= dinoBestVal && dinoScoreVal > 0) {
-    dinoCtx.fillStyle = '#ffb800';
-    dinoCtx.font = 'bold 15px "Segoe UI", sans-serif';
-    dinoCtx.fillText('🏆 Новый рекорд!', w / 2, h / 2 + 40);
-  }
-
-  document.getElementById('dinoBtn').style.display = 'block';
-  document.getElementById('dinoBtn').textContent = '🔁 Играть снова';
-  document.getElementById('dinoNextBtn').style.display = 'block';
-
-  if (dinoScoreVal >= 150) spawnConfetti();
-}
-
-function stopDino() {
-  dinoRunning = false;
-  if (dinoRAF) { cancelAnimationFrame(dinoRAF); dinoRAF = null; }
-}
-
-// Управление
-dinoCanvas.addEventListener('click', dinoTap);
-dinoCanvas.addEventListener('touchstart', (e) => {
-  e.preventDefault();
-  dinoTap();
-}, { passive: false });
-
-document.addEventListener('keydown', (e) => {
-  if (!dinoRunning) return;
-  if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
-    e.preventDefault();
-    dinoTap();
-  }
-});
-
-/* ---------- QUIZ ---------- */
-const QUIZ = [
-  {
-    q: "Какую игру в Роблоксе ты выберешь?",
-    answers: [
-      { emoji: "🐾", text: "Adopt Me — питомцы и уют" },
-      { emoji: "🏠", text: "Brookhaven — жизнь и ролеплей" },
-      { emoji: "🌈", text: "Obby — прыжки и челленджи" },
-      { emoji: "🏰", text: "Tycoon — строить и зарабатывать" }
-    ]
-  },
-  {
-    q: "Твой любимый образ в игре?",
-    answers: [
-      { emoji: "🧸", text: "Уютный свитер и мягкие тона" },
-      { emoji: "🟡", text: "Классический Noob — легенда!" },
-      { emoji: "🏃", text: "Спортивный костюм — я в движении" },
-      { emoji: "👑", text: "Королевский образ с короной" }
-    ]
-  },
-  {
-    q: "Как ты проводишь время в игре?",
-    answers: [
-      { emoji: "🏠", text: "Строю уютный домик" },
-      { emoji: "🚶", text: "Гуляю по городу и всё разглядываю" },
-      { emoji: "🏃", text: "Бегу по сложным картам" },
-      { emoji: "💰", text: "Фармлю апгрейды и Робуксы" }
-    ]
-  },
-  {
-    q: "Идеальный вечер в Роблоксе?",
-    answers: [
-      { emoji: "🏠", text: "Строим уютную базу вместе" },
-      { emoji: "💬", text: "Просто гуляем и болтаем" },
-      { emoji: "😱", text: "Хоррор вместе — визжим!" },
-      { emoji: "⏱️", text: "Спидран по обби" }
-    ]
-  }
+/* ═══════ БУКЕТ ═══════ */
+const FLOWERS = [
+  { emoji: '🌹', msg: 'Кира, ты — моё самое тёплое место. Спасибо, что ты рядом.' },
+  { emoji: '🌸', msg: 'Прости, что не слушал. Ты заслуживаешь большего внимания — и ты его получишь.' },
+  { emoji: '🌷', msg: 'Ты переживала за меня зимой — а я отмахнулся. Больше так не будет, обещаю.' },
+  { emoji: '🌻', msg: 'Додстер и бабл ти — уже в планах. А ты — в сердце. Всегда.' },
+  { emoji: '🌼', msg: '2,5 года — это только начало. Я хочу ещё много-много лет с тобой.' },
+  { emoji: '💐', msg: 'Ты — лучшая. Даже когда обижаешься. Особенно когда обижаешься 💙' },
+  { emoji: '🥀', msg: 'Прости, если был резок. Я учусь быть мягче — ради тебя.' }
 ];
 
-const QUIZ_RESULTS = [
-  { title: "Уютная Роблокс-фея 🧸", desc: "Ты любишь уют, милых питомцев и тихие игры. С тобой идеально строить домик и пить какао вместе 💙" },
-  { title: "Классическая легенда 🟡", desc: "Ты — как классический Noob: простой, весёлый и настоящий. С тобой всегда легко и смешно 💙" },
-  { title: "Скоростная звёздочка ⚡", desc: "Ты обожаешь челленджи и движ! Витя готов бежать за тобой по любой карте 🌟" },
-  { title: "Королева Роблокса 👑", desc: "Ты — настоящая королева: стиль, уверенность и любовь к крутым образам. Витя готов быть твоим рыцарем 💙" }
-];
+let bloomedCount = 0;
+const bloomedSet = new Set();
 
-let quizIdx = 0;
-let quizScores = [0, 0, 0, 0];
+function initBouquet() {
+  const stage = document.getElementById('bouquetStage');
+  if (stage.dataset.done) return;
+  stage.dataset.done = '1';
+  stage.innerHTML = '';
 
-function initQuiz() {
-  quizIdx = 0;
-  quizScores = [0, 0, 0, 0];
-  document.getElementById('quizNextBtn').style.display = 'none';
-  renderQuizQuestion();
-}
-
-function renderQuizQuestion() {
-  const c = document.getElementById('quizContainer');
-  if (quizIdx >= QUIZ.length) { showQuizResult(); return; }
-  const q = QUIZ[quizIdx];
-  c.innerHTML = `
-    <div class="quiz-progress">Вопрос ${quizIdx + 1} из ${QUIZ.length}</div>
-    <div class="quiz-q">${q.q}</div>
-    <div class="quiz-answers">
-      ${q.answers.map((a, i) => `
-        <button class="quiz-btn" onclick="answerQuiz(${i})">
-          <span class="quiz-emoji">${a.emoji}</span>
-          <span>${a.text}</span>
-        </button>
-      `).join('')}
-    </div>
+  const paper = document.createElement('div');
+  paper.style.cssText = `
+    position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+    width:120px; height:100px;
+    background:linear-gradient(180deg, rgba(240,165,184,.35), rgba(201,115,140,.15));
+    clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);
+    border:1px solid rgba(232,200,119,.3);
+    border-radius:0 0 8px 8px;
+    z-index:1;
   `;
+  stage.appendChild(paper);
+
+  const ribbon = document.createElement('div');
+  ribbon.textContent = '🎀';
+  ribbon.style.cssText = 'position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:32px;z-index:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4));';
+  stage.appendChild(ribbon);
+
+  const positions = [
+    { x: -100, y: -30, r: -25 },
+    { x: -55, y: -75, r: -15 },
+    { x: -20, y: -145, r: -6 },
+    { x: 0, y: -70, r: 0 },
+    { x: 22, y: -145, r: 6 },
+    { x: 58, y: -75, r: 15 },
+    { x: 100, y: -30, r: 25 }
+  ];
+
+  FLOWERS.forEach((f, i) => {
+    const p = positions[i];
+    const wrap = document.createElement('div');
+    wrap.style.cssText = `
+      position:absolute; bottom:100px; left:50%;
+      transform:translateX(-50%) translate(${p.x}px, ${p.y}px) rotate(${p.r}deg);
+      z-index:2; cursor:pointer; user-select:none;
+      transition: all .4s cubic-bezier(.2,1.5,.4,1);
+      font-size:40px;
+      filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));
+      animation: sway ${3 + Math.random()*2}s ease-in-out infinite;
+      animation-delay:${Math.random()*1.5}s;
+    `;
+    wrap.textContent = f.emoji;
+    wrap.dataset.idx = i;
+    wrap.addEventListener('click', () => bloomFlower(wrap, i));
+    stage.appendChild(wrap);
+  });
+
+  // анимация покачивания (добавим через style tag)
+  if (!document.getElementById('swayStyle')) {
+    const st = document.createElement('style');
+    st.id = 'swayStyle';
+    st.textContent = '@keyframes sway { 0%,100%{transform-origin:bottom center;transform:translateX(-50%) translate(var(--x,0),var(--y,0)) rotate(var(--r,0)) rotate(-3deg);} 50%{transform-origin:bottom center;transform:translateX(-50%) translate(var(--x,0),var(--y,0)) rotate(var(--r,0)) rotate(3deg);} }';
+    document.head.appendChild(st);
+  }
 }
 
-function answerQuiz(i) {
-  quizScores[i]++;
-  quizIdx++;
-  renderQuizQuestion();
+function bloomFlower(el, idx) {
+  if (bloomedSet.has(idx)) return;
+  bloomedSet.add(idx);
+  bloomedCount++;
+
+  el.style.transition = 'all .6s cubic-bezier(.2,1.6,.4,1)';
+  el.style.transform = el.style.transform.replace(/rotate\([^)]*\)/g, '') + ' scale(1.55)';
+  el.style.filter = 'drop-shadow(0 0 20px rgba(232,200,119,.9)) brightness(1.2)';
+  el.style.animation = 'none';
+
+  const msg = document.getElementById('bouquetMsg');
+  msg.textContent = FLOWERS[idx].msg;
+  msg.classList.remove('show');
+  void msg.offsetWidth;
+  msg.classList.add('show');
+
+  spawnHeart();
+
+  if (bloomedCount === FLOWERS.length) {
+    const btn = document.getElementById('bouquetNext');
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.textContent = 'Все цветы — твои. Дальше →';
+    for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 100);
+  }
 }
 
-function showQuizResult() {
-  const maxIdx = quizScores.indexOf(Math.max(...quizScores));
-  const r = QUIZ_RESULTS[maxIdx];
-  document.getElementById('quizContainer').innerHTML = `
-    <div class="quiz-result">
-      <div style="font-size: 56px; margin-bottom: 12px;">🎉</div>
-      <h2 style="color:#2f6fb0; margin-bottom: 10px;">${r.title}</h2>
-      <p style="color:#4a92d6; line-height: 1.6; margin-bottom: 16px;">${r.desc}</p>
-      <p style="font-weight: 700; color:#2f6fb0;">И Витя очень хочет сыграть с тобой! 💙</p>
-    </div>
-  `;
-  document.getElementById('quizNextBtn').style.display = 'block';
-  spawnConfetti();
+/* ═══════ ФИНАЛ ═══════ */
+function accepted() {
+  go(6);
+  for (let i = 0; i < 14; i++) setTimeout(spawnHeart, i * 90);
 }
 
-/* ---------- ФИНАЛ ---------- */
-function showFinalMessage() {
-  const overlay = document.createElement('div');
-  overlay.className = 'modal-overlay';
-  overlay.innerHTML = `
+function needTime() {
+  const ov = document.createElement('div');
+  ov.className = 'modal-overlay';
+  ov.innerHTML = `
     <div class="modal-card">
-      <div style="font-size: 48px; margin-bottom: 12px;">💌</div>
-      <h2 style="color:#2f6fb0; margin-bottom: 12px; font-size: 20px;">Кирусь, спасибо 💙</h2>
-      <p style="color:#4a92d6; line-height: 1.6; margin-bottom: 16px; font-size: 15px;">
-        Спасибо, что прошла весь этот путь. Ты — лучшая. Напиши мне — и мы обязательно сыграем в Роблокс вместе! 🎮
-      </p>
-      <button class="btn" style="margin-top: 6px;" onclick="this.closest('.modal-overlay').remove()">Хорошо 💙</button>
+      <h3>Я понимаю. Правда.</h3>
+      <p>Ты имеешь полное право на это. Я не буду давить. Когда будешь готова — я рядом. И додстер с бабл ти никуда не денутся 💙</p>
+      <button class="btn" style="margin-top:0;" onclick="this.closest('.modal-overlay').remove()">Спасибо</button>
     </div>
   `;
-  document.body.appendChild(overlay);
-  spawnConfetti();
+  document.body.appendChild(ov);
+  spawnHeart();
 }
 </script>
 
