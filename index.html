@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><title>Grand Kira Auto</title>
+<html lang="ru"><head><meta charset="utf-8"><title>Grand Kira Auto — Kira Uvkina</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1030;font-family:Impact,Arial Black,sans-serif;color:#fff}
@@ -19,8 +19,9 @@ canvas{display:block}
 #ov b{background:#0006;padding:2px 8px;border-radius:5px}
 html,body{touch-action:none;user-select:none;-webkit-user-select:none}
 .tb{display:none}body.t .tb{display:flex}
+#ov p{display:none!important}#ov #st{padding:16px 52px;border:3px solid #ffe27a;border-radius:12px;background:#0005;font-size:30px!important;margin-top:26px}
 #cs{position:fixed;inset:0;display:none;pointer-events:none;z-index:6}#cs.on{display:block}.bar{position:absolute;left:0;right:0;height:12vh;background:#000}.bar.t{top:0}.bar.b{bottom:0}
-#sub{position:absolute;left:8%;right:8%;bottom:15vh;text-align:center;font-family:Arial,sans-serif;font-size:clamp(15px,2.4vw,24px);text-shadow:0 2px 6px #000;line-height:1.4}#skp{position:absolute;right:14px;bottom:3vh;font-size:13px;opacity:.7;font-family:Arial,sans-serif;pointer-events:auto}
+#sub{position:absolute;left:7%;right:7%;bottom:14vh;text-align:center;font-family:Arial,sans-serif;font-size:clamp(15px,2.25vw,23px);text-shadow:0 2px 7px #000;line-height:1.5;background:linear-gradient(90deg,transparent,#080914c9 12%,#080914df 50%,#080914c9 88%,transparent);padding:18px 24px 20px;box-sizing:border-box;border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff25;letter-spacing:.15px}#sub .who{display:block;color:#ffb6dc;font-size:.72em;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;font-weight:bold}#sub .chapter{display:block;color:#ffe27a;font-size:.62em;letter-spacing:3px;margin-bottom:7px}#skp{position:absolute;right:18px;bottom:3vh;font-size:13px;opacity:.82;font-family:Arial,sans-serif;pointer-events:auto;background:#0008;padding:8px 12px;border:1px solid #ffffff35;border-radius:4px}
 body.cs #hud{display:none!important}body.t:not(.us) #bf,body.t:not(.us) #bR{display:none!important}body.t:not(.uc) #bE{display:none!important}
 #st{font-size:26px;letter-spacing:6px;margin:14px 0;animation:bl 1s infinite alternate;color:#ffe27a;text-shadow:0 3px 0 #a0306a}@keyframes bl{to{opacity:.3}}
 #mo{right:18px;top:12px;font-size:28px;color:#9fe870}#mi{left:18px;top:84px;font-size:17px;color:#ffe27a;max-width:46vw;line-height:1.3}body.t #mo{top:150px;font-size:22px}
@@ -52,7 +53,7 @@ body.t #cr{display:none}
 <div id="jz" class="tb"></div><div id="lz" class="tb"></div><div id="jb"><div id="jk"></div></div>
 <div class="tb bt wb" id="bf"><i class="fa-solid fa-gun"></i></div><div class="tb bt wb" id="bR"><i class="fa-solid fa-rotate"></i></div><div class="tb bt" id="bE"><i class="fa-solid fa-car"></i></div><div class="tb bt cb" id="bL"><i class="fa-solid fa-chevron-left"></i></div><div class="tb bt cb" id="bRt"><i class="fa-solid fa-chevron-right"></i></div><div class="tb bt cb" id="bG"><i class="fa-solid fa-chevron-up"></i></div><div class="tb bt cb" id="bB"><i class="fa-solid fa-chevron-down"></i></div><div class="tb bt cb" id="bH">СТОП</div></div>
 <div id="cs"><div class="bar t"></div><div class="bar b"></div><div id="sub"></div><div id="skp">ENTER — пропустить</div></div>
-<div id="ov"><h1>GRAND<br>KIRA AUTO</h1><div id="st">&#9654; START GAME</div><p>Кликни, чтобы играть<br><br><b>WASD</b> ходьба &nbsp;<b>Shift</b> бег &nbsp;<b>Мышь</b> камера<br><b>ЛКМ</b> стрельба &nbsp;<b>R</b> перезарядка<br><b>F</b> сесть / выйти из машины &nbsp;<b>Пробел</b> ручник<br><br>Собери все цветы 🌸 и покатайся по городу. За краем карты — океан.</p></div>
+<div id="ov"><h1>GRAND<br>KIRA AUTO</h1><div id="st"><i class="fa-solid fa-play"></i> ИГРАТЬ</div><p>Кликни, чтобы играть<br><br><b>WASD</b> ходьба &nbsp;<b>Shift</b> бег &nbsp;<b>Мышь</b> камера<br><b>ЛКМ</b> стрельба &nbsp;<b>R</b> перезарядка<br><b>F</b> сесть / выйти из машины &nbsp;<b>Пробел</b> ручник<br><br>Собери все цветы 🌸 и покатайся по городу. За краем карты — океан.</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -186,6 +187,26 @@ function put(im,i,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0){dummy.position.set(x,y,z)
  // фонтан
  const fb=new T.Mesh(new T.CylinderGeometry(6,6.5,1.2,24),mat(0xcfc8c0)),fw=new T.Mesh(new T.CylinderGeometry(5.4,5.4,.2,24),new T.MeshPhongMaterial({color:0x2ad4e8,shininess:100})),sp=new T.Mesh(new T.CylinderGeometry(.3,.5,3,8),mat(0xcfc8c0));
  fb.position.set(0,.9,0);fw.position.set(0,1.45,0);sp.position.set(0,2.3,0);scene.add(fb,fw,sp);boxes.push({x0:-6.5,x1:6.5,z0:-6.5,z1:6.5,h:2});
+ // Мелкие городские детали: скамейки и вывески у центральной площади
+ const benchMat=mat(0x68452f),metalMat=mat(0x343b48);
+ for(const [x,z,r] of [[-12,10,0],[12,10,PI],[10,-12,PI/2],[-10,-12,-PI/2]]){
+  const seat=new T.Mesh(new T.BoxGeometry(4,.18,.65),benchMat),back=new T.Mesh(new T.BoxGeometry(4,1.05,.16),benchMat);
+  seat.position.set(x,.85,z);back.position.set(x,1.35,z-.25);back.rotation.x=-.12;
+  scene.add(seat,back);
+  for(const dx of [-1.55,1.55]){const leg=new T.Mesh(new T.BoxGeometry(.16,.8,.55),metalMat);leg.position.set(x+dx,.45,z);scene.add(leg)}
+ }
+ function streetSign(x,z,label,sub,color){
+  const c=document.createElement('canvas');c.width=512;c.height=160;const q=c.getContext('2d');
+  q.fillStyle='#101521';q.fillRect(0,0,512,160);q.fillStyle=color;q.fillRect(0,0,12,160);
+  q.font='bold 48px Arial';q.fillStyle='#fff';q.fillText(label,30,68);q.font='24px Arial';q.fillStyle='#b9c5d8';q.fillText(sub,32,112);
+  const tx=new T.CanvasTexture(c),board=new T.Mesh(new T.BoxGeometry(8,2.5,.22),mat(0x20232b));
+  const face=new T.Mesh(new T.PlaneGeometry(7.85,2.35),new T.MeshBasicMaterial({map:tx,side:T.DoubleSide}));
+  board.position.set(x,4,z);face.position.set(x,4,z-.13);scene.add(board,face);
+  const pole=new T.Mesh(new T.CylinderGeometry(.12,.16,3.2,8),metalMat);pole.position.set(x,1.6,z);scene.add(pole);
+ }
+ streetSign(18,25,'MAX AUTO','РЕМОНТ · АРЕНДА · ЗАПЧАСТИ','#ff4fa0');
+ streetSign(-18,25,'FLOWER SHOP','ЦВЕТЫ И НЕБОЛЬШИЕ ПОДАРКИ','#36d6dc');
+
  // облака
  const cT=tex(128,64,x=>{const g=x.createRadialGradient(64,32,2,64,32,60);g.addColorStop(0,'rgba(255,230,235,.9)');g.addColorStop(1,'rgba(255,200,220,0)');x.fillStyle=g;x.fillRect(0,0,128,64)});
  for(let i=0;i<16;i++){const q=new T.Sprite(new T.SpriteMaterial({map:cT,fog:false,depthWrite:false,opacity:.75})),a=R()*6.28;q.position.set(Math.cos(a)*800,120+R()*220,Math.sin(a)*800);q.scale.set(260+R()*240,90+R()*60,1);cg.add(q)}
@@ -222,7 +243,7 @@ function sfx(k){if(!AC)return;if(k==='shot'){const s=AC.createBufferSource(),g=A
  else if(k==='ok')[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.25,'triangle',.3),i*120))}
 function audioTick(){if(!eg)return;eg.gain.value=mode==='car'?.05:0;eng.frequency.value=45+(mode==='car'?Math.abs(cur.speed)*5:0)}
 // ---------- missions ----------
-let money=0,heat=0,mI=-1,mS={},mT=0;const tgts=[],MN=['Цветочный бизнес','Мишени на набережной','Курьер','Гонка по городу'],MT=['Собери 10 цветов','Сбей 6 мишеней из пистолета','Сядь в машину и доставь посылку на жёлтую метку','Проедь 4 чекпоинта на машине'],RW=[300,500,700,1000];
+let money=0,heat=0,mI=-1,mS={},mT=0;const tgts=[],MN=['Первый день','Проверка на меткость','Посылка для причала','Ночной маршрут'],MT=['Дядя Макс попросил помочь его цветочной лавке. Собери 10 цветов в городском парке','На набережной Макс знакомит Киру с местным механиком. Попади по 6 тренировочным мишеням','Забери запечатанную коробку у мастерской и отвези её к причалу','Проверь машину Макса: пройди 4 контрольные точки по улицам Вайс-Кей-Сити'],RW=[300,500,700,1000];
 const bcn=new T.Mesh(new T.CylinderGeometry(2.5,2.5,60,16,1,true),new T.MeshBasicMaterial({color:0xffe14d,transparent:true,opacity:.35,side:T.DoubleSide,fog:false}));bcn.visible=false;scene.add(bcn);
 function ipt(){const v=[-105,-35,35,105];return[v[R()*4|0],v[R()*4|0]]}
 function msg(a,b){const m=$('ms');m.innerHTML=a+(b?'<br><small>'+b+'</small>':'');m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.opacity=0,3200)}
@@ -240,14 +261,14 @@ function missions(dt){if(inCS)return;if(mI<0)startM(0);let done=0,txt='';heat=Ma
   txt=MN[mI]+': '+(mI==3?'чекпоинт '+((mS.i|0)+1)+'/4 · ':'')+Math.max(0,Math.ceil(mT))+' с · '+(d|0)+' м';
   if(mode==='car'&&d<9){if(mI==3&&(mS.i|0)<3){mS.i++;sfx('pick')}else done=1}
   if(mT<=0){msg('МИССИЯ ПРОВАЛЕНА','Попробуй ещё раз');startM(mI);return}}
- if(done){money+=RW[mI];msg('МИССИЯ ВЫПОЛНЕНА','+$'+RW[mI]);sfx('ok');startM(mI+1)}
- const s=Math.min(5,heat|0);$('mi').textContent=txt;{const q=hs(s);if(missions.h!==q){missions.h=q;$('mo').innerHTML=q}}function hs(s){return '<i class="fa-solid fa-star"></i> '.repeat(s)+'<i class="fa-regular fa-star"></i> '.repeat(5-s)+' $'+money}
+ if(done){const completed=mI;money+=RW[completed];sfx('ok');const beats=[['ЛАВКА ОТКРЫТА','ДЯДЯ МАКС','«Для первого дня неплохо. Завтра покажу тебе город получше»'],['НОВЫЕ ЗНАКОМСТВА','МЕХАНИК','«У тебя нормальная реакция. Если понадобится машина — заглядывай»'],['ДЕЛО СДЕЛАНО','КИРА','«Коробка на месте. Кажется, здесь у каждого есть свои секреты»'],['ГОРОД СТАНОВИТСЯ БЛИЖЕ','ЗА КАДРОМ','Кира уже узнаёт улицы. Но Вайс-Кей-Сити только начинает открываться']];const b=beats[completed];msg(b[0],b[1]+': «'+b[2].replace(/[«»]/g,'')+'»');startM(completed+1)}
+ const s=Math.min(5,heat|0);$('mi').textContent=txt;{const q=hs(s);if(missions.h!==q){missions.h=q;$('mo').innerHTML=q}}function hs(s){return '<i class="fa-solid fa-star"></i> '.repeat(s)+'<i class="fa-regular fa-star"></i> '.repeat(5-s)+' $'+money}}
 // ---------- story, mountains, biomes ----------
 const U={run:0,shoot:0,car:0},AX=3000,AZ=3000,angG=new T.Group(),WV=[];let inCS=0,csI=0,csT=0,shake=0,rec=0,ANG=0;
 function hset(id,h){const e=document.getElementById(id);if(e._h!==h){e._h=h;e.innerHTML=h}}
 function pine(x,z){const g=new T.Group(),a=new T.Mesh(new T.ConeGeometry(2.2,7,8),new T.MeshLambertMaterial({color:0x1d4a35})),b=new T.Mesh(new T.ConeGeometry(1.6,3.2,8),new T.MeshLambertMaterial({color:0xf2f6fb}));a.position.y=3.8;b.position.y=5.7;g.add(a,b);g.position.set(x,.3,z);scene.add(g)}
 const _t0=toast;toast=t=>_t0(String(t).replace(/[\u2600-\u27BF\u{1F300}-\u{1FAFF}]\uFE0F?/gu,'').trim());
-document.querySelector('#ov p').innerHTML='<b>WASD</b> ходьба &nbsp;<b>Мышь</b> камера &nbsp;<b>ЛКМ</b> стрельба<br><b>F</b> машина &nbsp;<b>Shift</b> бег &nbsp;<b>R</b> перезарядка<br><br>Часть управления откроется по ходу сюжета.';
+document.querySelector('#ov p').innerHTML='<b>WASD</b> ходьба &nbsp;<b>Мышь</b> камера &nbsp;<b>ЛКМ</b> стрельба<br><b>F</b> машина &nbsp;<b>Shift</b> бег &nbsp;<b>R</b> перезарядка<br><br>История Киры Увкиной: из Ангарска — в Вайс-Кей-Сити. Управление и новые задания открываются постепенно.';
 {const rk=new T.MeshLambertMaterial({color:0x6b6a78,flatShading:true}),sn=new T.MeshLambertMaterial({color:0xf4f8ff,flatShading:true}),gr=new T.MeshLambertMaterial({color:0x3f9a4a,flatShading:true});
  for(let i=0;i<26;i++){const a=R()*6.28,r=330+R()*210,h=70+R()*150,w=h*(.5+R()*.3),m=new T.Mesh(new T.ConeGeometry(w,h,7),rk);m.position.set(Math.cos(a)*r,h/2-2,Math.sin(a)*r);
   const c=new T.Mesh(new T.ConeGeometry(w*.4,h*.4,7),sn);c.position.set(m.position.x,h*.8-2,m.position.z);scene.add(m,c)}
@@ -263,16 +284,21 @@ const spA=new Float32Array(2100);for(let i=0;i<2100;i+=3){spA[i]=(R()-.5)*120;sp
 const snow=new T.Points(new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(spA,3)),new T.PointsMaterial({color:0xffffff,size:.35,fog:false}));snow.visible=false;snow.frustumCulled=false;scene.add(snow);
 function snowTick(dt){snow.visible=!!ANG||P.z<-85;if(!snow.visible)return;snow.position.set(cam.position.x,0,cam.position.z);const a=snow.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i+1]-=dt*3.5;a[i]+=dt*.8;if(a[i+1]<0)a[i+1]=40}snow.geometry.attributes.position.needsUpdate=true}
 function biome(a){ANG=a;angG.visible=!!a;ocean.visible=!a;sky.children[0].material.color.set(a?0x9db4d6:0xffffff);scene.fog.color.set(a?0xc5d3e6:0xf5a27c);scene.fog.near=a?30:90;scene.fog.far=a?260:560;WV.forEach(m=>m.visible=!!a)}
-// катсцены
+// Короткие сюжетные сцены: каждый эпизод — отдельный кинематографичный момент.
 const SC=[
-{d:9,a:1,g:[AX,AZ,0],c:[AX+26,6,AZ+34,AX+12,3.2,AZ+14,AX,1.6,AZ,AX,1.6,AZ],x:'АНГАРСК. МИНУС ТРИДЦАТЬ ЧЕТЫРЕ. Кира Соколова третий год подряд встречает рассвет на автобусной остановке.'},
-{d:7,a:1,g:[AX,AZ,0],c:[AX+1.4,1.8,AZ+3.2,AX-.9,1.75,AZ+2.3,AX,1.7,AZ,AX,1.7,AZ],x:'Кира: «Смена, снег, автобус, снова смена. Если останусь — замёрзну здесь навсегда.»'},
-{d:8,a:0,g:0,c:[-520,160,380,-250,100,140,0,10,0,0,10,0],x:'Билет в один конец. Дядя Макс зовёт её в Вайс-Кей-Сити — город, где не бывает зимы.'},
-{d:7,a:0,g:0,c:[-215,25,120,-70,12,60,0,5,0,10,4,10],x:'Двадцать часов перелёта. Тёплый ветер с океана. Впервые за три года Кира снимает куртку.'},
-{d:8,a:0,g:[18,8,0],c:[18.5,1.7,12.8,17.2,1.8,11.2,18,1.6,8,18,1.6,8],x:'Кира: «Ни денег, ни связей. Зато солнце.»  Дядя Макс: «Начни с малого, племянница. Собери мне цветы для лавки.»'}];
+{d:4.8,a:1,g:[AX,AZ,0],c:[AX+22,7,AZ+28,AX+8,3,AZ+9,AX,1.5,AZ,AX,1.5,AZ],title:'АНГАРСК · 06:12',who:'ЗА КАДРОМ',x:'Зимнее утро. Кира Увкина стоит на остановке с одним чемоданом. Автобус снова опаздывает.'},
+{d:4.4,a:1,g:[AX,AZ,0],c:[AX+3,2.8,AZ+5,AX+1,2.1,AZ+2,AX,1.7,AZ,AX,1.7,AZ],title:'НЕОЖИДАННЫЙ ЗВОНОК',who:'ДЯДЯ МАКС · ПО ТЕЛЕФОНУ',x:'«Кир, у меня тут место есть. Комната над мастерской. Приезжай — разберёмся на месте».'},
+{d:4.2,a:1,g:[AX,AZ,0],c:[AX-2,2,AZ+3,AX-1,1.8,AZ+1,AX,1.6,AZ,AX,1.6,AZ],title:'РЕШЕНИЕ',who:'КИРА',x:'«Я ведь ничего не теряю. Хуже, чем стоять здесь и ждать, уже не будет».'},
+{d:4.0,a:1,g:[AX,AZ,0],c:[AX+13,5,AZ+15,AX+4,2.5,AZ+4,AX,1.5,AZ,AX,1.5,AZ],title:'ПОСЛЕДНИЙ ВЗГЛЯД',who:'ЗА КАДРОМ',x:'Она садится в автобус. За окном остаются знакомые дворы, снег и огни родного города.'},
+{d:4.5,a:0,g:0,c:[-520,165,390,-260,100,170,0,12,0,0,10,0],title:'ДОРОГА НА ЮГ',who:'ЗА КАДРОМ',x:'Пересадка, самолёт и почти сутки в пути. В кармане — адрес мастерской и немного наличных.'},
+{d:4.2,a:0,g:0,c:[-215,32,120,-80,15,62,0,5,0,10,4,10],title:'ВАЙС-КЕЙ-СИТИ',who:'ЗА КАДРОМ',x:'Жаркий воздух, шум порта и пальмы вдоль дороги. Кира впервые видит океан.'},
+{d:4.5,a:0,g:[18,8,0],c:[31,9,25,21,4,14,18,1.6,8,18,1.6,8],title:'НОВЫЙ ГОРОД',who:'КИРА',x:'«Так. Сначала найти мастерскую. Потом жильё. А там посмотрим».'},
+{d:5.0,a:0,g:[18,8,0],c:[21,3,13,18.8,2,10.5,18,1.6,8,18,1.6,8],title:'ВСТРЕЧА',who:'ДЯДЯ МАКС',x:'«Добралась! Комната наверху, ключи у меня. Заодно поможешь с лавкой — начнём потихоньку».'},
+{d:3.8,a:0,g:[18,8,0],c:[20,2.5,12,18.5,1.8,10,18,1.6,8,18,1.6,8],title:'ГЛАВА 1 · С ЧИСТОГО ЛИСТА',who:'КИРА',x:'«Ладно, Вайс-Кей-Сити. Посмотрим, что ты мне приготовил».'}
+]
 function startIntro(){csI=-1;nextCS()}
 function nextCS(){csI++;csT=0;const s=SC[csI],cs=document.getElementById('cs');if(!s){inCS=0;cs.classList.remove('on');document.body.classList.remove('cs');biome(0);girl.visible=true;girl.position.set(P.x,0,P.z);face=0;return}
- inCS=1;cs.classList.add('on');document.body.classList.add('cs');biome(s.a);document.getElementById('sub').textContent=s.x;girl.visible=!!s.g}
+ inCS=1;cs.classList.add('on');document.body.classList.add('cs');biome(s.a);document.getElementById('sub').innerHTML='<span class="chapter">'+s.title+'</span><span class="who">'+s.who+'</span>'+s.x;girl.visible=!!s.g}
 function cutCam(dt){const s=SC[csI];if(!s)return;csT+=dt;let k=Math.min(1,csT/s.d);k=k*k*(3-2*k);const c=s.c;
  cam.position.set(c[0]+(c[3]-c[0])*k,c[1]+(c[4]-c[1])*k,c[2]+(c[5]-c[2])*k);cam.lookAt(c[6]+(c[9]-c[6])*k,c[7]+(c[10]-c[7])*k,c[8]+(c[11]-c[8])*k);
  if(s.g){girl.position.set(s.g[0],0,s.g[1]);girl.rotation.y=s.g[2]}if(csT>s.d)nextCS()}
